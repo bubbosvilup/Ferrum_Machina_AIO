@@ -1,0 +1,46 @@
+{
+  "format": "ferrum-machina-package",
+  "schema": 1,
+  "name": "FM Privacy Cleaner - Modern",
+  "version": "1.0",
+  "commands": [
+    {
+      "id": "fm-win-privacy-cleaner-modern",
+      "title": "FM Privacy Cleaner - Modern",
+      "description": "Pulizia selettiva di fine lavorazione nel profilo corrente. Menu interattivo, conferme per appunti e cronologia Esegui; apertura strumenti nativi per temporanei e altre cronologie. Non rimuove automaticamente dati personali.",
+      "category": "cleanup",
+      "command": "& {\n    $ErrorActionPreference = 'Stop'\n    Write-Host 'FM PRIVACY CLEANER - Windows 10/11 v1.0' -ForegroundColor Cyan\n    Write-Host ('Profilo corrente: ' + [Security.Principal.WindowsIdentity]::GetCurrent().Name)\n    Write-Host 'Usare nel profilo corretto, senza elevazione. Le cronologie possono contenere dati del cliente.'\n    if ((Read-Host 'Confermare il profilo e il permesso del cliente (SI)') -cne 'SI') { return }\n    function Confirm-FM([string]$message) {\n        Write-Host $message -ForegroundColor Yellow\n        return ((Read-Host 'Digitare SI per continuare') -ceq 'SI')\n    }\n    function Open-FMFolder([string]$path) {\n        if (-not (Test-Path -LiteralPath $path -PathType Container)) { Write-Host 'Cartella non presente'; return }\n        Start-Process explorer.exe -ArgumentList ('\"' + $path + '\"')\n    }\n    while ($true) {\n        Write-Host ''\n        Write-Host '1 - Svuota appunti correnti [consigliato]'\n        Write-Host '2 - File temporanei: apri Pulizia disco (selezione manuale)'\n        Write-Host '3 - Documenti recenti: apri cartella collegamenti'\n        Write-Host '4 - Esplora file: apri opzioni per cancellare cronologia'\n        Write-Host '5 - Cronologia Esegui (Win+R): cancella elenco corrente'\n        Write-Host '6 - PowerShell: apri cartella cronologia PSReadLine'\n        Write-Host '7 - Cronologia appunti Win+V: apri impostazioni'\n        Write-Host '8 - Browser: istruzioni per pulizia selettiva'\n        Write-Host '9 - Apri cartella temporanea del profilo per verifica manuale'\n        Write-Host 'Q - Esci'\n        $choice = Read-Host 'Scelta (una operazione alla volta)'\n        try {\n            switch ($choice.ToUpperInvariant()) {\n                '1' {\n                    if (Confirm-FM 'Gli appunti correnti verranno svuotati; la cronologia Win+V non viene cancellata.') {\n                        Add-Type -AssemblyName System.Windows.Forms\n                        [System.Windows.Forms.Clipboard]::Clear()\n                        Write-Host 'Appunti correnti svuotati.'\n                    }\n                }\n                '2' {\n                    Write-Host 'Selezionare solo categorie temporanee pertinenti. NON selezionare Download, Cestino o dati del cliente.'\n                    Start-Process cleanmgr.exe\n                    Write-Host 'Finestra richiesta; completamento da verificare manualmente.'\n                }\n                '3' {\n                    Write-Host 'Rimuovere soltanto i collegamenti della lavorazione. Non cancellare i documenti originali.'\n                    Open-FMFolder ([Environment]::GetFolderPath([Environment+SpecialFolder]::Recent))\n                }\n                '4' {\n                    Write-Host 'Generale > Privacy > Cancella. Questa azione riguarda anche la cronologia del cliente: usare solo se autorizzati.'\n                    Start-Process control.exe -ArgumentList 'folders'\n                }\n                '5' {\n                    if (Confirm-FM 'Cancella TUTTA la cronologia Esegui del profilo corrente, non solo quella del tecnico.') {\n                        $key = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU'\n                        if (Test-Path -LiteralPath $key) {\n                            Remove-Item -LiteralPath $key -ErrorAction Stop\n                            Write-Host 'Elenco Esegui rimosso; Explorer potrebbe aggiornarsi al prossimo accesso.'\n                        } else { Write-Host 'Elenco non presente.' }\n                    }\n                }\n                '6' {\n                    Write-Host 'Chiudere le altre console prima di modificare la cronologia. Conservare le righe del cliente; non eliminare interi file se non autorizzati.'\n                    Open-FMFolder (Join-Path $env:APPDATA 'Microsoft\\Windows\\PowerShell\\PSReadLine')\n                }\n                '7' {\n                    Write-Host 'Usare Cancella nelle impostazioni oppure Win+V > Cancella tutto. Gli elementi fissati possono restare.'\n                    Start-Process 'ms-settings:clipboard'\n                }\n                '8' {\n                    Write-Host 'Aprire il browser usato dal tecnico. Ctrl+H: eliminare solo le voci di prova identificabili.'\n                    Write-Host 'Non cancellare password, cookie, sessioni, autofill o cronologia completa senza autorizzazione.'\n                }\n                '9' {\n                    Write-Host 'Controllare solo file di prova riconoscibili. Non eliminare file in uso o cartelle sconosciute.'\n                    Open-FMFolder $env:TEMP\n                }\n                'Q' { return }\n                default { Write-Host 'Scelta non valida.' }\n            }\n        } catch { Write-Host ('Operazione non completata: ' + $_.Exception.Message) -ForegroundColor Red }\n    }\n}\n",
+      "terminal": "powershell",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": true,
+      "keywords": [
+        "privacy",
+        "riconsegna",
+        "appunti",
+        "recenti",
+        "cronologia",
+        "temporanei"
+      ],
+      "symptoms": [
+        "tracce della lavorazione"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-delete",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr",
+        "https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline?view=powershell-7.4",
+        "https://support.microsoft.com/en-us/windows/apps/using-the-clipboard"
+      ]
+    }
+  ],
+  "procedures": []
+}
