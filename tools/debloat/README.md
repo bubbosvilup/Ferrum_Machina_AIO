@@ -13,6 +13,7 @@
 
 ```
 python3 tools/debloat/build_fmp.py ../FerrumMachina-BloatDB/database.json
+python3 tools/setup/build_fmp.py   # aggiorna anche la procedura "Preparazione PC nuovo"
 pwsh -NoProfile -File tools/debloat/tests/Engine.Tests.ps1
 pwsh -NoProfile -File tools/debloat/tests/Session.Tests.ps1
 ```
