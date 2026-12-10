@@ -43,7 +43,7 @@ def main():
         "title": "Allestimento PC nuovo - programmi di base (winget)",
         "description": (
             "Installa in modo silenzioso i programmi scelti dal tecnico tramite winget, solo dal "
-            "catalogo ufficiale e con ID esatto. Preset Base (Chrome, 7-Zip, VLC, Acrobat Reader, AnyDesk, "
+            "catalogo ufficiale e con ID esatto. Preset Base (Chrome, 7-Zip, VLC, Acrobat Reader, "
             "Visual C++), Ufficio e Gaming, oppure selezione libera; i programmi gia presenti vengono "
             "riconosciuti e saltati. Facoltativo: aggiornamento dei programmi gia installati. Se winget "
             "manca prova a registrare App Installer. Riepilogo finale con esiti. Windows PowerShell 5.1."
@@ -58,7 +58,7 @@ def main():
         "requires_internet": True,
         "risk": True,
         "keywords": ["allestimento", "installazione", "winget", "programmi di base", "PC nuovo", "Chrome",
-                     "Firefox", "7-Zip", "VLC", "Acrobat Reader", "AnyDesk", "LibreOffice", "Steam", "preset"],
+                     "Firefox", "7-Zip", "VLC", "Acrobat Reader", "LibreOffice", "Steam", "preset"],
         "symptoms": ["PC nuovo da preparare", "mancano i programmi di base", "installare piu programmi insieme"],
         "parameters": [],
         "sources": [

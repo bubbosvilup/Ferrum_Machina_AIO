@@ -14,7 +14,7 @@ Per la catena completa basta importare `FM_Preparazione_PC_Nuovo.fmp`. Ogni pass
 ## Uso
 
 1. Lanciare da FM come amministratore, con il PC connesso a Internet.
-2. Il preset **Base** è preselezionato: Chrome, 7-Zip, VLC, Acrobat Reader, AnyDesk e Visual C++. I programmi già presenti vengono riconosciuti e non selezionati.
+2. Il preset **Base** è preselezionato: Chrome, 7-Zip, VLC, Acrobat Reader e Visual C++. I programmi già presenti vengono riconosciuti e non selezionati.
 3. Comandi del menu:
    - numeri o intervalli (`1,4,7-9`): selezionano o deselezionano;
    - `B`, `O`, `G`: applicano i preset Base, Ufficio o Gaming;
@@ -26,7 +26,7 @@ Per la catena completa basta importare `FM_Preparazione_PC_Nuovo.fmp`. Ogni pass
 
 Se winget manca, lo script prova a registrare App Installer. Se non basta, apre la pagina dello Store per aggiornarlo.
 
-I programmi segnati "solo utente corrente" (Telegram, Discord) si installano nel profilo che esegue FM. Spotify è escluso: rifiuta l'installazione da amministratore.
+I programmi segnati "solo utente corrente" (Telegram) si installano nel profilo che esegue FM. Spotify è escluso: rifiuta l'installazione da amministratore.
 
 ## Sviluppo
 

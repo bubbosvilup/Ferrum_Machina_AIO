@@ -27,7 +27,6 @@ $FMApps = @(
     @{ Key = 'notepadpp';   Name = 'Notepad++';                        Id = 'Notepad++.Notepad++';               Source = 'winget';  Group = 'utility'; Presets = '';    User = $false }
     @{ Key = 'libreoffice'; Name = 'LibreOffice';                      Id = 'TheDocumentFoundation.LibreOffice'; Source = 'winget';  Group = 'office';  Presets = 'O';   User = $false }
     @{ Key = 'thunderbird'; Name = 'Mozilla Thunderbird (italiano)';   Id = 'Mozilla.Thunderbird.it';            Source = 'winget';  Group = 'office';  Presets = '';    User = $false }
-    @{ Key = 'anydesk';     Name = 'AnyDesk';                          Id = 'AnyDesk.AnyDesk';                   Source = 'winget';  Group = 'remote';  Presets = 'BOG'; User = $false }
     @{ Key = 'teamviewer';  Name = 'TeamViewer';                       Id = 'TeamViewer.TeamViewer';             Source = 'winget';  Group = 'remote';  Presets = '';    User = $false }
     @{ Key = 'zoom';        Name = 'Zoom Workplace';                   Id = 'Zoom.Zoom';                         Source = 'winget';  Group = 'chat';    Presets = 'O';   User = $false }
     @{ Key = 'teams';       Name = 'Microsoft Teams';                  Id = 'Microsoft.Teams';                   Source = 'winget';  Group = 'chat';    Presets = '';    User = $false }
@@ -39,7 +38,6 @@ $FMApps = @(
     @{ Key = 'java';        Name = 'Java 8 (Oracle JRE)';              Id = 'Oracle.JavaRuntimeEnvironment';     Source = 'winget';  Group = 'runtime'; Presets = '';    User = $false }
     @{ Key = 'steam';       Name = 'Steam';                            Id = 'Valve.Steam';                       Source = 'winget';  Group = 'gaming';  Presets = 'G';   User = $false }
     @{ Key = 'epic';        Name = 'Epic Games Launcher';              Id = 'EpicGames.EpicGamesLauncher';       Source = 'winget';  Group = 'gaming';  Presets = 'G';   User = $false }
-    @{ Key = 'discord';     Name = 'Discord';                          Id = 'Discord.Discord';                   Source = 'winget';  Group = 'gaming';  Presets = 'G';   User = $true }
     @{ Key = 'gdrive';      Name = 'Google Drive';                     Id = 'Google.GoogleDrive';                Source = 'winget';  Group = 'extra';   Presets = '';    User = $false }
     @{ Key = 'itunes';      Name = 'Apple iTunes';                     Id = 'Apple.iTunes';                      Source = 'winget';  Group = 'extra';   Presets = '';    User = $false }
     @{ Key = 'malwarebytes';Name = 'Malwarebytes';                     Id = 'Malwarebytes.Malwarebytes';         Source = 'winget';  Group = 'extra';   Presets = '';    User = $false }

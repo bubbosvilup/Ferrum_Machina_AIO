@@ -25,7 +25,7 @@ foreach ($a in $FMApps) {
     else { Assert ($a.Id -match '^[0-9A-Z]{12}$') "ID Store valido: $($a.Id)" }
 }
 $base = @($FMApps | Where-Object { $_.Presets.Contains('B') } | ForEach-Object { $_.Key })
-Assert (($base -join ',') -eq 'chrome,7zip,vlc,acrobat,anydesk,vcredist64,vcredist86') "preset Base: $($base -join ',')"
+Assert (($base -join ',') -eq 'chrome,7zip,vlc,acrobat,vcredist64,vcredist86') "preset Base: $($base -join ',')"
 Assert (@($FMApps | Where-Object { $_.Id -eq 'Spotify.Spotify' }).Count -eq 0) 'Spotify escluso (rifiuta installazione da amministratore)'
 
 # --- Funzioni pure
@@ -94,7 +94,7 @@ Reset-World
 $script:codes = @{
     'VideoLAN.VLC'                = @(-1978334974, 0)   # occupato, poi riuscito
     'Adobe.Acrobat.Reader.64-bit' = @(-1978334967)      # riavvio richiesto
-    'AnyDesk.AnyDesk'             = @(1603)             # errore sconosciuto
+    'Microsoft.VCRedist.2015+.x86' = @(1603)            # errore dell'installer
 }
 $wa = 0; $items = New-FMItems @{}; for ($i = 0; $i -lt $items.Count; $i++) { if ($items[$i].Key -eq 'whatsapp') { $wa = $i + 1 } }
 foreach ($a in @("$wa", 'A', 'I', 'S')) { $script:answers.Add($a) }
@@ -102,13 +102,14 @@ Invoke-FMAllestimento
 if ($env:FM_TEST_VERBOSE) { $script:out | ForEach-Object { [Console]::WriteLine($_) }; $script:calls | ForEach-Object { [Console]::WriteLine('CALL ' + $_) } }
 $res = @($script:FMResults)
 $names = @($res | ForEach-Object { $_.Name })
-Assert ($res.Count -eq 8) "esiti: $($res.Count) ($($names -join '; '))"
+Assert ($res.Count -eq 7) "esiti: $($res.Count) ($($names -join '; '))"
 Assert (-not ($names -contains 'Google Chrome')) 'Chrome gia presente non riselezionato'
 Assert (($res | Where-Object Name -eq '7-Zip').Outcome -eq 'Installato') '7-Zip installato'
 Assert (($res | Where-Object Name -eq 'VLC media player').Outcome -eq 'Installato') 'VLC dopo nuovo tentativo'
 Assert ($script:slept -eq 30) 'attesa prima del nuovo tentativo'
 $ar = $res | Where-Object Name -eq 'Adobe Acrobat Reader (64 bit)'; Assert ($ar.Outcome -eq 'Installato' -and $ar.Reboot) 'Acrobat con riavvio'
-Assert (($res | Where-Object Name -eq 'AnyDesk').Outcome -eq 'Errore') 'AnyDesk errore'
+Assert (($res | Where-Object Name -eq 'Visual C++ 2015-2022 (32 bit)').Outcome -eq 'Errore') 'VC++ x86 errore'
+Assert (@($FMApps | Where-Object { $_.Key -eq 'anydesk' -or $_.Key -eq 'discord' }).Count -eq 0) 'AnyDesk e Discord esclusi'
 Assert (($res | Where-Object Name -eq 'WhatsApp').Outcome -eq 'Installato') 'WhatsApp installato'
 $up = $res | Where-Object Name -eq 'Aggiornamento programmi presenti'; Assert ($up.Outcome -eq 'Aggiornato' -and $up.Note -eq 'tutto gia aggiornato') 'upgrade senza novita'
 $waCall = @($script:calls | Where-Object { $_ -like 'install --id 9NKSQGP7F2NH*' })
