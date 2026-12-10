@@ -2,7 +2,7 @@
 # Mostra solo il software riconosciuto da BloatDB; il tecnico sceglie e conferma.
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '3.0.1'
+$FMVersion = '3.0.2'
 $FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/FerrumMachina-BloatDB/main/database.json'
 $FMDbMaxBytes = 4194304
 $FMEmbeddedDb = '__FM_EMBEDDED_DB__'
@@ -475,6 +475,7 @@ function Invoke-FMMsi([object]$C, [string]$Code) {
     $msiexec = "$($env:windir.TrimEnd('\'))\System32\msiexec.exe"
     for ($try = 1; $try -le 3; $try++) {
         $p = Start-Process -FilePath $msiexec -ArgumentList @('/x', $Code, '/passive', '/norestart') -PassThru
+        $null = $p.Handle   # PowerShell 5.1: senza handle in cache ExitCode puo' risultare vuoto
         $p.WaitForExit()
         if ($p.ExitCode -ne 1618) { return $p.ExitCode }
         Write-Host 'Altra installazione in corso, attendo 20 secondi...'
@@ -531,6 +532,7 @@ function Invoke-FMRemoval([object]$C, [System.Collections.Generic.List[object]]$
                 $opts = @{ FilePath = $exe; PassThru = $true }
                 if ($exeArgs) { $opts.ArgumentList = $exeArgs }
                 $p = Start-Process @opts
+                $null = $p.Handle
                 $p.WaitForExit()
                 $state.Note = "codice $($p.ExitCode)"
                 if ($p.ExitCode -in @(3010, 1641)) { $state.Reboot = $true }

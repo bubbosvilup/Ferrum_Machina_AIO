@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Genera i pacchetti FMP dell'Allestimento.
+
+Uso: python3 tools/setup/build_fmp.py
+
+- Windows/Configurazione/FM_Allestimento.fmp: comando singolo.
+- Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp: procedura autosufficiente
+  Debloat Modern -> Allestimento (include entrambi i comandi). Il comando Debloat viene
+  copiato da Windows/Pulizia/FM_Debloat_OEM.fmp: rigenerare dopo ogni build del Debloat.
+Il risultato e' deterministico.
+"""
+import json
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+ENGINE = HERE / "FM_Allestimento.ps1"
+DEBLOAT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
+OUT_DIR = ROOT / "Windows" / "Configurazione"
+VERSION = "1.0.0"
+PROC_VERSION = "1.0.0"
+ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
+
+
+def write(path, package):
+    text = json.dumps(package, ensure_ascii=False, indent=2) + "\n"
+    if len(text.encode("utf-8")) > 4 * 1024 * 1024:
+        sys.exit(f"{path.name}: pacchetto oltre 4 MiB")
+    path.write_text(text, encoding="utf-8")
+    print(f"OK: {path.relative_to(ROOT)} - {len(text.encode('utf-8')) // 1024} KiB")
+
+
+def main():
+    script = ENGINE.read_text(encoding="utf-8").replace("\r\n", "\n").rstrip("\n")
+    if "{{" in script:
+        sys.exit("il comando contiene '{{': incompatibile con i segnaposto FM")
+    if f"$FMVersion = '{VERSION}'" not in script:
+        sys.exit("versione del motore diversa da VERSION")
+    command = {
+        "id": "fm-win-setup-apps",
+        "title": "Allestimento PC nuovo - programmi di base (winget)",
+        "description": (
+            "Installa in modo silenzioso i programmi scelti dal tecnico tramite winget, solo dal "
+            "catalogo ufficiale e con ID esatto. Preset Base (Chrome, 7-Zip, VLC, Acrobat Reader, "
+            "Visual C++), Ufficio e Gaming, oppure selezione libera; i programmi gia presenti vengono "
+            "riconosciuti e saltati. Facoltativo: aggiornamento dei programmi gia installati. Se winget "
+            "manca prova a registrare App Installer. Riepilogo finale con esiti. Windows PowerShell 5.1."
+        ),
+        "category": "configuration",
+        "command": script,
+        "terminal": "powershell",
+        "os_family": "Windows",
+        "os_versions": ["10", "11"],
+        "prerequisites": ["interpreter"],
+        "requires_admin": True,
+        "requires_internet": True,
+        "risk": True,
+        "keywords": ["allestimento", "installazione", "winget", "programmi di base", "PC nuovo", "Chrome",
+                     "Firefox", "7-Zip", "VLC", "Acrobat Reader", "LibreOffice", "Steam", "preset"],
+        "symptoms": ["PC nuovo da preparare", "mancano i programmi di base", "installare piu programmi insieme"],
+        "parameters": [],
+        "sources": [
+            "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
+            "https://learn.microsoft.com/en-us/windows/package-manager/winget/install",
+            "https://learn.microsoft.com/en-us/windows/package-manager/winget/export",
+            "https://learn.microsoft.com/en-us/windows/package-manager/winget/returnCodes",
+            "https://github.com/microsoft/winget-pkgs",
+        ],
+    }
+    if not ID_RE.match(command["id"]):
+        sys.exit("id non valido")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    write(OUT_DIR / "FM_Allestimento.fmp", {
+        "format": "ferrum-machina-package", "schema": 1, "name": "FM Allestimento",
+        "version": VERSION, "commands": [command], "procedures": []})
+
+    debloat_pkg = json.loads(DEBLOAT.read_text(encoding="utf-8-sig"))
+    debloat = [c for c in debloat_pkg["commands"] if c["id"] == "fm-win-oem-debloat"]
+    if len(debloat) != 1:
+        sys.exit("comando fm-win-oem-debloat non trovato")
+    procedure = {
+        "id": "std-win-new-pc-setup",
+        "name": "Preparazione PC nuovo",
+        "description": (
+            "Sequenza per i PC nuovi da consegnare: 1) Debloat Modern rimuove il software "
+            "promozionale riconosciuto da BloatDB; 2) Allestimento installa i programmi di base "
+            "scelti. Ogni passo resta interattivo e va avviato dal tecnico."
+        ),
+        "os_family": "Windows",
+        "os_versions": ["10", "11"],
+        "command_ids": ["fm-win-oem-debloat", "fm-win-setup-apps"],
+    }
+    write(OUT_DIR / "FM_Preparazione_PC_Nuovo.fmp", {
+        "format": "ferrum-machina-package", "schema": 1, "name": "FM Preparazione PC nuovo",
+        "version": f"{PROC_VERSION}+debloat.{debloat_pkg['version']}+allestimento.{VERSION}",
+        "commands": [debloat[0], command], "procedures": [procedure]})
+
+
+if __name__ == "__main__":
+    main()
