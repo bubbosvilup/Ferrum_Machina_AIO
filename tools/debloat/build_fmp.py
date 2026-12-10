@@ -17,7 +17,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Debloat_Modern.ps1"
 OUT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
-PACKAGE_VERSION = "3.0.0"
+PACKAGE_VERSION = "3.0.1"
 MARKER = "__FM_EMBEDDED_DB__"
 
 
