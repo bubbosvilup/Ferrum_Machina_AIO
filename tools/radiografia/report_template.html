@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__FM_TITLE__</title>
+<style>
+:root {
+  --bg: #f4f5f7; --card: #ffffff; --ink: #1d2330; --muted: #5d6577; --line: #e3e6ec;
+  --crit: #c62828; --crit-bg: #fdecec; --warn: #b26a00; --warn-bg: #fff4e0;
+  --ok: #2e7d32; --ok-bg: #e8f5e9; --info: #3d5a80; --info-bg: #eaf0f7; --accent: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171d; --card: #1d222b; --ink: #e7e9ee; --muted: #9aa3b5; --line: #2c3340;
+    --crit-bg: #3a1d1d; --warn-bg: #3a2e14; --ok-bg: #1b3320; --info-bg: #1c2838; --crit: #ff6b6b; --warn: #f0b04a; --ok: #6cc070; --info: #8fb3e0; --accent: #e07a5f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 3px solid var(--accent); padding-bottom: 12px; }
+.brand { font-weight: 700; letter-spacing: .14em; font-size: 12px; color: var(--accent); text-transform: uppercase; }
+h1 { margin: 2px 0 0; font-size: 26px; }
+.meta { color: var(--muted); font-size: 13px; text-align: right; }
+.verdict { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 20px 0; }
+.gauge { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; }
+.gauge span { width: 86px; height: 86px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 28px; font-weight: 700; }
+.verdict h2 { margin: 0 0 4px; font-size: 22px; }
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pill.crit { background: var(--crit-bg); color: var(--crit); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.info { background: var(--info-bg); color: var(--info); }
+.toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button { border: 0; background: transparent; color: var(--ink); padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.seg button.on { background: var(--accent); color: #fff; }
+.toolbar input { flex: 1; min-width: 180px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: 13px; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+.chips a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.crit { background: var(--crit); } .dot.warn { background: var(--warn); } .dot.ok { background: var(--ok); } .dot.info { background: var(--info); }
+.advice { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.advice h3 { margin: 0 0 8px; font-size: 16px; }
+.advice ol { margin: 0; padding-left: 20px; } .advice li { margin: 4px 0; }
+.advice li b { font-weight: 600; }
+details.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 14px 0; overflow: hidden; }
+details.card > summary { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary h3 { margin: 0; font-size: 17px; flex: 1; }
+details.card > summary .intro { color: var(--muted); font-size: 13px; font-weight: 400; display: block; }
+details.card .body { padding: 0 18px 14px; }
+.item { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.item .dot { margin-top: 6px; }
+.item .head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.item .title { font-weight: 600; }
+.item .value { color: var(--ink); text-align: right; }
+.item .detail { color: var(--muted); font-size: 13px; margin-top: 2px; word-break: break-word; }
+.item .tip { font-size: 13px; margin-top: 4px; padding: 6px 10px; border-radius: 6px; background: var(--info-bg); }
+.item.crit .tip { background: var(--crit-bg); } .item.warn .tip { background: var(--warn-bg); }
+.tablewrap { overflow-x: auto; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+caption { text-align: left; font-weight: 600; padding: 4px 0 6px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.notes { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-top: 18px; }
+.notes textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; background: var(--bg); color: var(--ink); }
+.notes .print { white-space: pre-wrap; display: none; }
+footer { color: var(--muted); font-size: 12px; margin-top: 26px; text-align: center; }
+.empty { color: var(--muted); padding: 10px 0; }
+.hidden { display: none !important; }
+mark { background: #ffe08a; color: inherit; }
+@media (max-width: 640px) { .verdict { grid-template-columns: 1fr; justify-items: center; text-align: center; } .meta { text-align: left; } }
+@media print {
+  body { background: #fff; color: #000; font-size: 12px; }
+  .toolbar, .chips, .noprint { display: none !important; }
+  details.card, .verdict, .advice, .notes { break-inside: avoid-page; border-color: #ccc; }
+  .notes textarea { display: none; } .notes .print { display: block; }
+  .wrap { padding: 0; max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">Ferrum Machina &middot; Radiografia</div>
+      <h1 id="pc"></h1>
+      <div id="os" style="color:var(--muted)"></div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="verdict">
+    <div class="gauge" id="gauge"><span id="score"></span></div>
+    <div>
+      <h2 id="verdict"></h2>
+      <div id="verdictText" style="color:var(--muted)"></div>
+      <div class="counts" id="counts"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="seg" id="viewSeg" title="Vista">
+      <button data-view="client">Cliente</button><button data-view="tech">Tecnico</button>
+    </div>
+    <div class="seg" id="filterSeg" title="Filtro">
+      <button data-filter="all">Tutto</button><button data-filter="issues">Solo problemi</button>
+    </div>
+    <input id="search" type="search" placeholder="Cerca nel report (es. disco, batteria, driver)">
+    <button class="btn" id="expand">Espandi</button>
+    <button class="btn" id="collapse">Comprimi</button>
+    <button class="btn" id="print">Stampa / PDF</button>
+  </div>
+
+  <nav class="chips" id="chips"></nav>
+  <div class="advice" id="advice"></div>
+  <main id="sections"></main>
+
+  <div class="notes">
+    <h3 style="margin:0 0 8px;font-size:16px">Note del tecnico</h3>
+    <textarea id="notes" placeholder="Interventi consigliati, preventivo, osservazioni... (restano salvate in questo browser e compaiono nella stampa)"></textarea>
+    <div class="print" id="notesPrint"></div>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script id="fm-data" type="application/json">__FM_JSON__</script>
+<script>
+(function () {
+  'use strict';
+  var data = JSON.parse(document.getElementById('fm-data').textContent);
+  var LABEL = { crit: 'Critico', warn: 'Attenzione', info: 'Informazione', ok: 'OK' };
+  var VERDICT = {
+    crit: ['Servono interventi', 'Sono stati trovati problemi che possono causare guasti, perdita di dati o rischi di sicurezza.'],
+    warn: ['Alcuni punti di attenzione', 'Il PC funziona, ma alcuni aspetti meritano un intervento o un controllo.'],
+    ok: ['PC in buona salute', 'Non sono stati trovati problemi rilevanti nei controlli eseguiti.']
+  };
+  var COLOR = { crit: 'var(--crit)', warn: 'var(--warn)', ok: 'var(--ok)', info: 'var(--info)' };
+  var RANK = { crit: 0, warn: 1, info: 2, ok: 3 };
+  var state = { view: 'client', filter: 'all', q: '' };
+  try { var saved = JSON.parse(localStorage.getItem('fm-xray-ui') || 'null'); if (saved && saved.view) { state.view = saved.view; state.filter = saved.filter || 'all'; } } catch (e) { }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined && text !== null && text !== '') { n.textContent = String(text); }
+    return n;
+  }
+  function arr(x) { return Array.isArray(x) ? x : (x === null || x === undefined ? [] : [x]); }
+
+  document.getElementById('pc').textContent = data.Computer || data.ComputerName;
+  document.getElementById('os').textContent = (data.Windows || '') + (data.ComputerName ? ' · ' + data.ComputerName : '');
+  document.getElementById('meta').innerHTML = '';
+  document.getElementById('meta').appendChild(el('div', '', 'Eseguita il ' + data.Generated));
+  document.getElementById('meta').appendChild(el('div', '', 'Eventi analizzati: ultimi ' + data.Days + ' giorni'));
+  var v = VERDICT[data.Overall] || VERDICT.ok;
+  document.getElementById('verdict').textContent = v[0];
+  document.getElementById('verdict').style.color = COLOR[data.Overall];
+  document.getElementById('verdictText').textContent = v[1];
+  document.getElementById('score').textContent = data.Score;
+  document.getElementById('gauge').style.background = 'conic-gradient(' + COLOR[data.Overall] + ' ' + (data.Score * 3.6) + 'deg, var(--line) 0)';
+  var counts = document.getElementById('counts');
+  counts.appendChild(el('span', 'pill crit', data.Critical + ' critici'));
+  counts.appendChild(el('span', 'pill warn', data.Warnings + ' da controllare'));
+  counts.appendChild(el('span', 'pill info', 'Punteggio ' + data.Score + '/100'));
+  document.getElementById('footer').textContent = data.Tool + ' ' + data.Version + ' · Fotografia del PC al momento dell\u2019analisi, eseguita in sola lettura: nessuna impostazione o file è stato modificato.';
+
+  var sections = arr(data.Sections);
+  var main = document.getElementById('sections');
+  var chips = document.getElementById('chips');
+  var nodes = [];
+
+  sections.forEach(function (s) {
+    var card = el('details', 'card');
+    card.id = 'sec-' + s.Id;
+    card.open = (s.Status === 'crit' || s.Status === 'warn');
+    var sum = el('summary');
+    sum.appendChild(el('span', 'dot ' + s.Status));
+    var h = el('h3', '', s.Title);
+    if (s.Intro) { h.appendChild(el('span', 'intro', s.Intro)); }
+    sum.appendChild(h);
+    var badge = el('span', 'pill ' + s.Status, LABEL[s.Status]);
+    sum.appendChild(badge);
+    card.appendChild(sum);
+    var body = el('div', 'body');
+    var itemNodes = [];
+    arr(s.Items).slice().sort(function (a, b) { return RANK[a.Status] - RANK[b.Status]; }).forEach(function (it) {
+      var row = el('div', 'item ' + it.Status);
+      row.appendChild(el('span', 'dot ' + it.Status));
+      var box = el('div');
+      var head = el('div', 'head');
+      head.appendChild(el('span', 'title', it.Title));
+      head.appendChild(el('span', 'value', it.Value));
+      box.appendChild(head);
+      var det = it.Detail ? el('div', 'detail tech', it.Detail) : null;
+      if (det) { box.appendChild(det); }
+      if (it.Advice) { box.appendChild(el('div', 'tip', it.Advice)); }
+      row.appendChild(box);
+      body.appendChild(row);
+      itemNodes.push({ node: row, item: it, text: [it.Title, it.Value, it.Detail, it.Advice].join(' ').toLowerCase() });
+    });
+    var tableNodes = [];
+    arr(s.Tables).forEach(function (t) {
+      var wrap = el('div', 'tablewrap');
+      var tb = el('table');
+      tb.appendChild(el('caption', '', t.Title));
+      var thead = el('thead'); var tr = el('tr');
+      arr(t.Columns).forEach(function (c) { tr.appendChild(el('th', '', c)); });
+      thead.appendChild(tr); tb.appendChild(thead);
+      var tbody = el('tbody');
+      arr(t.Rows).forEach(function (r) {
+        var rr = el('tr');
+        arr(r).forEach(function (c) { rr.appendChild(el('td', '', c)); });
+        tbody.appendChild(rr);
+      });
+      tb.appendChild(tbody); wrap.appendChild(tb); body.appendChild(wrap);
+      tableNodes.push({ node: wrap, table: t, text: JSON.stringify(t.Rows).toLowerCase() });
+    });
+    var empty = el('div', 'empty hidden', 'Nessun elemento da mostrare con i filtri attuali.');
+    body.appendChild(empty);
+    card.appendChild(body);
+    main.appendChild(card);
+
+    var chip = el('a');
+    chip.href = '#sec-' + s.Id;
+    chip.appendChild(el('span', 'dot ' + s.Status));
+    chip.appendChild(document.createTextNode(s.Title));
+    chip.addEventListener('click', function () { card.open = true; });
+    chips.appendChild(chip);
+    nodes.push({ card: card, chip: chip, items: itemNodes, tables: tableNodes, empty: empty, section: s });
+  });
+
+  function renderAdvice() {
+    var box = document.getElementById('advice');
+    box.innerHTML = '';
+    var list = [];
+    var seen = {};
+    sections.forEach(function (s) {
+      arr(s.Items).forEach(function (it) {
+        if ((it.Status === 'crit' || it.Status === 'warn' || (it.Status === 'info' && it.Advice && state.view === 'tech')) && it.Advice) {
+          if (state.view === 'client' && !it.Client) { return; }
+          if (seen[it.Advice]) { return; }
+          seen[it.Advice] = true;
+          list.push({ s: s, it: it });
+        }
+      });
+    });
+    list.sort(function (a, b) { return RANK[a.it.Status] - RANK[b.it.Status]; });
+    box.appendChild(el('h3', '', list.length ? 'Cosa consigliamo' : 'Nessun intervento necessario'));
+    if (!list.length) { box.appendChild(el('div', '', 'Il PC non richiede interventi in base ai controlli eseguiti.')); return; }
+    var ol = el('ol');
+    list.forEach(function (x) {
+      var li = el('li');
+      li.appendChild(el('span', 'dot ' + x.it.Status));
+      li.appendChild(document.createTextNode(' '));
+      li.appendChild(el('b', '', x.it.Title + ': '));
+      li.appendChild(document.createTextNode(x.it.Advice));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+  }
+
+  function apply() {
+    var q = state.q.trim().toLowerCase();
+    var tech = state.view === 'tech';
+    nodes.forEach(function (n) {
+      var visible = 0;
+      n.items.forEach(function (x) {
+        var show = true;
+        if (!tech && !x.item.Client) { show = false; }
+        if (state.filter === 'issues' && !(x.item.Status === 'crit' || x.item.Status === 'warn')) { show = false; }
+        if (q && x.text.indexOf(q) < 0) { show = false; }
+        x.node.classList.toggle('hidden', !show);
+        var d = x.node.querySelector('.detail');
+        if (d) { d.classList.toggle('hidden', !tech); }
+        if (show) { visible++; }
+      });
+      n.tables.forEach(function (x) {
+        var show = (tech || x.table.Client) && state.filter !== 'issues' && (!q || x.text.indexOf(q) >= 0);
+        x.node.classList.toggle('hidden', !show);
+        if (show) { visible++; }
+      });
+      var hideCard = visible === 0 && (state.filter === 'issues' || q);
+      n.card.classList.toggle('hidden', !!hideCard);
+      n.chip.classList.toggle('hidden', !!hideCard);
+      n.empty.classList.toggle('hidden', visible > 0);
+      if (q && visible) { n.card.open = true; }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#viewSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-view') === state.view); });
+    Array.prototype.forEach.call(document.querySelectorAll('#filterSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-filter') === state.filter); });
+    renderAdvice();
+    try { localStorage.setItem('fm-xray-ui', JSON.stringify({ view: state.view, filter: state.filter })); } catch (e) { }
+  }
+
+  document.getElementById('viewSeg').addEventListener('click', function (e) { var v = e.target.getAttribute('data-view'); if (v) { state.view = v; apply(); } });
+  document.getElementById('filterSeg').addEventListener('click', function (e) { var f = e.target.getAttribute('data-filter'); if (f) { state.filter = f; apply(); } });
+  document.getElementById('search').addEventListener('input', function (e) { state.q = e.target.value; apply(); });
+  document.getElementById('expand').addEventListener('click', function () { nodes.forEach(function (n) { n.card.open = true; }); });
+  document.getElementById('collapse').addEventListener('click', function () { nodes.forEach(function (n) { n.card.open = false; }); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  window.addEventListener('beforeprint', function () { nodes.forEach(function (n) { if (!n.card.classList.contains('hidden')) { n.card.open = true; } }); });
+
+  var notes = document.getElementById('notes');
+  var notesPrint = document.getElementById('notesPrint');
+  var noteKey = 'fm-xray-notes-' + data.Id;
+  try { notes.value = localStorage.getItem(noteKey) || ''; } catch (e) { }
+  function syncNotes() { notesPrint.textContent = notes.value; try { localStorage.setItem(noteKey, notes.value); } catch (e) { } }
+  notes.addEventListener('input', syncNotes);
+  syncNotes();
+  apply();
+}());
+</script>
+</body>
+</html>
