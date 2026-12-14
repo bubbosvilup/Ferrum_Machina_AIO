@@ -10,7 +10,7 @@
 | M04 | Catalogo, ricerca e importazione | Approvata dal proprietario e consolidata su origin/main al checkpoint 4d1923f |
 | M05 | Esecuzione nativa e risoluzione parametri | Consolidata su origin/main a 7e58697; collaudo manuale positivo salvo whoami R2, con test console positivo e verifica manuale pendente |
 | M06 | Esportazione TXT della lavorazione | Approvata dopo esclusione del rumore degli spostamenti, consolidata su origin/main a f02ffea |
-| M07 | Comandi e procedure personalizzate | M07 e R2 consolidate in main su autorizzazione del proprietario; build i386 e test console pertinenti superati, collaudo manuale delle ultime modifiche pendente |
+| M07 | Comandi e procedure personalizzate | M07, R2, R3 consolidate in main; R4 (kit chiavetta, lavorazioni 8 MiB, revisione) compilata in cross-build e testata su console Linux, build/test Windows e collaudo manuale pendenti al proprietario |
 | M08 | Tagliando PC | Non iniziata |
 | M09 | Collaudo multipiattaforma e distribuzione portable | Non iniziata |
 

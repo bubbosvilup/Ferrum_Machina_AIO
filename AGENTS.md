@@ -1,5 +1,12 @@
 # Ferrum Machina (FM)
 
+## M07 R4 - 14 dicembre 2026
+
+Il proprietario ha chiesto il kit chiavetta (FM_Avvia/FM_Chiudi), la sua inclusione nella
+build e una revisione completa del codice, con push diretto su main. Vedere docs/M07_R4.md.
+Verifiche svolte su cross-build Linux (FPC 3.2.2 i386-win32, LCL Lazarus 3.0) e test console
+Linux; build con lo stack approvato, test Windows e collaudi manuali restano al proprietario.
+
 ## Consolidamento corrente - 8 dicembre 2026
 
 Il proprietario autorizza commit, integrazione di tutti i rami e push ordinario

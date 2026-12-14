@@ -87,6 +87,30 @@
         "${workspaceFolder}/scripts/package-m02.ps1"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "FM: prepara distribuzione portable (kit chiavetta)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/package-portable.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: prepara distribuzione portable con pacchetti Arsenal",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/package-portable.ps1",
+        "-Arsenal",
+        "${workspaceFolder}/../FerrumMachina-Arsenal"
+      ],
+      "problemMatcher": []
     }
   ]
 }

@@ -23,4 +23,9 @@ foreach ($project in @('src/FerrumMachina.lpi', 'src/ferrum_machina_m00.lpi', 't
   & $Lazbuild "--pcp=$configPath" "--compiler=$Compiler" --build-all "--cpu=$Cpu" "--os=$targetOs" --widgetset=win32 --opt=-Xs (Join-Path $projectRoot $project)
   if ($LASTEXITCODE -ne 0) { throw "Build fallita: $project (codice $LASTEXITCODE)" }
 }
-Write-Host "Build pronta in dist/$Cpu-$targetOs. I test e la GUI vanno eseguiti separatamente."
+# Kit chiavetta: avvio/chiusura da USB exFAT/FAT32 (copia di lavoro su NTFS locale).
+$distDir = Join-Path $projectRoot "dist/$Cpu-$targetOs"
+foreach ($kitFile in @('FM_Avvia.cmd', 'FM_Chiudi.cmd')) {
+  Copy-Item -LiteralPath (Join-Path $projectRoot "portable/$kitFile") -Destination $distDir -Force
+}
+Write-Host "Build pronta in dist/$Cpu-$targetOs (con FM_Avvia.cmd e FM_Chiudi.cmd). I test e la GUI vanno eseguiti separatamente."

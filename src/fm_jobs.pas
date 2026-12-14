@@ -42,7 +42,11 @@ procedure FillOSVersions(const Family: string; Items: TStrings);
 function HasValidJobBackup(const Path: string): Boolean;
 procedure RecoverJobBackup(const Path: string);
 
-const OtherMacVersion = 'Altra versione';
+const
+  OtherMacVersion = 'Altra versione';
+  // Le card conservano il testo completo dei comandi (originale, corrente, risolto) e lo
+  // storico quello di ogni esecuzione: con script PowerShell estesi 1 MiB non basta.
+  MaxJobBytes = 8 * 1048576;
 
 implementation
 
@@ -175,7 +179,7 @@ var Data: TJSONData; Obj: TJSONObject; I: Integer;
       raise Exception.Create('Data/ora fuori intervallo: ' + Key);
   end;
 begin
-  if (Length(Content) > 1048576) or
+  if (Length(Content) > MaxJobBytes) or
     (FindInvalidUTF8Codepoint(PChar(Content), Length(Content)) <> -1) then
     raise Exception.Create('JSON troppo grande o codifica UTF-8 non valida.');
   Data := GetJSON(Content);
@@ -243,7 +247,7 @@ class function TJob.LoadJob(const Path: string): TJob;
 var Content: string; Data: TJSONObject;
 begin
   CheckPath(Path);
-  Content := ReadUTF8(Path); Data := ParseJob(Content);
+  Content := ReadUTF8(Path, MaxJobBytes); Data := ParseJob(Content);
   try CheckNumberPath(Path, Data); except Data.Free; raise; end;
   Result := TJob.Create;
   Result.FData := Data; Result.FPath := ExpandFileNameUTF8(Path);
@@ -277,7 +281,7 @@ begin
       raise Exception.Create('Identità della lavorazione non modificabile.');
   if Data.AsJSON = FData.AsJSON then Exit;
   CheckPath(FPath);
-  Previous := ReadUTF8(FPath); ValidateContent(Previous);
+  Previous := ReadUTF8(FPath, MaxJobBytes); ValidateContent(Previous);
   if Previous <> FSnapshot then
     raise Exception.Create('File modificato da un altro processo. Modifiche locali conservate: non sovrascritto.');
   Candidate := TJSONObject(Data.Clone);
@@ -297,7 +301,7 @@ var Data: TJSONObject;
 begin
   Result := False;
   try
-    CheckPath(Path); Data := ParseJob(ReadUTF8(Path + '.bak'));
+    CheckPath(Path); Data := ParseJob(ReadUTF8(Path + '.bak', MaxJobBytes));
     try CheckNumberPath(Path, Data); Result := True; finally Data.Free; end;
   except Result := False; end;
 end;
@@ -305,7 +309,7 @@ end;
 procedure RecoverJobBackup(const Path: string);
 var Content: string; Data: TJSONObject;
 begin
-  CheckPath(Path); Content := ReadUTF8(Path + '.bak'); Data := ParseJob(Content);
+  CheckPath(Path); Content := ReadUTF8(Path + '.bak', MaxJobBytes); Data := ParseJob(Content);
   try CheckNumberPath(Path, Data); finally Data.Free; end;
   WriteValidatedUTF8(Path, Content, @ValidateContent);
 end;

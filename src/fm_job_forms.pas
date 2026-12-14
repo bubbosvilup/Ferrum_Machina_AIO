@@ -76,21 +76,21 @@ begin
   Result := nil;
   try
     Result := TJob.LoadJob(Path);
-    ValidateBoardJSON(ReadUTF8(Path));
+    ValidateBoardJSON(ReadUTF8(Path, MaxJobBytes));
   except
     on E: Exception do begin
       OriginalError := E.Message;
       FreeAndNil(Result);
       BackupOK := HasValidJobBackup(Path);
       if BackupOK then
-        try ValidateBoardJSON(ReadUTF8(Path + '.bak')); except BackupOK := False; end;
+        try ValidateBoardJSON(ReadUTF8(Path + '.bak', MaxJobBytes)); except BackupOK := False; end;
       if BackupOK then begin
         if MessageDlg('Recupero lavorazione', OriginalError + LineEnding +
           UTF8String('È disponibile un backup valido. Ripristinarlo nel file principale?'),
           mtConfirmation, [mbYes, mbNo], 0) <> mrYes then Exit;
         try
           RecoverJobBackup(Path); Result := TJob.LoadJob(Path);
-          ValidateBoardJSON(ReadUTF8(Path));
+          ValidateBoardJSON(ReadUTF8(Path, MaxJobBytes));
         except on RecoveryError: Exception do
         begin
           FreeAndNil(Result);

@@ -32,6 +32,26 @@ begin
   Check(Failed, 'File non valido accettato: ' + Path);
 end;
 
+// Script PowerShell estesi (Debloat, Radiografia...) restano nella card e nello storico:
+// una lavorazione realistica supera 1 MiB e deve restare salvabile fino a MaxJobBytes.
+procedure LargeJobChecks;
+var Big: TJob; Again: TJob; Text, BigPath: string; Failed: Boolean;
+begin
+  Big := TJob.CreateJob('grande', 'Fisso', 'Windows', '11');
+  try
+    BigPath := Big.Path;
+    Text := StringOfChar('x', 3 * 1048576);
+    Big.Save(Text, 'note');
+    Check(Length(ReadUTF8(BigPath, MaxJobBytes)) > 3 * 1048576, 'Lavorazione da 3 MiB non salvata');
+    Again := TJob.LoadJob(BigPath);
+    try Check(Again.Description = Text, 'Lavorazione grande non riletta'); finally Again.Free; end;
+    Check(HasValidJobBackup(BigPath), 'Backup della lavorazione grande non valido');
+    Failed := False;
+    try Big.Save(StringOfChar('y', MaxJobBytes), 'note'); except Failed := True; end;
+    Check(Failed and (Big.Description = Text), 'Lavorazione oltre MaxJobBytes accettata');
+  finally Big.Free; end;
+end;
+
 procedure Run;
 var Job, Reloaded: TJob; Path, Before, Backup, Content: string;
   Obj: TJSONObject; Versions: TStringList; Failed: Boolean; Lock: TFileStream;
@@ -54,6 +74,7 @@ begin
     Failed := False;
     try WriteValidatedUTF8(Path, Before, @ValidJSON, False); except Failed := True; end;
     Check(Failed and (ReadUTF8(Path) = Before), 'Pubblicazione senza sostituzione non rispettata');
+    LargeJobChecks;
     Obj := TJSONObject(GetJSON(Before));
     try
       Check((TJSONArray(Obj.Find('history')).Count = 0) and

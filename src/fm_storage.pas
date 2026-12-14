@@ -22,7 +22,7 @@ function SnapCoordinate(Value: Integer): Integer;
 procedure WriteAtomicUTF8(const Path, Content: string);
 procedure WriteValidatedUTF8(const Path, Content: string;
   Validator: TUTF8Validator; ReplaceExisting: Boolean = True);
-function ReadUTF8(const Path: string): string;
+function ReadUTF8(const Path: string; MaxBytes: Int64 = 1048576): string;
 procedure SaveState(const Path: string; const State: TCardState);
 function LoadState(const Path: string): TCardState;
 procedure RecoverStateFromBackup(const Path: string);
@@ -46,14 +46,14 @@ begin
   Result := ((Value + GridSize div 2) div GridSize) * GridSize;
 end;
 
-function ReadUTF8(const Path: string): string;
+function ReadUTF8(const Path: string; MaxBytes: Int64): string;
 var Stream: TFileStream;
 begin
   Result := '';
   Stream := TFileStream.Create(Path, fmOpenRead or fmShareDenyWrite);
   try
-    if Stream.Size > 1048576 then
-      raise Exception.Create('File M00 troppo grande (massimo 1 MiB).');
+    if Stream.Size > MaxBytes then
+      raise Exception.Create('File troppo grande (massimo ' + IntToStr(MaxBytes) + ' byte): ' + Path);
     SetLength(Result, Stream.Size);
     if Length(Result) > 0 then Stream.ReadBuffer(Result[1], Length(Result));
   finally
@@ -81,8 +81,9 @@ begin
     finally
       Stream.Free;
     end;
-    if ValidateJSON then ParseState(ReadUTF8(Temp));
-    if Assigned(Validator) then Validator(ReadUTF8(Temp));
+    // Rilettura di controllo: il temporaneo non puo' superare quanto appena scritto.
+    if ValidateJSON then ParseState(ReadUTF8(Temp, Length(Content)));
+    if Assigned(Validator) then Validator(ReadUTF8(Temp, Length(Content)));
     {$IFDEF MSWINDOWS}
     MoveFlags := $00000008; // MOVEFILE_WRITE_THROUGH, disponibile su XP.
     if ReplaceExisting then MoveFlags := MoveFlags or MOVEFILE_REPLACE_EXISTING;
@@ -90,6 +91,9 @@ begin
       MoveFlags) then
       raise Exception.Create('Sostituzione del file fallita: ' + SysErrorMessage(GetLastError));
     {$ELSE}
+    // rename() POSIX sostituisce sempre: rispettare esplicitamente la pubblicazione esclusiva.
+    if not ReplaceExisting and (FileExistsUTF8(Path) or DirectoryExistsUTF8(Path)) then
+      raise Exception.Create('Sostituzione del file fallita: destinazione già presente.');
     if fpRename(PChar(Temp), PChar(Path)) <> 0 then
       raise Exception.Create('Sostituzione del file fallita: ' + SysErrorMessage(fpgeterrno));
     {$ENDIF}

@@ -92,7 +92,8 @@ begin
   Root:=Copy(Base,1,3); W:=UTF8Decode(Root); Flags:=0; MaxPart:=0;
   WinCheck(GetVolumeInformationW(PWideChar(W),nil,0,nil,@MaxPart,@Flags,@FS[0],Length(FS)),'Filesystem non rilevato');
   if not ProtectedScriptVolume(UTF8Encode(UnicodeString(PWideChar(@FS[0]))),Flags,GetDriveTypeW(PWideChar(W))) then
-    raise Exception.Create('Script PowerShell su file: serve un volume locale NTFS con ACL. FAT32/exFAT e percorsi remoti non offrono la protezione richiesta.');
+    raise Exception.Create('Script PowerShell su file: serve un volume locale NTFS con ACL. FAT32/exFAT e percorsi remoti non offrono la protezione richiesta. '+
+      'Da chiavetta exFAT/FAT32 avviare FM con FM_Avvia.cmd: usa una copia di lavoro sul disco locale.');
   // Bloccare ogni componente impedisce sostituzioni del percorso tramite rename/junction.
   Current:=Root; LockDirectory(Current); Rest:=Copy(Base,4,Length(Base));
   while Rest<>'' do begin

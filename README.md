@@ -4,6 +4,14 @@ Main unificato fino a M07 R2 per autorizzazione del proprietario. Build Windows
 i386 e test console catalogo/FMP e script PowerShell superati. Collaudi manuali
 delle ultime modifiche ancora pendenti; i vincoli sono nel report R2.
 
+## M07 R4 — kit chiavetta e revisione
+
+`FM_Avvia.cmd` / `FM_Chiudi.cmd` per usare FM da chiavette exFAT/FAT32 (Ventoy)
+tramite una copia di lavoro su NTFS locale; lavorazioni fino a 8 MiB per gli script
+PowerShell estesi. [Note e verifiche](docs/M07_R4.md).
+Build: task VS Code predefinito (kit copiato in `dist/i386-win32`); distribuzione:
+`.\scripts\package-portable.ps1 [-Arsenal ..\FerrumMachina-Arsenal]`.
+
 ## M07 R2 — script PowerShell estesi
 
 Passaggio automatico a file .ps1 UTF-8 BOM protetti, parser delle graffe corretto,
