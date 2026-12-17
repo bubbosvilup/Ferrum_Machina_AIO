@@ -1,8 +1,10 @@
-# FM Allestimento 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Allestimento 1.1 - Windows PowerShell 5.1 - Windows 10/11
 # Installa i programmi di base sui PC nuovi tramite winget (Gestione pacchetti Windows).
 # Solo pacchetti dal catalogo ufficiale con ID esatto: nessuno script remoto viene scaricato o eseguito.
+# Chrome: se winget fallisce (tipico: hash dell'MSI di Google cambiato prima del catalogo), ripiego sull'MSI
+# Enterprise ufficiale di Google, installato solo se la firma Authenticode e' valida e intestata a Google LLC.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.1.0'
 
 $FMGroups = [ordered]@{
     'browser' = 'Browser'
@@ -43,6 +45,14 @@ $FMApps = @(
     @{ Key = 'malwarebytes';Name = 'Malwarebytes';                     Id = 'Malwarebytes.Malwarebytes';         Source = 'winget';  Group = 'extra';   Presets = '';    User = $false }
 )
 $FMPresetNames = @{ 'B' = 'Base'; 'O' = 'Ufficio'; 'G' = 'Gaming' }
+# Ripiego diretto per i pacchetti che winget non riesce a installare: MSI ufficiale firmato dal produttore.
+$FMDirect = @{
+    'chrome' = @{
+        Url64  = 'https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi'
+        Url32  = 'https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise.msi'
+        Signer = 'Google LLC'
+    }
+}
 $FMAppInstallerFamily = 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe'
 $FMAppInstallerStore = 'ms-windows-store://pdp/?productid=9NBLGGH4NNS1'
 
@@ -57,6 +67,7 @@ $FMWingetCodes = @{
     -1978334965 = @('Installato', 'il programma di installazione ha avviato il riavvio') # 0x8A15010B
     -1978335212 = @('Errore', 'pacchetto non trovato nel catalogo')                # 0x8A150014
     -1978335216 = @('Errore', 'nessun installer adatto a questo PC')               # 0x8A150010
+    -1978335215 = @('Errore', 'hash dell''installer diverso dal catalogo winget')    # 0x8A150011
     -1978335224 = @('Errore', 'download non riuscito')                             # 0x8A150008
     -1978334969 = @('Errore', 'manca la connessione di rete')                      # 0x8A150107
     -1978334971 = @('Errore', 'disco pieno')                                       # 0x8A150105
@@ -211,6 +222,51 @@ function Show-FMList([object[]]$Items, [bool]$Upgrade) {
     Write-Host '         I = installa   Q = esci senza installare' -ForegroundColor DarkCyan
 }
 
+function Get-FMMsiOutcome([int]$Code) {
+    switch ($Code) {
+        0       { return [pscustomobject]@{ Outcome = 'Installato'; Note = ''; Reboot = $false } }
+        1641    { return [pscustomobject]@{ Outcome = 'Installato'; Note = 'il programma di installazione ha avviato il riavvio'; Reboot = $true } }
+        3010    { return [pscustomobject]@{ Outcome = 'Installato'; Note = 'riavvio necessario'; Reboot = $true } }
+        1638    { return [pscustomobject]@{ Outcome = 'Gia presente'; Note = 'altra versione gia installata'; Reboot = $false } }
+        1618    { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'altra installazione in corso (1618)'; Reboot = $false } }
+        1602    { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'annullato (1602)'; Reboot = $false } }
+        default { return [pscustomobject]@{ Outcome = 'Errore'; Note = ('errore msiexec {0}' -f $Code); Reboot = $false } }
+    }
+}
+
+function Save-FMDownload([string]$Url, [string]$Path) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $old = $ProgressPreference; $ProgressPreference = 'SilentlyContinue'   # PS 5.1: la barra rallenta molto il download
+    try { Invoke-WebRequest -Uri $Url -OutFile $Path -UseBasicParsing } finally { $ProgressPreference = $old }
+}
+
+function Test-FMSigner([string]$Path, [string]$Signer) {
+    $sig = Get-AuthenticodeSignature -LiteralPath $Path
+    if ($sig.Status -ne 'Valid' -or -not $sig.SignerCertificate) { return $false }
+    return ($sig.SignerCertificate.Subject -match ('(^|,\s*)O="?' + [regex]::Escape($Signer) + '"?(,|$)'))
+}
+
+function Invoke-FMMsi([string]$Path) {
+    $p = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + $Path + '"'), '/qn', '/norestart') -PassThru
+    $null = $p.Handle
+    $p.WaitForExit()
+    if ($null -eq $p.ExitCode) { return -1 }
+    return [int]$p.ExitCode
+}
+
+function Install-FMDirect([object]$Item) {
+    $d = $FMDirect[$Item.Key]
+    $url = if ([Environment]::Is64BitOperatingSystem) { $d.Url64 } else { $d.Url32 }
+    $file = Join-Path $env:TEMP ('fm-allestimento-' + $Item.Key + '-' + [guid]::NewGuid().ToString('N') + '.msi')
+    try {
+        try { Save-FMDownload $url $file } catch { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'download MSI non riuscito: ' + $_.Exception.Message; Reboot = $false; Code = $null } }
+        if (-not (Test-FMSigner $file $d.Signer)) { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'MSI scartato: firma non valida o non di ' + $d.Signer; Reboot = $false; Code = $null } }
+        $code = Invoke-FMMsi $file
+        $o = Get-FMMsiOutcome $code
+        return [pscustomobject]@{ Outcome = $o.Outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code }
+    } finally { Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue }
+}
+
 function Install-FMItem([string]$Winget, [object]$Item, [string[]]$Common) {
     $args1 = @('install', '--id', $Item.Id, '--exact', '--source', $Item.Source, '--silent',
         '--accept-package-agreements', '--accept-source-agreements') + $Common
@@ -224,6 +280,12 @@ function Install-FMItem([string]$Winget, [object]$Item, [string[]]$Common) {
         break
     }
     $o = Get-FMOutcome $code
+    if ($o.Outcome -eq 'Errore' -and $FMDirect.ContainsKey($Item.Key)) {
+        Write-Host ('    winget non riuscito ({0}): provo il pacchetto MSI ufficiale firmato...' -f $o.Note) -ForegroundColor Yellow
+        $r = Install-FMDirect $Item
+        $note = 'MSI ufficiale' + $(if ($r.Note) { ': ' + $r.Note } else { '' }) + ' (winget: ' + $o.Note + ')'
+        return [pscustomobject]@{ Name = $Item.Name; Outcome = $r.Outcome; Note = $note; Reboot = $r.Reboot; Code = $r.Code }
+    }
     return [pscustomobject]@{ Name = $Item.Name; Outcome = $o.Outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code }
 }
 

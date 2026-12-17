@@ -24,6 +24,8 @@ Per la catena completa basta importare `FM_Preparazione_PC_Nuovo.fmp`. Ogni pass
    - `Q`: esce.
 4. Conferma con `S`, installazione in sequenza e riepilogo finale. Se un'installazione è occupata, viene ritentata una volta dopo 30 secondi.
 
+**Chrome:** il pacchetto `Google.Chrome` di winget punta all'MSI Enterprise di Google, che cambia a ogni rilascio prima che il catalogo venga aggiornato: winget rifiuta l'installazione per hash non corrispondente (`0x8A150011`). Se l'installazione di Chrome con winget fallisce per qualsiasi motivo, lo script scarica l'MSI Enterprise ufficiale da `dl.google.com` (64 o 32 bit). Lo installa con `msiexec /qn` solo se la firma Authenticode è valida e intestata a Google LLC, poi cancella il file temporaneo.
+
 Se winget manca, lo script prova a registrare App Installer. Se non basta, apre la pagina dello Store per aggiornarlo.
 
 I programmi segnati "solo utente corrente" (Telegram) si installano nel profilo che esegue FM. Spotify è escluso: rifiuta l'installazione da amministratore.

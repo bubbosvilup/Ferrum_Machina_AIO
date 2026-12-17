@@ -19,7 +19,7 @@ ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Allestimento.ps1"
 DEBLOAT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
 OUT_DIR = ROOT / "Windows" / "Configurazione"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PROC_VERSION = "1.0.0"
 ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
 
@@ -45,7 +45,8 @@ def main():
             "Installa in modo silenzioso i programmi scelti dal tecnico tramite winget, solo dal "
             "catalogo ufficiale e con ID esatto. Preset Base (Chrome, 7-Zip, VLC, Acrobat Reader, "
             "Visual C++), Ufficio e Gaming, oppure selezione libera; i programmi gia presenti vengono "
-            "riconosciuti e saltati. Facoltativo: aggiornamento dei programmi gia installati. Se winget "
+            "riconosciuti e saltati. Se winget non riesce a installare Chrome, ripiego sull'MSI Enterprise "
+            "ufficiale di Google con verifica della firma. Facoltativo: aggiornamento dei programmi gia installati. Se winget "
             "manca prova a registrare App Installer. Riepilogo finale con esiti. Windows PowerShell 5.1."
         ),
         "category": "configuration",
@@ -67,6 +68,7 @@ def main():
             "https://learn.microsoft.com/en-us/windows/package-manager/winget/export",
             "https://learn.microsoft.com/en-us/windows/package-manager/winget/returnCodes",
             "https://github.com/microsoft/winget-pkgs",
+            "https://chromeenterprise.google/download/",
         ],
     }
     if not ID_RE.match(command["id"]):
