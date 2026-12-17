@@ -19,13 +19,17 @@ Assert ($keys.Count -eq @($keys | Select-Object -Unique).Count) 'chiavi univoche
 Assert ($ids.Count -eq @($ids | Select-Object -Unique).Count) 'ID univoci'
 foreach ($a in $FMApps) {
     Assert ($FMGroups.Contains($a.Group)) "gruppo valido per $($a.Key)"
-    Assert ($a.Presets -match '^[BOG]*$') "preset validi per $($a.Key)"
+    Assert ($a.Presets -match '^B?$') "preset validi per $($a.Key)"
     Assert ($a.Source -eq 'winget' -or $a.Source -eq 'msstore') "origine valida per $($a.Key)"
     if ($a.Source -eq 'winget') { Assert ($a.Id -match '^[A-Za-z0-9+._-]+\.[A-Za-z0-9+._-]+$') "ID winget valido: $($a.Id)" }
     else { Assert ($a.Id -match '^[0-9A-Z]{12}$') "ID Store valido: $($a.Id)" }
 }
 $base = @($FMApps | Where-Object { $_.Presets.Contains('B') } | ForEach-Object { $_.Key })
-Assert (($base -join ',') -eq 'chrome,7zip,vlc,acrobat,vcredist64,vcredist86') "preset Base: $($base -join ',')"
+Assert (($base -join ',') -eq 'acrobat,7zip,chrome,vcredist64,vcredist86,vlc') "preset Base: $($base -join ',')"
+Assert (@($FMApps | Where-Object { $_.Presets -eq 'B' -and $_.Group -ne 'base' }).Count -eq 0) 'Base solo nella lista base'
+Assert (($FMApps | Where-Object Key -eq 'acrobat').Id -eq 'Adobe.Acrobat.Reader.64-bit' -and ($FMApps | Where-Object Key -eq 'acrobat').Source -eq 'winget') 'Acrobat: solo installer winget ufficiale 64 bit'
+Assert (@($FMApps | Where-Object { $_.Id -match 'Photoshop|McAfee' }).Count -eq 0) 'nessun Photoshop Express o McAfee'
+Assert (@($FMApps)[6].Key -eq 'libreoffice') 'LibreOffice primo degli opzionali'
 Assert (@($FMApps | Where-Object { $_.Id -eq 'Spotify.Spotify' }).Count -eq 0) 'Spotify escluso (rifiuta installazione da amministratore)'
 
 # --- Funzioni pure
@@ -156,7 +160,7 @@ Assert (@($script:calls | Where-Object { $_ -like 'upgrade --all*' }).Count -eq 
 Assert (@($script:out | Where-Object { $_ -like 'WARN *riavvio*' }).Count -eq 1) 'avviso riavvio'
 Assert (@(Get-ChildItem -LiteralPath $env:TEMP -Filter 'fm-allestimento-*.json' -ErrorAction SilentlyContinue).Count -eq 0) 'file di export rimosso'
 
-# --- Preset Gaming poi annulla con Q: nessuna installazione
+# --- Comando non valido (G non esiste piu), conferma negata, poi Q: nessuna installazione
 Reset-World
 foreach ($a in @('G', 'I', 'N', 'Q')) { $script:answers.Add($a) }
 Invoke-FMAllestimento

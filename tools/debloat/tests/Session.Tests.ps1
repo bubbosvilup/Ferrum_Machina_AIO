@@ -71,7 +71,7 @@ function Write-Host { param([Parameter(ValueFromRemainingArguments)]$Rest) if ($
 
 # --- Scenario 1: preselezione consigliata + punto di ripristino
 New-World
-foreach ($a in @('D 1', '', 'U', '', 'V', '', 'P', 'A', 'RIMUOVI', 'S', '')) { $script:answers.Enqueue($a) }
+foreach ($a in @('D 1', '', 'U', '', 'V', '', 'P', 'A', 's', 'S', '')) { $script:answers.Enqueue($a) }
 Start-FMSession
 $L = ($script:log | Where-Object { $_ -notlike 'H: *' }) -join "`n"; if ($env:FM_TEST_VERBOSE) { [Console]::WriteLine($L) }
 Assert ($L -match 'Checkpoint-Computer') 'punto di ripristino creato'
@@ -87,9 +87,9 @@ Assert (-not $script:present['K1'] -and -not $script:present['K2'] -and $script:
 
 # --- Scenario 2: annullamento alla conferma -> nessuna modifica
 New-World
-foreach ($a in @('T', 'A', 'rimuovi')) { $script:answers.Enqueue($a) }
+foreach ($a in @('T', 'A', 'forse', 'n')) { $script:answers.Enqueue($a) }
 Start-FMSession
-Assert (-not ($script:log -match '^(Remove-|Start-Process|Checkpoint)')) 'conferma errata: nessuna operazione'
+Assert (-not ($script:log -match '^(Remove-|Start-Process|Checkpoint)')) 'risposta n: nessuna operazione'
 
 # --- Scenario 3: uscita immediata
 New-World
@@ -106,7 +106,7 @@ $items = @($r.Candidates)
 $n = 0; for ($i = 0; $i -lt $items.Count; $i++) { if ($items[$i].Label -like 'McAfee (suite*') { $n = $i + 1 } }
 $w = 0; for ($i = 0; $i -lt $items.Count; $i++) { if ($items[$i].Label -like 'WildTangent*') { $w = $i + 1 } }
 Assert ($n -gt 0 -and $w -gt 0) 'McAfee e WildTangent in elenco'
-foreach ($a in @('N', "$n,$w", 'A', 'RIMUOVI', 'n', '')) { $script:answers.Enqueue($a) }
+foreach ($a in @('N', "$n,$w", 'A', 's', 'n', '')) { $script:answers.Enqueue($a) }
 Start-FMSession
 $L = ($script:log | Where-Object { $_ -notlike 'H: *' }) -join "`n"; if ($env:FM_TEST_VERBOSE) { [Console]::WriteLine($L) }
 Assert ($L -notmatch 'Checkpoint-Computer') 'punto di ripristino saltato su richiesta'

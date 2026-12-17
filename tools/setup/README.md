@@ -14,10 +14,14 @@ Per la catena completa basta importare `FM_Preparazione_PC_Nuovo.fmp`. Ogni pass
 ## Uso
 
 1. Lanciare da FM come amministratore, con il PC connesso a Internet.
-2. Il preset **Base** è preselezionato: Chrome, 7-Zip, VLC, Acrobat Reader e Visual C++. I programmi già presenti vengono riconosciuti e non selezionati.
+2. Due liste:
+   - **Preparazione base**, preselezionata: Adobe Acrobat Reader 64 bit, 7-Zip, Chrome, Visual C++ 2015-2022 (64 e 32 bit), VLC.
+   - **Opzionali**: LibreOffice, Firefox, Brave, Thunderbird, PDF24, Notepad++, Paint.NET, IrfanView, TeamViewer, Zoom, Teams, WhatsApp, Telegram, .NET 8, Java 8, Steam, Epic Games, Google Drive, iTunes, Malwarebytes.
+
+   I programmi già presenti vengono riconosciuti e non selezionati. Acrobat Reader usa solo l'installer offline ufficiale a 64 bit (`Adobe.Acrobat.Reader.64-bit`), senza le offerte aggiuntive (Photoshop Express, McAfee) degli installer web di Adobe.
 3. Comandi del menu:
    - numeri o intervalli (`1,4,7-9`): selezionano o deselezionano;
-   - `B`, `O`, `G`: applicano i preset Base, Ufficio o Gaming;
+   - `B`: torna alla preparazione base;
    - `N`: deseleziona tutto;
    - `A`: aggiorna anche i programmi già installati;
    - `I`: installa;
