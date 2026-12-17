@@ -9,6 +9,8 @@
 | FM Radiografia | 1.0.0 | Windows 10/11 | Diagnostica | Comando | Sperimentale | [FM_Radiografia.fmp](Windows/Diagnostica/FM_Radiografia.fmp) |
 | FM Allestimento | 1.2.0 | Windows 10/11 | Configurazione | Comando | Sperimentale | [FM_Allestimento.fmp](Windows/Configurazione/FM_Allestimento.fmp) |
 | FM Preparazione PC nuovo (Debloat → Allestimento) | 1.0.0 (Debloat 3.1.0, Allestimento 1.2.0) | Windows 10/11 | Configurazione | Procedura | Sperimentale | [FM_Preparazione_PC_Nuovo.fmp](Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp) |
+| FM Sicurezza pre-intervento | 1.0.0 | Windows 10/11 | Operazioni critiche | Comando | Sperimentale | [FM_Sicurezza_Pre_Intervento.fmp](Windows/OperazioniCritiche/FM_Sicurezza_Pre_Intervento.fmp) |
+| FM Salvataggio dati | 1.0.0 | Windows 10/11 | Configurazione | Comando | Sperimentale | [FM_Salvataggio_Dati.fmp](Windows/Configurazione/FM_Salvataggio_Dati.fmp) |
 
 Tipi ammessi: Comando, Raccolta, Procedura.
 
