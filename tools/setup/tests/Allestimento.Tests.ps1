@@ -19,13 +19,17 @@ Assert ($keys.Count -eq @($keys | Select-Object -Unique).Count) 'chiavi univoche
 Assert ($ids.Count -eq @($ids | Select-Object -Unique).Count) 'ID univoci'
 foreach ($a in $FMApps) {
     Assert ($FMGroups.Contains($a.Group)) "gruppo valido per $($a.Key)"
-    Assert ($a.Presets -match '^[BOG]*$') "preset validi per $($a.Key)"
+    Assert ($a.Presets -match '^B?$') "preset validi per $($a.Key)"
     Assert ($a.Source -eq 'winget' -or $a.Source -eq 'msstore') "origine valida per $($a.Key)"
     if ($a.Source -eq 'winget') { Assert ($a.Id -match '^[A-Za-z0-9+._-]+\.[A-Za-z0-9+._-]+$') "ID winget valido: $($a.Id)" }
     else { Assert ($a.Id -match '^[0-9A-Z]{12}$') "ID Store valido: $($a.Id)" }
 }
 $base = @($FMApps | Where-Object { $_.Presets.Contains('B') } | ForEach-Object { $_.Key })
-Assert (($base -join ',') -eq 'chrome,7zip,vlc,acrobat,vcredist64,vcredist86') "preset Base: $($base -join ',')"
+Assert (($base -join ',') -eq 'acrobat,7zip,chrome,vcredist64,vcredist86,vlc') "preset Base: $($base -join ',')"
+Assert (@($FMApps | Where-Object { $_.Presets -eq 'B' -and $_.Group -ne 'base' }).Count -eq 0) 'Base solo nella lista base'
+Assert (($FMApps | Where-Object Key -eq 'acrobat').Id -eq 'Adobe.Acrobat.Reader.64-bit' -and ($FMApps | Where-Object Key -eq 'acrobat').Source -eq 'winget') 'Acrobat: solo installer winget ufficiale 64 bit'
+Assert (@($FMApps | Where-Object { $_.Id -match 'Photoshop|McAfee' }).Count -eq 0) 'nessun Photoshop Express o McAfee'
+Assert (@($FMApps)[6].Key -eq 'libreoffice') 'LibreOffice primo degli opzionali'
 Assert (@($FMApps | Where-Object { $_.Id -eq 'Spotify.Spotify' }).Count -eq 0) 'Spotify escluso (rifiuta installazione da amministratore)'
 
 # --- Funzioni pure
@@ -43,6 +47,12 @@ Assert ($null -eq (Get-FMWingetVersion 'boh')) 'versione illeggibile'
 Assert ((@(ConvertFrom-FMSelection '1,3-5' 10) -join ',') -eq '0,2,3,4') 'selezione'
 Assert ($null -eq (ConvertFrom-FMSelection '0' 10)) 'selezione fuori intervallo'
 Assert ($null -eq (ConvertFrom-FMSelection 'x' 10)) 'selezione non valida'
+$r = Get-FMOutcome -1978335215; Assert ($r.Outcome -eq 'Errore' -and $r.Note -match 'hash') '0x8A150011 hash'
+Assert ((Get-FMMsiOutcome 0).Outcome -eq 'Installato') 'msi 0'
+$r = Get-FMMsiOutcome 3010; Assert ($r.Outcome -eq 'Installato' -and $r.Reboot) 'msi 3010'
+Assert ((Get-FMMsiOutcome 1638).Outcome -eq 'Gia presente') 'msi 1638'
+Assert ((Get-FMMsiOutcome 1603).Note -match '1603') 'msi 1603'
+Assert ($FMDirect.ContainsKey('chrome') -and $FMDirect['chrome'].Url64 -like 'https://dl.google.com/*') 'ripiego Chrome da dl.google.com'
 
 # --- Codice di uscita mancante: mai considerato riuscito
 function Start-Process { param($FilePath, $ArgumentList, [switch]$NoNewWindow, [switch]$PassThru) $p = [pscustomobject]@{ ExitCode = $null }; $p | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value { }; $p }
@@ -88,6 +98,35 @@ function Reset-World {
     $script:FMResults = $null
 }
 function Get-FMWingetVersionText { param($Winget) 'v1.9.25200' }
+function Save-FMDownload { param($Url, $Path) $script:downloads += $Url; if ($script:downloadFails) { throw 'rete giu' }; Set-Content -LiteralPath $Path -Value 'msi' }
+function Test-FMSigner { param($Path, $Signer) $script:signers += $Signer; return $script:signatureOk }
+function Invoke-FMMsi { param($Path) $script:msiRuns += $Path; return $script:msiCode }
+function Reset-Direct { $script:downloads = @(); $script:signers = @(); $script:msiRuns = @(); $script:downloadFails = $false; $script:signatureOk = $true; $script:msiCode = 0 }
+$chrome = $FMApps | Where-Object Key -eq 'chrome'
+
+# --- Ripiego Chrome: winget fallisce per hash, MSI firmato riuscito
+Reset-World; Reset-Direct; $script:codes = @{ 'Google.Chrome' = @(-1978335215) }
+$r = Install-FMItem 'w.exe' $chrome @()
+Assert ($r.Outcome -eq 'Installato' -and $r.Note -match 'MSI ufficiale' -and $r.Note -match 'hash') "Chrome via MSI: $($r.Outcome) $($r.Note)"
+Assert ($script:downloads.Count -eq 1 -and $script:signers[0] -eq 'Google LLC' -and $script:msiRuns.Count -eq 1) 'MSI scaricato, firma controllata, installato'
+Assert (@(Get-ChildItem -LiteralPath $env:TEMP -Filter 'fm-allestimento-chrome-*.msi' -ErrorAction SilentlyContinue).Count -eq 0) 'MSI temporaneo rimosso'
+# Firma non valida: nessuna esecuzione
+Reset-World; Reset-Direct; $script:codes = @{ 'Google.Chrome' = @(-1978335215) }; $script:signatureOk = $false
+$r = Install-FMItem 'w.exe' $chrome @()
+Assert ($r.Outcome -eq 'Errore' -and $r.Note -match 'firma' -and $script:msiRuns.Count -eq 0) "firma non valida: $($r.Note)"
+# Download fallito
+Reset-World; Reset-Direct; $script:codes = @{ 'Google.Chrome' = @(1603) }; $script:downloadFails = $true
+$r = Install-FMItem 'w.exe' $chrome @()
+Assert ($r.Outcome -eq 'Errore' -and $r.Note -match 'download' -and $script:msiRuns.Count -eq 0) "download fallito: $($r.Note)"
+# winget riuscito: nessun ripiego
+Reset-World; Reset-Direct
+$r = Install-FMItem 'w.exe' $chrome @()
+Assert ($r.Outcome -eq 'Installato' -and $script:downloads.Count -eq 0) 'winget ok: nessun MSI'
+# Altri programmi: nessun ripiego
+Reset-World; Reset-Direct; $script:codes = @{ '7zip.7zip' = @(1603) }
+$r = Install-FMItem 'w.exe' ($FMApps | Where-Object Key -eq '7zip') @()
+Assert ($r.Outcome -eq 'Errore' -and $script:downloads.Count -eq 0) '7-Zip: nessun ripiego'
+Reset-Direct
 
 # --- Sessione completa: preset Base, WhatsApp aggiunto, aggiornamenti attivi
 Reset-World
@@ -121,7 +160,7 @@ Assert (@($script:calls | Where-Object { $_ -like 'upgrade --all*' }).Count -eq 
 Assert (@($script:out | Where-Object { $_ -like 'WARN *riavvio*' }).Count -eq 1) 'avviso riavvio'
 Assert (@(Get-ChildItem -LiteralPath $env:TEMP -Filter 'fm-allestimento-*.json' -ErrorAction SilentlyContinue).Count -eq 0) 'file di export rimosso'
 
-# --- Preset Gaming poi annulla con Q: nessuna installazione
+# --- Comando non valido (G non esiste piu), conferma negata, poi Q: nessuna installazione
 Reset-World
 foreach ($a in @('G', 'I', 'N', 'Q')) { $script:answers.Add($a) }
 Invoke-FMAllestimento

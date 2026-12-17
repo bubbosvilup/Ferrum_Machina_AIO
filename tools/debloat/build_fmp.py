@@ -17,7 +17,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Debloat_Modern.ps1"
 OUT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
-PACKAGE_VERSION = "3.0.2"
+PACKAGE_VERSION = "3.1.0"
 MARKER = "__FM_EMBEDDED_DB__"
 
 
@@ -41,14 +41,14 @@ def main():
         sys.exit("comando oltre 1 MiB")
     command = {
         "id": "fm-win-oem-debloat",
-        "title": "Debloat Modern 3.0 - solo bloatware riconosciuto (BloatDB)",
+        "title": "Debloat Modern 3.1 - solo bloatware riconosciuto (BloatDB)",
         "description": (
             "Riconosce produttore e modello, confronta programmi e app installati con BloatDB "
             f"(copia incorporata {db['version']}, aggiornata online se disponibile, nessun dato inviato) "
             "e mostra solo il software riconosciuto, con motivazioni e avvertenze. Preseleziona solo "
             "promozioni e app opzionali sicure; utility hardware, antivirus e integrazioni Windows restano "
             "a scelta del tecnico. Componenti di sistema e driver sono protetti localmente. Punto di "
-            "ripristino facoltativo, conferma RIMUOVI, verifica finale. Windows PowerShell 5.1."
+            "conferma s/n, punto di ripristino facoltativo (s/n), verifica finale. Windows PowerShell 5.1."
         ),
         "category": "cleanup",
         "command": script,

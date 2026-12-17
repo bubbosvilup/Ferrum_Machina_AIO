@@ -1,8 +1,8 @@
-# FM Debloat Modern 3.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Debloat Modern 3.1 - Windows PowerShell 5.1 - Windows 10/11
 # Mostra solo il software riconosciuto da BloatDB; il tecnico sceglie e conferma.
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '3.0.2'
+$FMVersion = '3.1.0'
 $FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/FerrumMachina-BloatDB/main/database.json'
 $FMDbMaxBytes = 4194304
 $FMEmbeddedDb = '__FM_EMBEDDED_DB__'
@@ -210,7 +210,23 @@ function Test-FMScope([object]$Entry, [object]$Sys) {
     return $true
 }
 
-# Indici per il confronto esatto (case-insensitive, dopo trim).
+# Chiavi di confronto. Nome: senza simboli (R) TM (C), spazi compattati, minuscolo.
+# Publisher: inoltre senza punteggiatura e senza forma societaria finale (Inc, LLC, Ltd, Corp, GmbH...):
+# "McAfee", "McAfee, LLC" e "McAfee, Inc." sono lo stesso publisher.
+function ConvertTo-FMNameKey([string]$Text) {
+    return (($Text -replace '[\u00AE\u2122\u00A9]', '') -replace '[\s\u00A0]+', ' ').Trim().ToLowerInvariant()
+}
+function ConvertTo-FMPublisherKey([string]$Text) {
+    $k = ((ConvertTo-FMNameKey $Text) -replace '[.,"]', ' ' -replace '\s+', ' ').Trim()
+    do {
+        $prev = $k
+        $k = ($k -replace '\s+(inc|incorporated|llc|ltd|limited|corp|corporation|co|company|gmbh|ag|plc|s ?a|s ?r ?l|s ?p ?a|s ?r ?o|b ?v|pte)$', '').Trim()
+    } while ($k -ne $prev -and $k)
+    if (-not $k) { return ((ConvertTo-FMNameKey $Text) -replace '[.,"]', '').Trim() }
+    return $k
+}
+
+# Indici per il confronto (chiavi normalizzate: vedi sopra).
 function New-FMIndex([object[]]$Entries) {
     $appx = @{}; $desk = @{}; $prefixes = New-Object 'System.Collections.Generic.List[object]'
     $order = 0
@@ -221,31 +237,31 @@ function New-FMIndex([object[]]$Entries) {
             if (-not $appx.ContainsKey($k)) { $appx[$k] = New-Object 'System.Collections.Generic.List[object]' }
             $appx[$k].Add([pscustomobject]@{ Entry = $e; Rank = $order * 100 })
         }
-        $pubs = @($e.match.publishers | ForEach-Object { $_.Trim().ToLowerInvariant() })
+        $pubs = @($e.match.publishers | ForEach-Object { ConvertTo-FMPublisherKey $_ } | Select-Object -Unique)
         $i = 0
         foreach ($n in @($e.match.desktop_names)) {
             $i++
             foreach ($p in $pubs) {
-                $k = $n.Trim().ToLowerInvariant() + '|' + $p
+                $k = (ConvertTo-FMNameKey $n) + '|' + $p
                 if (-not $desk.ContainsKey($k)) { $desk[$k] = New-Object 'System.Collections.Generic.List[object]' }
-                $desk[$k].Add([pscustomobject]@{ Entry = $e; Rank = $order * 100 + $i })
+                if (-not ($desk[$k] | Where-Object { $_.Entry.id -eq $e.id })) { $desk[$k].Add([pscustomobject]@{ Entry = $e; Rank = $order * 100 + $i }) }
             }
         }
         foreach ($x in @($e.match.desktop_name_prefixes)) {
-            $prefixes.Add([pscustomobject]@{ Prefix = $x.Trim(); Publishers = $pubs; Entry = $e; Rank = $order * 100 + 99 })
+            $prefixes.Add([pscustomobject]@{ Prefix = (ConvertTo-FMNameKey $x); Publishers = $pubs; Entry = $e; Rank = $order * 100 + 99 })
         }
     }
     return [pscustomobject]@{ Appx = $appx; Desktop = $desk; Prefixes = $prefixes }
 }
 
 function Find-FMDesktopMatches([object]$Index, [string]$Name, [string]$Publisher) {
-    $n = $Name.Trim(); $p = $Publisher.Trim().ToLowerInvariant()
+    $n = ConvertTo-FMNameKey $Name; $p = ConvertTo-FMPublisherKey $Publisher
     $found = New-Object 'System.Collections.Generic.List[object]'
     if (-not $n -or -not $p) { return @() }
-    $k = $n.ToLowerInvariant() + '|' + $p
+    $k = $n + '|' + $p
     if ($Index.Desktop.ContainsKey($k)) { foreach ($h in $Index.Desktop[$k]) { $found.Add($h) } }
     foreach ($x in $Index.Prefixes) {
-        if ($x.Publishers -contains $p -and $n.StartsWith($x.Prefix, [StringComparison]::OrdinalIgnoreCase)) {
+        if ($x.Publishers -contains $p -and $n.StartsWith($x.Prefix, [StringComparison]::Ordinal)) {
             if (-not ($found | Where-Object { $_.Entry.id -eq $x.Entry.id })) { $found.Add($x) }
         }
     }
@@ -416,6 +432,15 @@ function Show-FMDetail([object]$C) {
     if ($C.Warning) { Write-Host "Avvertenza: $($C.Warning)" -ForegroundColor Yellow }
     Write-Host "Voci BloatDB: $($C.EntryIds -join ', ')"
     Write-Host "Fonti: $($C.Sources -join ' ; ')"
+}
+
+function Read-FMYesNo([string]$Prompt) {
+    while ($true) {
+        $a = "$(Read-Host $Prompt)".Trim()
+        if ($a -match '^[sS]$') { return $true }
+        if ($a -match '^[nN]$') { return $false }
+        Write-Host 'Rispondere s oppure n.'
+    }
 }
 
 function New-FMRestorePoint {
@@ -619,8 +644,8 @@ function Start-FMSession {
         if ($c.Warning) { Write-Host ("     ! {0}" -f $c.Warning) -ForegroundColor Yellow }
     }
     Write-Host 'Le app AppX vengono rimosse per tutti gli utenti. Alcuni programmi aprono il proprio disinstallatore.'
-    if ((Read-Host 'Scrivere RIMUOVI per confermare') -cne 'RIMUOVI') { Write-Host 'Annullato: nessuna modifica.'; return }
-    if ("$(Read-Host 'Creare un punto di ripristino prima di procedere? [S/n]')".Trim() -notmatch '^[nN]$') {
+    if (-not (Read-FMYesNo 'Sei sicuro? (s/n)')) { Write-Host 'Annullato: nessuna modifica.'; return }
+    if (Read-FMYesNo 'Crea punto di ripristino? (s/n)') {
         Write-Host 'Creazione punto di ripristino...'
         if (New-FMRestorePoint) { Write-Host 'Punto di ripristino creato.' -ForegroundColor Green }
         elseif ("$(Read-Host 'Continuare senza punto di ripristino? [s/N]')".Trim() -notmatch '^[sS]$') { Write-Host 'Annullato: nessuna modifica.'; return }

@@ -1,4 +1,4 @@
-# FM Debloat Modern 3.0 — sorgenti
+# FM Debloat Modern 3.1 — sorgenti
 
 `Windows/Pulizia/FM_Debloat_OEM.fmp` è **generato**: non modificarlo a mano.
 
@@ -26,8 +26,8 @@ Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il mot
 2. Identifica produttore, famiglia e modello (WMI, solo in locale).
 3. Scarica `database.json` (HTTPS, 8 s, massimo 4 MiB, senza inviare dati) e lo valida integralmente. Usa la copia incorporata se manca la rete, se il file non è valido o se è più vecchio.
 4. Fa l'inventario dei programmi (HKLM 64/32 bit e profili utente caricati) e delle app AppX (installate e di provisioning).
-5. Mostra **solo** il software riconosciuto, raggruppato per categoria, con preselezione dei soli elementi sicuri. Protezioni locali per driver, runtime, Store, framework e pacchetti di sistema.
+5. Abbina i programmi a BloatDB con nomi senza ® ™ © e publisher senza punteggiatura né forma societaria (`McAfee`, `McAfee, LLC` e `McAfee, Inc.` coincidono). Mostra **solo** il software riconosciuto, raggruppato per categoria, con preselezione dei soli elementi sicuri. Protezioni locali per driver, runtime, Store, framework e pacchetti di sistema.
 6. Comandi: numeri e intervalli, `P` consigliati, `T` tutti, `N` nessuno, `D n` dettagli e fonti, `U` software del produttore non classificato (per migliorare BloatDB), `V` protetti, `A` avanti, `Q` esci.
-7. Conferma `RIMUOVI` e punto di ripristino facoltativo (proposto di default).
+7. Conferma `Sei sicuro? (s/n)`, poi `Crea punto di ripristino? (s/n)`.
 8. Rimozione: prima le AppX (per tutti gli utenti, con fallback per l'utente corrente e deprovisioning), poi MSI (`msiexec /x {GUID} /passive /norestart`, con nuovi tentativi se è in corso un'altra installazione) ed EXE. Per gli EXE usa la `QuietUninstallString` registrata dal produttore, altrimenti il disinstallatore interattivo. L'eseguibile deve essere locale, in Program Files, ProgramData o nell'AppData dell'utente, non un launcher generico, e con firma valida (se non è valida chiede conferma).
 9. Verifica finale, ricontrollo dei disinstallatori rimasti aperti e riepilogo. Il riavvio non viene mai avviato dallo script.

@@ -32,6 +32,28 @@ Assert ([bool](Mut { param($c) $c.entries[0] | Add-Member -NotePropertyName extr
 Assert ([bool](Mut { param($c) $c.entries[0].scope.os_versions = @('7') })) 'os 7 rifiutato'
 Assert ([bool](Mut { param($c) $c.entries[0].recommended = 'true' })) 'recommended stringa rifiutato'
 
+# 2b. Chiavi normalizzate per nomi e publisher
+Assert ((ConvertTo-FMNameKey "McAfee`u{00AE} Total  Protection ") -eq 'mcafee total protection') 'nome senza (R) e spazi'
+Assert ((ConvertTo-FMPublisherKey 'McAfee, LLC') -eq 'mcafee') 'McAfee, LLC'
+Assert ((ConvertTo-FMPublisherKey 'McAfee, Inc.') -eq 'mcafee') 'McAfee, Inc.'
+Assert ((ConvertTo-FMPublisherKey 'McAfee') -eq 'mcafee') 'McAfee'
+Assert ((ConvertTo-FMPublisherKey 'Avast Software s.r.o.') -eq 'avast software') 'Avast s.r.o.'
+Assert ((ConvertTo-FMPublisherKey 'Gen Digital Inc.') -eq 'gen digital') 'Gen Digital'
+Assert ((ConvertTo-FMPublisherKey 'Inc.') -eq 'inc') 'publisher solo forma societaria'
+$mcSys = [pscustomobject]@{ Os = '11'; Manufacturer = 'Other'; Family = ''; Models = @() }
+$mcIdx = New-FMIndex @($db.entries | Where-Object { Test-FMScope $_ $mcSys })
+foreach ($case in @(
+    @("McAfee`u{00AE} Total Protection", 'McAfee, LLC', 'sec.mcafee-suite'),
+    @('McAfee LiveSafe', 'McAfee', 'sec.mcafee-suite'),
+    @('McAfee Total Protection 2025', 'McAfee, Inc.', 'sec.mcafee-suite'),
+    @('McAfee WebAdvisor', 'McAfee', 'promo.mcafee-webadvisor'),
+    @('McAfee Security Scan Plus', 'McAfee, LLC', 'promo.mcafee-webadvisor'),
+    @('Avast Free Antivirus', 'Avast Software s.r.o.', 'sec.avast-avg'))) {
+    $h = @(Find-FMDesktopMatches $mcIdx $case[0] $case[1])
+    Assert ($h.Count -ge 1 -and $h[0].Entry.id -eq $case[2]) "riconosciuto: $($case[0]) | $($case[1])"
+}
+Assert (@(Find-FMDesktopMatches $mcIdx 'McAfee WebAdvisor' 'Contoso').Count -eq 0) 'publisher diverso: nessun abbinamento'
+
 # 3. Normalizzazione produttore
 Assert ((ConvertTo-FMManufacturer 'HP') -eq 'HP') 'HP'
 Assert ((ConvertTo-FMManufacturer 'Hewlett-Packard') -eq 'HP') 'Hewlett-Packard'

@@ -1,48 +1,55 @@
-# FM Allestimento 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Allestimento 1.2 - Windows PowerShell 5.1 - Windows 10/11
 # Installa i programmi di base sui PC nuovi tramite winget (Gestione pacchetti Windows).
 # Solo pacchetti dal catalogo ufficiale con ID esatto: nessuno script remoto viene scaricato o eseguito.
+# Chrome: se winget fallisce (tipico: hash dell'MSI di Google cambiato prima del catalogo), ripiego sull'MSI
+# Enterprise ufficiale di Google, installato solo se la firma Authenticode e' valida e intestata a Google LLC.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.2.0'
 
 $FMGroups = [ordered]@{
-    'browser' = 'Browser'
-    'utility' = 'Utility e PDF'
-    'office'  = 'Ufficio e posta'
-    'remote'  = 'Assistenza remota'
-    'chat'    = 'Comunicazione'
-    'runtime' = 'Componenti di sistema'
-    'gaming'  = 'Giochi'
-    'extra'   = 'Altro'
+    'base'     = 'PREPARAZIONE BASE (preselezionata)'
+    'optional' = 'OPZIONALI'
 }
 
-# Preset: B = Base, O = Ufficio, G = Gaming. User = si installa solo per l'utente corrente.
+# Due liste: Base (Presets = 'B', preselezionata) e Opzionali. User = si installa solo per l'utente corrente.
+# Acrobat Reader: solo l'installer offline ufficiale a 64 bit da winget (nessuna offerta aggiuntiva come
+# Photoshop Express o McAfee, presenti invece negli installer web di Adobe).
 $FMApps = @(
-    @{ Key = 'chrome';      Name = 'Google Chrome';                    Id = 'Google.Chrome';                     Source = 'winget';  Group = 'browser'; Presets = 'BOG'; User = $false }
-    @{ Key = 'firefox';     Name = 'Mozilla Firefox (italiano)';       Id = 'Mozilla.Firefox.it';                Source = 'winget';  Group = 'browser'; Presets = '';    User = $false }
-    @{ Key = 'brave';       Name = 'Brave';                            Id = 'Brave.Brave';                       Source = 'winget';  Group = 'browser'; Presets = '';    User = $false }
-    @{ Key = '7zip';        Name = '7-Zip';                            Id = '7zip.7zip';                         Source = 'winget';  Group = 'utility'; Presets = 'BOG'; User = $false }
-    @{ Key = 'vlc';         Name = 'VLC media player';                 Id = 'VideoLAN.VLC';                      Source = 'winget';  Group = 'utility'; Presets = 'BOG'; User = $false }
-    @{ Key = 'acrobat';     Name = 'Adobe Acrobat Reader (64 bit)';    Id = 'Adobe.Acrobat.Reader.64-bit';       Source = 'winget';  Group = 'utility'; Presets = 'BOG'; User = $false }
-    @{ Key = 'pdf24';       Name = 'PDF24 Creator';                    Id = 'geeksoftwareGmbH.PDF24Creator';     Source = 'winget';  Group = 'utility'; Presets = 'O';   User = $false }
-    @{ Key = 'notepadpp';   Name = 'Notepad++';                        Id = 'Notepad++.Notepad++';               Source = 'winget';  Group = 'utility'; Presets = '';    User = $false }
-    @{ Key = 'libreoffice'; Name = 'LibreOffice';                      Id = 'TheDocumentFoundation.LibreOffice'; Source = 'winget';  Group = 'office';  Presets = 'O';   User = $false }
-    @{ Key = 'thunderbird'; Name = 'Mozilla Thunderbird (italiano)';   Id = 'Mozilla.Thunderbird.it';            Source = 'winget';  Group = 'office';  Presets = '';    User = $false }
-    @{ Key = 'teamviewer';  Name = 'TeamViewer';                       Id = 'TeamViewer.TeamViewer';             Source = 'winget';  Group = 'remote';  Presets = '';    User = $false }
-    @{ Key = 'zoom';        Name = 'Zoom Workplace';                   Id = 'Zoom.Zoom';                         Source = 'winget';  Group = 'chat';    Presets = 'O';   User = $false }
-    @{ Key = 'teams';       Name = 'Microsoft Teams';                  Id = 'Microsoft.Teams';                   Source = 'winget';  Group = 'chat';    Presets = '';    User = $false }
-    @{ Key = 'whatsapp';    Name = 'WhatsApp';                        Id = '9NKSQGP7F2NH';                      Source = 'msstore'; Group = 'chat';    Presets = '';    User = $false }
-    @{ Key = 'telegram';    Name = 'Telegram Desktop';                 Id = 'Telegram.TelegramDesktop';          Source = 'winget';  Group = 'chat';    Presets = '';    User = $true }
-    @{ Key = 'vcredist64';  Name = 'Visual C++ 2015-2022 (64 bit)';    Id = 'Microsoft.VCRedist.2015+.x64';      Source = 'winget';  Group = 'runtime'; Presets = 'BOG'; User = $false }
-    @{ Key = 'vcredist86';  Name = 'Visual C++ 2015-2022 (32 bit)';    Id = 'Microsoft.VCRedist.2015+.x86';      Source = 'winget';  Group = 'runtime'; Presets = 'BOG'; User = $false }
-    @{ Key = 'dotnet8';     Name = '.NET Desktop Runtime 8';           Id = 'Microsoft.DotNet.DesktopRuntime.8'; Source = 'winget';  Group = 'runtime'; Presets = '';    User = $false }
-    @{ Key = 'java';        Name = 'Java 8 (Oracle JRE)';              Id = 'Oracle.JavaRuntimeEnvironment';     Source = 'winget';  Group = 'runtime'; Presets = '';    User = $false }
-    @{ Key = 'steam';       Name = 'Steam';                            Id = 'Valve.Steam';                       Source = 'winget';  Group = 'gaming';  Presets = 'G';   User = $false }
-    @{ Key = 'epic';        Name = 'Epic Games Launcher';              Id = 'EpicGames.EpicGamesLauncher';       Source = 'winget';  Group = 'gaming';  Presets = 'G';   User = $false }
-    @{ Key = 'gdrive';      Name = 'Google Drive';                     Id = 'Google.GoogleDrive';                Source = 'winget';  Group = 'extra';   Presets = '';    User = $false }
-    @{ Key = 'itunes';      Name = 'Apple iTunes';                     Id = 'Apple.iTunes';                      Source = 'winget';  Group = 'extra';   Presets = '';    User = $false }
-    @{ Key = 'malwarebytes';Name = 'Malwarebytes';                     Id = 'Malwarebytes.Malwarebytes';         Source = 'winget';  Group = 'extra';   Presets = '';    User = $false }
+    @{ Key = 'acrobat';     Name = 'Adobe Acrobat Reader (64 bit)';    Id = 'Adobe.Acrobat.Reader.64-bit';       Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = '7zip';        Name = '7-Zip';                            Id = '7zip.7zip';                         Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'chrome';      Name = 'Google Chrome';                    Id = 'Google.Chrome';                     Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'vcredist64';  Name = 'Visual C++ 2015-2022 (64 bit)';    Id = 'Microsoft.VCRedist.2015+.x64';      Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'vcredist86';  Name = 'Visual C++ 2015-2022 (32 bit)';    Id = 'Microsoft.VCRedist.2015+.x86';      Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'vlc';         Name = 'VLC media player';                 Id = 'VideoLAN.VLC';                      Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'libreoffice'; Name = 'LibreOffice';                      Id = 'TheDocumentFoundation.LibreOffice'; Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'firefox';     Name = 'Mozilla Firefox (italiano)';       Id = 'Mozilla.Firefox.it';                Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'brave';       Name = 'Brave';                            Id = 'Brave.Brave';                       Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'thunderbird'; Name = 'Mozilla Thunderbird (italiano)';   Id = 'Mozilla.Thunderbird.it';            Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'pdf24';       Name = 'PDF24 Creator';                    Id = 'geeksoftwareGmbH.PDF24Creator';     Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'notepadpp';   Name = 'Notepad++';                        Id = 'Notepad++.Notepad++';               Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'paintnet';    Name = 'Paint.NET';                        Id = 'dotPDN.PaintDotNet';                Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'irfanview';   Name = 'IrfanView';                        Id = 'IrfanSkiljan.IrfanView';            Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'teamviewer';  Name = 'TeamViewer';                       Id = 'TeamViewer.TeamViewer';             Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'zoom';        Name = 'Zoom Workplace';                   Id = 'Zoom.Zoom';                         Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'teams';       Name = 'Microsoft Teams';                  Id = 'Microsoft.Teams';                   Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'whatsapp';    Name = 'WhatsApp';                         Id = '9NKSQGP7F2NH';                      Source = 'msstore'; Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'telegram';    Name = 'Telegram Desktop';                 Id = 'Telegram.TelegramDesktop';          Source = 'winget';  Group = 'optional'; Presets = '';  User = $true }
+    @{ Key = 'dotnet8';     Name = '.NET Desktop Runtime 8';           Id = 'Microsoft.DotNet.DesktopRuntime.8'; Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'java';        Name = 'Java 8 (Oracle JRE)';              Id = 'Oracle.JavaRuntimeEnvironment';     Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'steam';       Name = 'Steam';                            Id = 'Valve.Steam';                       Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'epic';        Name = 'Epic Games Launcher';              Id = 'EpicGames.EpicGamesLauncher';       Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'gdrive';      Name = 'Google Drive';                     Id = 'Google.GoogleDrive';                Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'itunes';      Name = 'Apple iTunes';                     Id = 'Apple.iTunes';                      Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'malwarebytes';Name = 'Malwarebytes';                     Id = 'Malwarebytes.Malwarebytes';         Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
 )
-$FMPresetNames = @{ 'B' = 'Base'; 'O' = 'Ufficio'; 'G' = 'Gaming' }
+# Ripiego diretto per i pacchetti che winget non riesce a installare: MSI ufficiale firmato dal produttore.
+$FMDirect = @{
+    'chrome' = @{
+        Url64  = 'https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi'
+        Url32  = 'https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise.msi'
+        Signer = 'Google LLC'
+    }
+}
 $FMAppInstallerFamily = 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe'
 $FMAppInstallerStore = 'ms-windows-store://pdp/?productid=9NBLGGH4NNS1'
 
@@ -57,6 +64,7 @@ $FMWingetCodes = @{
     -1978334965 = @('Installato', 'il programma di installazione ha avviato il riavvio') # 0x8A15010B
     -1978335212 = @('Errore', 'pacchetto non trovato nel catalogo')                # 0x8A150014
     -1978335216 = @('Errore', 'nessun installer adatto a questo PC')               # 0x8A150010
+    -1978335215 = @('Errore', 'hash dell''installer diverso dal catalogo winget')    # 0x8A150011
     -1978335224 = @('Errore', 'download non riuscito')                             # 0x8A150008
     -1978334969 = @('Errore', 'manca la connessione di rete')                      # 0x8A150107
     -1978334971 = @('Errore', 'disco pieno')                                       # 0x8A150105
@@ -206,9 +214,54 @@ function Show-FMList([object[]]$Items, [bool]$Upgrade) {
     $up = if ($Upgrade) { 'SI' } else { 'no' }
     Write-Host ('Selezionati: {0}   Aggiorna anche i programmi gia presenti: {1}' -f $sel, $up) -ForegroundColor Cyan
     Write-Host 'Comandi: numeri o intervalli (es. 1,4,7-9) per selezionare/deselezionare' -ForegroundColor DarkCyan
-    Write-Host '         B = preset Base   O = preset Ufficio   G = preset Gaming   N = nessuno' -ForegroundColor DarkCyan
+    Write-Host '         B = torna alla preparazione base   N = nessuno' -ForegroundColor DarkCyan
     Write-Host '         A = attiva/disattiva aggiornamento dei programmi gia presenti' -ForegroundColor DarkCyan
     Write-Host '         I = installa   Q = esci senza installare' -ForegroundColor DarkCyan
+}
+
+function Get-FMMsiOutcome([int]$Code) {
+    switch ($Code) {
+        0       { return [pscustomobject]@{ Outcome = 'Installato'; Note = ''; Reboot = $false } }
+        1641    { return [pscustomobject]@{ Outcome = 'Installato'; Note = 'il programma di installazione ha avviato il riavvio'; Reboot = $true } }
+        3010    { return [pscustomobject]@{ Outcome = 'Installato'; Note = 'riavvio necessario'; Reboot = $true } }
+        1638    { return [pscustomobject]@{ Outcome = 'Gia presente'; Note = 'altra versione gia installata'; Reboot = $false } }
+        1618    { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'altra installazione in corso (1618)'; Reboot = $false } }
+        1602    { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'annullato (1602)'; Reboot = $false } }
+        default { return [pscustomobject]@{ Outcome = 'Errore'; Note = ('errore msiexec {0}' -f $Code); Reboot = $false } }
+    }
+}
+
+function Save-FMDownload([string]$Url, [string]$Path) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $old = $ProgressPreference; $ProgressPreference = 'SilentlyContinue'   # PS 5.1: la barra rallenta molto il download
+    try { Invoke-WebRequest -Uri $Url -OutFile $Path -UseBasicParsing } finally { $ProgressPreference = $old }
+}
+
+function Test-FMSigner([string]$Path, [string]$Signer) {
+    $sig = Get-AuthenticodeSignature -LiteralPath $Path
+    if ($sig.Status -ne 'Valid' -or -not $sig.SignerCertificate) { return $false }
+    return ($sig.SignerCertificate.Subject -match ('(^|,\s*)O="?' + [regex]::Escape($Signer) + '"?(,|$)'))
+}
+
+function Invoke-FMMsi([string]$Path) {
+    $p = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + $Path + '"'), '/qn', '/norestart') -PassThru
+    $null = $p.Handle
+    $p.WaitForExit()
+    if ($null -eq $p.ExitCode) { return -1 }
+    return [int]$p.ExitCode
+}
+
+function Install-FMDirect([object]$Item) {
+    $d = $FMDirect[$Item.Key]
+    $url = if ([Environment]::Is64BitOperatingSystem) { $d.Url64 } else { $d.Url32 }
+    $file = Join-Path $env:TEMP ('fm-allestimento-' + $Item.Key + '-' + [guid]::NewGuid().ToString('N') + '.msi')
+    try {
+        try { Save-FMDownload $url $file } catch { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'download MSI non riuscito: ' + $_.Exception.Message; Reboot = $false; Code = $null } }
+        if (-not (Test-FMSigner $file $d.Signer)) { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'MSI scartato: firma non valida o non di ' + $d.Signer; Reboot = $false; Code = $null } }
+        $code = Invoke-FMMsi $file
+        $o = Get-FMMsiOutcome $code
+        return [pscustomobject]@{ Outcome = $o.Outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code }
+    } finally { Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue }
 }
 
 function Install-FMItem([string]$Winget, [object]$Item, [string[]]$Common) {
@@ -224,6 +277,12 @@ function Install-FMItem([string]$Winget, [object]$Item, [string[]]$Common) {
         break
     }
     $o = Get-FMOutcome $code
+    if ($o.Outcome -eq 'Errore' -and $FMDirect.ContainsKey($Item.Key)) {
+        Write-Host ('    winget non riuscito ({0}): provo il pacchetto MSI ufficiale firmato...' -f $o.Note) -ForegroundColor Yellow
+        $r = Install-FMDirect $Item
+        $note = 'MSI ufficiale' + $(if ($r.Note) { ': ' + $r.Note } else { '' }) + ' (winget: ' + $o.Note + ')'
+        return [pscustomobject]@{ Name = $Item.Name; Outcome = $r.Outcome; Note = $note; Reboot = $r.Reboot; Code = $r.Code }
+    }
     return [pscustomobject]@{ Name = $Item.Name; Outcome = $o.Outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code }
 }
 
@@ -266,7 +325,7 @@ function Invoke-FMAllestimento {
         Show-FMList $items $upgrade
         $in = ([string](Read-Host 'Scelta')).Trim()
         $u = $in.ToUpperInvariant()
-        if ($u -eq 'B' -or $u -eq 'O' -or $u -eq 'G') { Set-FMPreset $items $u; Write-Host ('Preset {0} applicato.' -f $FMPresetNames[$u]) -ForegroundColor Green; continue }
+        if ($u -eq 'B') { Set-FMPreset $items 'B'; Write-Host 'Preparazione base selezionata.' -ForegroundColor Green; continue }
         if ($u -eq 'N') { foreach ($i in $items) { $i.Selected = $false }; continue }
         if ($u -eq 'A') { $upgrade = -not $upgrade; continue }
         if ($u -eq 'Q') { Write-Host 'Nessuna installazione eseguita.'; return }
