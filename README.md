@@ -4,6 +4,13 @@ Main unificato fino a M07 R2 per autorizzazione del proprietario. Build Windows
 i386 e test console catalogo/FMP e script PowerShell superati. Collaudi manuali
 delle ultime modifiche ancora pendenti; i vincoli sono nel report R2.
 
+## M07 R5 — avvio elevato di PowerShell
+
+Correzione: «Esegui» sui comandi PowerShell con privilegi amministrativi falliva con
+`ShellExecuteExW fallito: 3` sui Windows a 64 bit. Il percorso `Sysnative` non viene
+risolto dal servizio di elevazione: per `runas` ora si passa `System32`, che il servizio
+apre nella vista a 64 bit. Avvii non elevati invariati. Collaudo UAC reale al proprietario.
+
 ## M07 R4 — kit chiavetta e revisione
 
 `FM_Avvia.cmd` / `FM_Chiudi.cmd` per usare FM da chiavette exFAT/FAT32 (Ventoy)

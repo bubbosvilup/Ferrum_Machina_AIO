@@ -357,6 +357,18 @@ end;
 {$ELSE}
 begin raise Exception.Create('Esecuzione macOS non implementata.'); end;
 {$ENDIF}
+{$IFDEF MSWINDOWS}
+// Sysnative esiste solo nella vista del file system di un processo a 32 bit. Con runas la richiesta
+// passa al servizio AppInfo (64 bit), che non la risolve: ShellExecuteExW fallisce con errore 3.
+// Per l'avvio elevato si passa System32: AppInfo crea il processo nella vista a 64 bit, quindi
+// avvia l'interprete nativo; il reindirizzamento WOW64 non viene toccato.
+function ElevatedNativePath(const Exe: UnicodeString): UnicodeString;
+var P: Integer;
+begin
+  Result:=Exe; P:=Pos('\SYSNATIVE\',UpperCase(Exe));
+  if P>0 then Result:=Copy(Exe,1,P)+'System32\'+Copy(Exe,P+11,Length(Exe));
+end;
+{$ENDIF}
 function NativeLaunch(const Request: TLaunchRequest; Owner: PtrUInt): TLaunchResult;
 {$IFDEF MSWINDOWS}
 var Exe,Params,Dir,Verb: UnicodeString; Code: PtrInt; Err: DWORD; Info: SHELLEXECUTEINFOW;
@@ -370,6 +382,7 @@ begin
     if LowerCase(ExtractFileExt(Request.ScriptRelative))='.ps1' then Info.fMask:=Info.fMask or SEE_MASK_NOCLOSEPROCESS or $00000100; // SEE_MASK_NOASYNC (XP+).
     Info.lpVerb:=PWideChar(Verb); Info.lpFile:=PWideChar(Exe);
     Info.lpParameters:=PWideChar(Params); Info.lpDirectory:=PWideChar(Dir); Info.nShow:=SW_SHOWNORMAL;
+    if Request.Elevated then begin Exe:=ElevatedNativePath(Exe); Info.lpFile:=PWideChar(Exe); end;
     // ExW solo per runas: GetLastError distingue ERROR_CANCELLED dal rifiuto generico.
     if not ShellExecuteExW(@Info) then begin
       Err:=GetLastError;
