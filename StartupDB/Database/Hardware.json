@@ -1,0 +1,951 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "hw.alps",
+      "name": "Alps Pointing Device",
+      "vendor": "Alps",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Gesti e impostazioni del touchpad Alps.",
+      "warning": "Spegnendolo gesti e scorrimento del touchpad possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "Apoint.exe",
+          "hidfind.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Apoint"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://blog.gridinsoft.com/syntpenh-exe/",
+        "https://windowsreport.com/syntpenh-exe/"
+      ]
+    },
+    {
+      "id": "hw.amd-adrenalin",
+      "name": "AMD Software: Adrenalin Edition (interfaccia)",
+      "vendor": "AMD",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Interfaccia del pannello AMD. Il driver video funziona senza.",
+      "warning": "Overlay, registrazione e tasti rapidi AMD non sono attivi finche' non viene aperta.",
+      "match": {
+        "exe_names": [
+          "RadeonSoftware.exe",
+          "AMDRSSrcExt.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AMD Radeon Software",
+          "StartCN",
+          "StartCCC"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://community.amd.com/t5/ai-discussions/how-avoid-amd-adrenaline-from-starting-when-i-turn-on-my-pc/td-p/711684",
+        "https://learn.microsoft.com/en-us/answers/a/4746458"
+      ]
+    },
+    {
+      "id": "hw.amd-noise",
+      "name": "AMD Noise Suppression",
+      "vendor": "AMD",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Riduzione del rumore del microfono AMD. Spegnerlo dall'avvio non influisce sull'audio normale.",
+      "warning": "Se il cliente usa il microfono virtuale AMD Noise Suppression nelle chiamate, va riattivato.",
+      "match": {
+        "exe_names": [
+          "AMDNoiseSuppression.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AMDNoiseSuppression"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://community.amd.com/t5/ai-discussions/how-avoid-amd-adrenaline-from-starting-when-i-turn-on-my-pc/td-p/711684",
+        "https://www.amd.com/en/products/software/adrenalin/amd-noise-suppression.html"
+      ]
+    },
+    {
+      "id": "hw.bluetooth-legacy",
+      "name": "Bluetooth (vecchie suite Broadcom/Toshiba/Intel)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Gestori Bluetooth di vecchi portatili.",
+      "warning": "Su questi PC senza di esso i dispositivi Bluetooth possono non collegarsi.",
+      "match": {
+        "exe_names": [
+          "BTTray.exe",
+          "TosBtMng.exe",
+          "ibtsiva.exe",
+          "BTPlayerCtrl.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.conexant",
+      "name": "Conexant / Synaptics SmartAudio",
+      "vendor": "Conexant / Synaptics",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Pannello e servizio del driver audio Conexant (HP, Lenovo, Dell).",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "SmartAudio.exe",
+          "SACpl.exe",
+          "CxUtilSvc.exe",
+          "CxMonSvc.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SmartAudio"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.corsair-icue",
+      "name": "Corsair iCUE",
+      "vendor": "Corsair",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili, illuminazione e ventole dei dispositivi Corsair.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base. Le ventole controllate da iCUE possono girare a velocita' fissa.",
+      "match": {
+        "exe_names": [
+          "iCUE.exe",
+          "iCUE Launcher.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Corsair iCUE5 Software",
+          "Corsair iCUE4 Software"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+      ]
+    },
+    {
+      "id": "hw.dolby",
+      "name": "Dolby (servizio utente)",
+      "vendor": "Dolby Laboratories",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Effetti audio Dolby dei portatili.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "DolbyDAX2TrayIcon.exe",
+          "DAX3API.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.dts",
+      "name": "DTS Audio / DTS Sound",
+      "vendor": "DTS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Effetti audio DTS.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "DTSAudioService64.exe",
+          "DTSU2PAuSrv64.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.elan",
+      "name": "ELAN Smart-Pad",
+      "vendor": "ELAN Microelectronics",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Gesti e impostazioni del touchpad ELAN.",
+      "warning": "Spegnendolo gesti e scorrimento del touchpad possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "ETDCtrl.exe",
+          "ETDCtrlHelper.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ETDCtrl"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://blog.gridinsoft.com/syntpenh-exe/",
+        "https://windowsreport.com/syntpenh-exe/"
+      ]
+    },
+    {
+      "id": "hw.elgato",
+      "name": "Elgato Stream Deck / Camera Hub",
+      "vendor": "Elgato / Corsair",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Software dello Stream Deck e delle videocamere Elgato.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "StreamDeck.exe",
+          "Camera Hub.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Elgato Stream Deck"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.hyperx",
+      "name": "HyperX NGENUITY",
+      "vendor": "HP / HyperX",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili e illuminazione delle periferiche HyperX.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "NGenuity2Helper.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "HyperX.NGENUITY"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.idt-audio",
+      "name": "IDT Audio",
+      "vendor": "IDT",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Pannello del driver audio IDT di vecchi portatili.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "sttray64.exe",
+          "IDTSysTrayApp.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SysTrayApp"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.intel-graphics-tray",
+      "name": "Intel Graphics (icona e tasti rapidi, vecchi driver)",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Icona del pannello grafico Intel e tasti rapidi (Ctrl+Alt+frecce). Il driver video funziona senza.",
+      "warning": "Si perdono i tasti rapidi per ruotare lo schermo e le risoluzioni personalizzate applicate all'accesso.",
+      "match": {
+        "exe_names": [
+          "igfxtray.exe",
+          "hkcmd.exe",
+          "igfxpers.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "IgfxTray",
+          "HotKeysCmds",
+          "Persistence"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://maketecheasier.com/programs-slowing-down-windows-startup"
+      ]
+    },
+    {
+      "id": "hw.intel-optane",
+      "name": "Intel Optane Memory (icona)",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Icona di notifica di Intel Optane. L'accelerazione Optane funziona senza.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "OptaneMemoryUI.exe",
+          "IAStorUI.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.intel-rst",
+      "name": "Intel Rapid Storage Technology (icona)",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Icona di notifica di Intel RST. Il controller dei dischi funziona senza.",
+      "warning": "Su PC con dischi in RAID gli avvisi di disco guasto compaiono solo aprendo il programma.",
+      "match": {
+        "exe_names": [
+          "IAStorIcon.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "IAStorIcon"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.killer",
+      "name": "Killer Network / Intel Killer Intelligence (icona)",
+      "vendor": "Intel / Rivet Networks",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Icona e notifiche della scheda di rete Killer. La connessione funziona senza.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "KillerControlCenter.exe",
+          "KNDBWM.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.logitech-ghub",
+      "name": "Logitech G HUB",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili, DPI, macro e illuminazione delle periferiche Logitech G.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "lghub.exe",
+          "lghub_agent.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LGHUB"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.logi.com/hc/articles/4461144061975-Logitech-G-HUB-FAQs",
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+      ]
+    },
+    {
+      "id": "hw.logitech-options",
+      "name": "Logi Options+ / Logitech Options",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Tasti personalizzati, gesti e Flow dei mouse e tastiere Logitech.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "logioptionsplus_agent.exe",
+          "LogiOptions.exe",
+          "LogiOptionsMgr.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LogiOptionsPlus",
+          "Logitech Download Assistant"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.logitech-setpoint",
+      "name": "Logitech SetPoint",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Tasti e impostazioni dei vecchi mouse e tastiere Logitech.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "SetPoint.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "EvtMgr6",
+          "SetPoint"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.nahimic",
+      "name": "Nahimic (servizio)",
+      "vendor": "A-Volute",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Effetti audio Nahimic dei portatili MSI, Dell e Lenovo gaming.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "NahimicSvc64.exe",
+          "Nahimic3.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Nahimic"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.nvidia-broadcast",
+      "name": "NVIDIA Broadcast",
+      "vendor": "NVIDIA",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Microfono e webcam virtuali con riduzione del rumore.",
+      "warning": "Se nelle app di chiamata e' scelto il microfono NVIDIA Broadcast, senza di esso non si sente nulla.",
+      "match": {
+        "exe_names": [
+          "NVIDIA Broadcast.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "NVIDIA Broadcast"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.openrgb",
+      "name": "Controllo RGB di schede madri (Mystic Light, RGB Fusion, Aura Sync, SignalRGB)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Illuminazione RGB di scheda madre, RAM e ventole. Non serve al funzionamento del PC.",
+      "warning": "Senza di esso l'illuminazione resta sull'effetto predefinito o sull'ultimo salvato nell'hardware.",
+      "match": {
+        "exe_names": [
+          "OpenRGB.exe",
+          "SignalRgb.exe",
+          "MysticLight.exe",
+          "RGBFusion.exe",
+          "LightingService.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "OpenRGB",
+          "SignalRgb"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+      ]
+    },
+    {
+      "id": "hw.razer-synapse",
+      "name": "Razer Synapse",
+      "vendor": "Razer",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili, macro e illuminazione delle periferiche Razer (e dei portatili Razer Blade).",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "Razer Synapse 3.exe",
+          "Razer Synapse.exe",
+          "RazerCentral.exe",
+          "RazerAppEngine.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Razer Synapse"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+      ]
+    },
+    {
+      "id": "hw.realtek-audio",
+      "name": "Realtek HD Audio Universal Service",
+      "vendor": "Realtek",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Servizio del driver audio Realtek: rilevamento jack, effetti, microfono e Realtek Audio Console.",
+      "warning": "Spegnendolo possono smettere di funzionare jack cuffie, microfono, effetti audio e a volte l'audio stesso.",
+      "match": {
+        "exe_names": [
+          "RtkAudUService64.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "RtkAudUService"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://windowsreport.com/rtkauduservice64-exe/",
+        "https://blog.gridinsoft.com/rtkauduservice64-exe/",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "hw.realtek-legacy",
+      "name": "Realtek HD Audio Manager (vecchi driver)",
+      "vendor": "Realtek",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Pannello e servizio dei vecchi driver audio Realtek.",
+      "warning": "Possono smettere di funzionare il rilevamento delle cuffie e il microfono frontale.",
+      "match": {
+        "exe_names": [
+          "RAVCpl64.exe",
+          "RAVBg64.exe",
+          "RtHDVCpl.exe",
+          "RtHDVBg.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "RTHDVCPL",
+          "RtHDVBg"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://windowsreport.com/rtkauduservice64-exe/",
+        "https://blog.gridinsoft.com/rtkauduservice64-exe/",
+        "https://www.sevenforums.com/threads/can-i-safely-remove-syntpenh-exe-ravcpl64-exe-s-from-startup.146658/post-1257422"
+      ]
+    },
+    {
+      "id": "hw.steelseries",
+      "name": "SteelSeries GG / Engine",
+      "vendor": "SteelSeries",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili e illuminazione delle periferiche SteelSeries.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "SteelSeriesGG.exe",
+          "SteelSeriesEngine.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SteelSeriesGG"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+      ]
+    },
+    {
+      "id": "hw.synaptics",
+      "name": "Synaptics TouchPad Enhancements",
+      "vendor": "Synaptics",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Gesti, scorrimento e impostazioni del touchpad Synaptics.",
+      "warning": "Spegnendolo gesti, scorrimento a due dita e tocco-clic possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "SynTPEnh.exe",
+          "SynTPHelper.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SynTPEnh"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://blog.gridinsoft.com/syntpenh-exe/",
+        "https://windowsreport.com/syntpenh-exe/"
+      ]
+    },
+    {
+      "id": "hw.wacom",
+      "name": "Wacom Tablet",
+      "vendor": "Wacom",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Driver utente delle tavolette Wacom.",
+      "warning": "Spegnendolo la pressione della penna e i tasti della tavoletta possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "Wacom_Tablet.exe",
+          "WacomHost.exe",
+          "Pen_Tablet.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "hw.waves",
+      "name": "Waves MaxxAudio",
+      "vendor": "Waves Audio",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Effetti e profili audio Waves (Dell, MSI e altri).",
+      "warning": "Spegnendolo cambiano qualita' e volume degli altoparlanti; possono smettere di funzionare jack e microfono.",
+      "match": {
+        "exe_names": [
+          "WavesSvc64.exe",
+          "WavesSysSvc64.exe",
+          "MaxxAudioPro.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "WavesSvc",
+          "Waves MaxxAudio"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "oem.dirac.audio",
+      "name": "Dirac Audio Manager",
+      "vendor": "Dirac",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Effetti audio su alcuni Vivobook: rimuoverlo puo' peggiorare l'audio.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DrivewintechTechnologyCo.DiracAudoManager"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dolby.access",
+      "name": "Dolby Access / Dolby Audio",
+      "vendor": "Dolby Laboratories",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Su molti portatili il profilo Dolby migliora molto l'audio; Dolby Access serve anche per Dolby Atmos.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DolbyLaboratories.DolbyAccess",
+          "DolbyLaboratories.DolbyAudio",
+          "DolbyLaboratories.DolbyAudioPremiumOEM",
+          "DolbyLaboratories.DolbyDigitalPlusDecoderOEM"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.intel.graphicscommand",
+      "name": "Intel Graphics Command Center / Arc Control",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Pannello di controllo grafico Intel: rimuoverlo non disinstalla il driver ma toglie le impostazioni avanzate.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AppUp.IntelGraphicsExperience",
+          "AppUp.IntelArcSoftware",
+          "AppUp.IntelGraphicsCommandCenterBeta"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.intel.killer",
+      "name": "Killer Intelligence Center",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Senza l'app la scheda funziona con il driver standard ma si perdono le funzioni Killer.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "RivetNetworks.KillerControlCenter"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.intel.mestatus",
+      "name": "Intel Management and Security Status (app)",
+      "vendor": "Intel",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AppUp.IntelManagementandSecurityStatus"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.intel.optane",
+      "name": "Intel Optane Memory and Storage Management",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): ATTENZIONE: non rimuovere se il PC usa memoria Optane o RAID Intel RST.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AppUp.IntelOptaneMemoryandStorageManagement"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.intelligo.ai",
+      "name": "Intelligo AI Noise Cancellation / Meeting",
+      "vendor": "Intelligo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Cancellazione rumore microfono su ExpertBook.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "IntelligoTechnologyInc.541271065CCE8"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.realtek.audioconsole",
+      "name": "Realtek Audio Console",
+      "vendor": "Realtek",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Pannello audio Realtek: rimuoverlo toglie il rilevamento jack e gli effetti, non il driver.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "RealtekSemiconductorCorp.RealtekAudioControl"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    }
+  ]
+}

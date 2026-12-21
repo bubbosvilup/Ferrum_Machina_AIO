@@ -1,0 +1,2706 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "browser.brave-update",
+      "name": "Aggiornamento di Brave",
+      "vendor": "Brave Software",
+      "category": "updater",
+      "safe": false,
+      "reason": "Aggiorna il browser Brave.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
+      "match": {
+        "exe_names": [
+          "BraveUpdate.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "BraveSoftwareUpdateTaskMachine"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "browser.chrome-autolaunch",
+      "name": "Google Chrome (avvio in background)",
+      "vendor": "Google",
+      "category": "browser",
+      "safe": true,
+      "reason": "Chrome resta in esecuzione in background dopo l'accesso. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "GoogleChromeAutoLaunch_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "browser.firefox-agent",
+      "name": "Firefox Default Browser Agent",
+      "vendor": "Mozilla",
+      "category": "browser",
+      "safe": true,
+      "reason": "Attivita' pianificata che invia a Mozilla statistiche sul browser predefinito. Firefox funziona senza.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "Firefox Default Browser Agent"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/default-browser-agent",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "browser.firefox-update",
+      "name": "Aggiornamento in background di Firefox",
+      "vendor": "Mozilla",
+      "category": "updater",
+      "safe": false,
+      "reason": "Scarica gli aggiornamenti di Firefox anche a browser chiuso.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "Firefox Background Update"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/firefox-background-updates",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "browser.google-update",
+      "name": "Google Update / Google Updater",
+      "vendor": "Google",
+      "category": "updater",
+      "safe": false,
+      "reason": "Aggiorna Chrome e gli altri programmi Google.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
+      "match": {
+        "exe_names": [
+          "GoogleUpdate.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "GoogleUpdateTaskMachine",
+          "GoogleUpdaterTaskSystem",
+          "GoogleUpdaterTaskUser",
+          "GoogleUpdateTaskUser"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.google.com/chrome/a/answer/6350036",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "browser.onelaunch",
+      "name": "OneLaunch",
+      "vendor": "OneLaunch Technologies",
+      "category": "pup",
+      "safe": true,
+      "reason": "Barra/browser promozionale (PUP) che si avvia con Windows. Valutare la disinstallazione.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "onelaunch.exe",
+          "onelaunchtray.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "OneLaunch",
+          "OneLaunchChromium"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "browser.opera",
+      "name": "Opera (avvio automatico)",
+      "vendor": "Opera Norway AS",
+      "category": "browser",
+      "safe": true,
+      "reason": "Opera si avvia con Windows se lo ha impostato durante l'installazione. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [
+          "Opera Stable",
+          "Opera GX Stable",
+          "Opera Air Stable"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "browser.opera-assistant",
+      "name": "Opera Browser Assistant",
+      "vendor": "Opera Norway AS",
+      "category": "pup",
+      "safe": true,
+      "reason": "Assistente installato insieme a Opera che mostra notifiche e promozioni del browser.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "browser_assistant.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Opera Browser Assistant"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "browser.opera-update",
+      "name": "Aggiornamento di Opera",
+      "vendor": "Opera Norway AS",
+      "category": "updater",
+      "safe": false,
+      "reason": "Attivita' pianificata che aggiorna Opera.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "Opera scheduled Autoupdate",
+          "Opera GX scheduled Autoupdate"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "browser.shift",
+      "name": "Shift Browser",
+      "vendor": "Shift Technologies",
+      "category": "pup",
+      "safe": true,
+      "reason": "Browser che si avvia con Windows e mostra promozioni.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Shift.exe"
+        ],
+        "path_hints": [
+          "\\Shift\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "browser.wave",
+      "name": "Wave Browser",
+      "vendor": "Wavesor Software",
+      "category": "pup",
+      "safe": true,
+      "reason": "Browser indesiderato (PUP) che si installa insieme ad altro software e si riavvia da solo. Valutare la disinstallazione.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "wavebrowser.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Wavesor SWUpdater",
+          "Wave Browser"
+        ],
+        "entry_prefixes": [
+          "WavesorSWUpdaterTaskUser"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=PUA:Win32/WaveBrowser",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "chat.discord",
+      "name": "Discord",
+      "vendor": "Discord",
+      "category": "communication",
+      "safe": true,
+      "reason": "Chat e voce per giochi e community. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "Update.exe",
+          "Discord.exe"
+        ],
+        "path_hints": [
+          "\\Discord\\"
+        ],
+        "entry_names": [
+          "Discord"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.discord.com/hc/en-us/community/posts/360061871712--Windows-auto-start-problem-and-fix",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "chat.messenger",
+      "name": "Messenger",
+      "vendor": "Meta",
+      "category": "communication",
+      "safe": true,
+      "reason": "Messenger desktop. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "Messenger.exe"
+        ],
+        "path_hints": [
+          "\\Messenger\\"
+        ],
+        "entry_names": [
+          "Messenger"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "FACEBOOK.317180B0BB486"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.signal",
+      "name": "Signal",
+      "vendor": "Signal Messenger",
+      "category": "communication",
+      "safe": true,
+      "reason": "Signal desktop. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "Signal.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Signal"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.slack",
+      "name": "Slack",
+      "vendor": "Slack Technologies",
+      "category": "communication",
+      "safe": true,
+      "reason": "Chat di lavoro. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "slack.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "com.squirrel.slack.slack",
+          "Slack"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "91750D7E.Slack"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.telegram",
+      "name": "Telegram Desktop",
+      "vendor": "Telegram FZ-LLC",
+      "category": "communication",
+      "safe": true,
+      "reason": "Telegram desktop. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "Telegram.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Telegram Desktop"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "TelegramMessengerLLP.TelegramDesktop"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.thunderbird",
+      "name": "Mozilla Thunderbird",
+      "vendor": "Mozilla",
+      "category": "communication",
+      "safe": true,
+      "reason": "Client di posta. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "La posta non viene scaricata e non arrivano notifiche finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "thunderbird.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Thunderbird"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.viber",
+      "name": "Viber",
+      "vendor": "Viber Media",
+      "category": "communication",
+      "safe": true,
+      "reason": "Viber desktop. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "Viber.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Viber"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.webex",
+      "name": "Cisco Webex",
+      "vendor": "Cisco",
+      "category": "communication",
+      "safe": true,
+      "reason": "Videoconferenze Webex. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "CiscoCollabHost.exe",
+          "ptoneclk.exe",
+          "Webex.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "CiscoSpark",
+          "Webex"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.whatsapp",
+      "name": "WhatsApp",
+      "vendor": "WhatsApp",
+      "category": "communication",
+      "safe": true,
+      "reason": "WhatsApp desktop. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "WhatsApp.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "WhatsApp"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "5319275A.WhatsAppDesktop"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "chat.zoom",
+      "name": "Zoom",
+      "vendor": "Zoom Video Communications",
+      "category": "communication",
+      "safe": true,
+      "reason": "Videoconferenze. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Gli inviti alle riunioni si aprono comunque dal link, ma la chat Zoom non notifica.",
+      "match": {
+        "exe_names": [
+          "Zoom.exe"
+        ],
+        "path_hints": [
+          "\\Zoom\\"
+        ],
+        "entry_names": [
+          "Zoom",
+          "ZoomWorkplace"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "cloud.adobe-cc",
+      "name": "Adobe Creative Cloud (app desktop)",
+      "vendor": "Adobe",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Gestore delle app Adobe: licenze, aggiornamenti, Adobe Fonts e sincronizzazione file.",
+      "warning": "Spegnendolo i caratteri Adobe Fonts non sono disponibili nei documenti e le app Adobe ci mettono di piu' ad aprirsi. Lasciarlo se il cliente usa Adobe Fonts.",
+      "match": {
+        "exe_names": [
+          "Creative Cloud.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AdobeCreativeCloud",
+          "Adobe Creative Cloud"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://community.adobe.com/t5/download-install/windows-autorun-entries-wich-programs-for-which-purpose/m-p/10982233",
+        "https://community.adobe.com/t5/creative-cloud-services-discussions/ccxprocess-scheduled-task/m-p/14771653"
+      ]
+    },
+    {
+      "id": "cloud.box",
+      "name": "Box Drive",
+      "vendor": "Box",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza e monta Box.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio.",
+      "match": {
+        "exe_names": [
+          "Box.exe"
+        ],
+        "path_hints": [
+          "\\Box\\"
+        ],
+        "entry_names": [
+          "Box"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "cloud.dropbox",
+      "name": "Dropbox",
+      "vendor": "Dropbox",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza la cartella Dropbox con il cloud.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio.",
+      "match": {
+        "exe_names": [
+          "Dropbox.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Dropbox"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "cloud.googledrive",
+      "name": "Google Drive per desktop",
+      "vendor": "Google",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza Google Drive e monta l'unita' G:.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio. L'unita' G: non compare finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "GoogleDriveFS.exe",
+          "googledrivesync.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "GoogleDriveFS",
+          "Google Drive"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "cloud.icloud",
+      "name": "iCloud per Windows",
+      "vendor": "Apple",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza foto, iCloud Drive e password di iCloud.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio.",
+      "match": {
+        "exe_names": [
+          "iCloudServices.exe",
+          "iCloudDrive.exe",
+          "iCloudPhotos.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "iCloud"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AppleInc.iCloud"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "cloud.mega",
+      "name": "MEGA (MEGAsync)",
+      "vendor": "Mega Limited",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza le cartelle con il cloud MEGA.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio.",
+      "match": {
+        "exe_names": [
+          "MEGAsync.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "MEGAsync"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "cloud.nextcloud",
+      "name": "Nextcloud / ownCloud",
+      "vendor": "Nextcloud",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizzazione con server Nextcloud/ownCloud.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio.",
+      "match": {
+        "exe_names": [
+          "nextcloud.exe",
+          "owncloud.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Nextcloud",
+          "ownCloud"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "cloud.pcloud",
+      "name": "pCloud Drive",
+      "vendor": "pCloud",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza e monta l'unita' pCloud.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio.",
+      "match": {
+        "exe_names": [
+          "pCloud.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "pCloud"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "cloud.synology",
+      "name": "Synology Drive Client",
+      "vendor": "Synology",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza le cartelle con il NAS Synology.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio.",
+      "match": {
+        "exe_names": [
+          "cloud-drive-ui.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Synology Drive Client"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "game.battlenet",
+      "name": "Battle.net",
+      "vendor": "Blizzard Entertainment",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Piattaforma di giochi Blizzard. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Battle.net.exe",
+          "Battle.net Launcher.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Battle.net"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.ea",
+      "name": "EA app / Origin",
+      "vendor": "Electronic Arts",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Piattaforma di giochi EA. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "EADesktop.exe",
+          "Origin.exe",
+          "EALauncher.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "EADM",
+          "EA Desktop",
+          "EA app",
+          "Origin"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.epic",
+      "name": "Epic Games Launcher",
+      "vendor": "Epic Games",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Piattaforma di giochi. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "EpicGamesLauncher.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "EpicGamesLauncher"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.gog",
+      "name": "GOG Galaxy",
+      "vendor": "GOG",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Piattaforma di giochi GOG. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "GalaxyClient.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "GogGalaxy",
+          "GOG Galaxy"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.medal",
+      "name": "Medal.tv / Outplayed / Insights",
+      "vendor": "Vari",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Registrazione automatica delle clip di gioco. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Le clip non vengono registrate finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "Medal.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Medal"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.msi-afterburner",
+      "name": "MSI Afterburner / RivaTuner",
+      "vendor": "MSI / Guru3D",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Overclock, curve delle ventole della scheda video e overlay FPS.",
+      "warning": "Se il cliente usa una curva ventole o un undervolt personalizzato, senza di esso la scheda video torna alle impostazioni di fabbrica.",
+      "match": {
+        "exe_names": [
+          "MSIAfterburner.exe",
+          "RTSS.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "MSI Afterburner",
+          "RTSS"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.nvidia-app",
+      "name": "NVIDIA app / GeForce Experience (interfaccia)",
+      "vendor": "NVIDIA",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Interfaccia per aggiornare i driver NVIDIA e registrare il gioco. Il driver video funziona senza.",
+      "warning": "Overlay, registrazione istantanea e notifiche dei driver nuovi non sono attivi finche' non viene aperta.",
+      "match": {
+        "exe_names": [
+          "NVIDIA GeForce Experience.exe",
+          "NVIDIA app.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.overwolf",
+      "name": "Overwolf / CurseForge",
+      "vendor": "Overwolf",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Piattaforma di overlay e mod per giochi. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Overwolf.exe",
+          "OverwolfLauncher.exe",
+          "CurseForge.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Overwolf"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.playnite",
+      "name": "Launcher di giochi vari (Playnite, itch, Amazon Games, Xbox PC)",
+      "vendor": "Vari",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Launcher di giochi. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Playnite.DesktopApp.exe",
+          "itch.exe",
+          "Amazon Games UI.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Playnite",
+          "itch",
+          "Amazon Games"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.razer-cortex",
+      "name": "Razer Cortex",
+      "vendor": "Razer",
+      "category": "gaming",
+      "safe": true,
+      "reason": "'Booster' dei giochi e negozio Razer. I giochi funzionano senza.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "RazerCortex.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Razer Cortex"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.riot",
+      "name": "Riot Client",
+      "vendor": "Riot Games",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Launcher di League of Legends e Valorant. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "RiotClientServices.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Riot Client"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.rockstar",
+      "name": "Rockstar Games Launcher",
+      "vendor": "Rockstar Games",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Launcher di GTA e Red Dead. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Launcher.exe"
+        ],
+        "path_hints": [
+          "\\Rockstar Games\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.steam",
+      "name": "Steam",
+      "vendor": "Valve",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Piattaforma di giochi. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Download e aggiornamenti dei giochi partono solo con Steam aperto.",
+      "match": {
+        "exe_names": [
+          "steam.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Steam"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://maketecheasier.com/programs-slowing-down-windows-startup"
+      ]
+    },
+    {
+      "id": "game.ubisoft",
+      "name": "Ubisoft Connect",
+      "vendor": "Ubisoft",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Piattaforma di giochi Ubisoft. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "UbisoftConnect.exe",
+          "upc.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Ubisoft Connect",
+          "Uplay"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "game.vanguard",
+      "name": "Riot Vanguard (icona anti-cheat)",
+      "vendor": "Riot Games",
+      "category": "gaming",
+      "safe": false,
+      "reason": "Anti-cheat obbligatorio di Valorant e League of Legends.",
+      "warning": "Valorant richiede Vanguard attivo dall'avvio: spegnendolo il gioco chiede di riavviare il PC.",
+      "match": {
+        "exe_names": [
+          "vgtray.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Riot Vanguard"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support-valorant.riotgames.com/hc/en-us/articles/360046160933",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "media.amazon-music",
+      "name": "Amazon Music",
+      "vendor": "Amazon",
+      "category": "media",
+      "safe": true,
+      "reason": "Musica in streaming. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Amazon Music Helper.exe",
+          "Amazon Music.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Amazon Music"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "media.cyberlink-misc",
+      "name": "CyberLink (Media Library, Power2Go, PowerDVD)",
+      "vendor": "CyberLink",
+      "category": "media",
+      "safe": true,
+      "reason": "Servizi di catalogo multimediale e masterizzazione CyberLink preinstallati. I programmi si aprono comunque a mano.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "CLMLSvc_P2G8.exe",
+          "CLMLSvc_PP12.exe",
+          "CLMLSvc_PDVD15.exe",
+          "Power2GoExpress9.exe",
+          "RichVideo64.exe",
+          "PDVD15Serv.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "CLMLServer_For_P2G8",
+          "CLMLServer_For_PDVD15",
+          "Power2Go Express"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "media.cyberlink-youcam",
+      "name": "CyberLink YouCam",
+      "vendor": "CyberLink",
+      "category": "media",
+      "safe": true,
+      "reason": "Effetti per la webcam preinstallati da vari produttori. La webcam funziona senza.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "YCMMirage.exe",
+          "YouCam.exe",
+          "YouCamService.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "YouCam Mirage",
+          "YouCam Service"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://maketecheasier.com/programs-slowing-down-windows-startup",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "media.deezer",
+      "name": "Deezer / Apple Music / Tidal",
+      "vendor": "Vari",
+      "category": "media",
+      "safe": true,
+      "reason": "Musica in streaming. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Deezer.exe",
+          "TIDAL.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Deezer",
+          "TIDAL"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AppleInc.AppleMusicWin"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "media.itunes",
+      "name": "iTunes Helper / Apple Mobile Device",
+      "vendor": "Apple",
+      "category": "media",
+      "safe": true,
+      "reason": "Aiuta iTunes a riconoscere iPhone e iPod. iTunes e la sincronizzazione funzionano anche aprendolo a mano.",
+      "warning": "iTunes non si apre da solo quando si collega un iPhone.",
+      "match": {
+        "exe_names": [
+          "iTunesHelper.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "iTunesHelper"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AppleInc.iTunes"
+        ]
+      },
+      "sources": [
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "media.obs",
+      "name": "OBS Studio / Streamlabs",
+      "vendor": "Vari",
+      "category": "media",
+      "safe": true,
+      "reason": "Registrazione e dirette. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "obs64.exe",
+          "Streamlabs OBS.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "OBS Studio"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "media.plex",
+      "name": "Plex Media Server",
+      "vendor": "Plex",
+      "category": "media",
+      "safe": false,
+      "reason": "Server multimediale che condivide film e musica in rete.",
+      "warning": "Se e' spento i dispositivi (TV, telefoni) non vedono la libreria Plex.",
+      "match": {
+        "exe_names": [
+          "Plex Media Server.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Plex Media Server"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "media.spotify",
+      "name": "Spotify",
+      "vendor": "Spotify AB",
+      "category": "media",
+      "safe": true,
+      "reason": "Musica in streaming. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Spotify.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Spotify",
+          "Spotify Web Helper"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "SpotifyAB.SpotifyMusic"
+        ]
+      },
+      "sources": [
+        "https://maketecheasier.com/programs-slowing-down-windows-startup",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "media.vlc-tray",
+      "name": "Lettori con icona all'avvio (KMPlayer, PotPlayer, GOM)",
+      "vendor": "Vari",
+      "category": "media",
+      "safe": true,
+      "reason": "Lettori multimediali che si avviano in background. I file si aprono comunque con doppio clic.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "KMPlayer.exe",
+          "PotPlayerMini64.exe",
+          "GOM.exe",
+          "GOMPlayer.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "pup.driver-updaters",
+      "name": "Programmi 'aggiorna driver' (Driver Booster, Driver Easy, DriverMax...)",
+      "vendor": "Vari",
+      "category": "pup",
+      "safe": true,
+      "reason": "Utility che propongono aggiornamenti dei driver a pagamento e mostrano avvisi allarmistici all'avvio. I driver si aggiornano da Windows Update o dal sito del produttore.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "DriverBooster.exe",
+          "DriverEasy.exe",
+          "DriverMax.exe",
+          "DriverSupport.exe",
+          "DriverReviver.exe",
+          "DriverToolkit.exe",
+          "DriverFix.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Driver Booster",
+          "DriverEasy",
+          "DriverMax",
+          "Driver Support"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "pup.optimizers",
+      "name": "Ottimizzatori di sistema (Advanced SystemCare, Glary, Wise Care...)",
+      "vendor": "Vari",
+      "category": "pup",
+      "safe": true,
+      "reason": "'Ottimizzatori' che restano in background, mostrano avvisi e promozioni. Windows non ne ha bisogno.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "ASCTray.exe",
+          "AdvancedSystemCareTray.exe",
+          "Integrator.exe",
+          "WiseTray.exe",
+          "WiseCare365.exe",
+          "ReimageRepair.exe",
+          "Restoro.exe",
+          "PCHelpSoftDriverUpdater.exe",
+          "OutbyteMain.exe",
+          "SystweakASO.exe",
+          "TotalPCCleaner.exe",
+          "Fortect.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Advanced SystemCare",
+          "Glary Utilities",
+          "Wise Care 365",
+          "Reimage",
+          "Restoro",
+          "Fortect"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=PUA:Win32/Reimage"
+      ]
+    },
+    {
+      "id": "pup.pcappstore",
+      "name": "PC App Store",
+      "vendor": "Fast Corporation",
+      "category": "pup",
+      "safe": true,
+      "reason": "Negozio di app promozionale (PUP) installato in bundle. Valutare la disinstallazione.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "PCAppStore.exe",
+          "NW_store.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "PCAppStore",
+          "PCAppStoreAutoUpdater"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "pup.webcompanion",
+      "name": "Lavasoft Web Companion",
+      "vendor": "Lavasoft",
+      "category": "pup",
+      "safe": true,
+      "reason": "Componente promozionale (PUP) che modifica le impostazioni del browser. Valutare la disinstallazione.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "WebCompanion.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Web Companion"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=PUA:Win32/WebCompanion",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.avast",
+      "name": "Avast Antivirus",
+      "vendor": "Avast / Gen Digital",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "AvastUI.exe",
+          "afwServ.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AvastUI.exe"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.avg",
+      "name": "AVG Antivirus",
+      "vendor": "AVG / Gen Digital",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "AVGUI.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AVGUI.exe"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.avira",
+      "name": "Avira",
+      "vendor": "Avira / Gen Digital",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "avgnt.exe",
+          "Avira.Systray.exe",
+          "Avira.Spotlight.UI.Application.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Avira SystrayStartTrigger",
+          "Avira Systray"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.bitdefender",
+      "name": "Bitdefender",
+      "vendor": "Bitdefender",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "bdagent.exe",
+          "seccenter.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Bitdefender Agent"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.eset",
+      "name": "ESET",
+      "vendor": "ESET",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "egui.exe",
+          "ecmds.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ESET"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.g-data",
+      "name": "G DATA",
+      "vendor": "G DATA",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "AVKTray.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "G DATA AntiVirus Tray Application"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.kaspersky",
+      "name": "Kaspersky",
+      "vendor": "Kaspersky",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "avpui.exe",
+          "avp.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AVP"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.malwarebytes",
+      "name": "Malwarebytes",
+      "vendor": "Malwarebytes",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "mbamtray.exe",
+          "MBAMWsc.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Malwarebytes TrayApp"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.mcafee",
+      "name": "McAfee",
+      "vendor": "McAfee",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "McUICnt.exe",
+          "mfeamcin.exe",
+          "McAfeeWebAdvisor.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "McAfee Security"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.norton",
+      "name": "Norton",
+      "vendor": "Gen Digital",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "NortonUI.exe",
+          "Norton360.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Norton"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.panda",
+      "name": "Panda Dome",
+      "vendor": "Panda Security / WatchGuard",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "PSUAMain.exe",
+          "PSUAConsole.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Panda Dome"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.sophos",
+      "name": "Sophos",
+      "vendor": "Sophos",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "SophosUI.exe",
+          "Sophos UI.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Sophos UI.exe"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.surfshark-vpn",
+      "name": "VPN (NordVPN, ExpressVPN, Surfshark, ProtonVPN...)",
+      "vendor": "Vari",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Se il cliente usa la VPN per proteggersi o per lavoro, deve partire con Windows. Se e' una prova indesiderata, disinstallarla.",
+      "match": {
+        "exe_names": [
+          "NordVPN.exe",
+          "ExpressVPN.exe",
+          "Surfshark.exe",
+          "ProtonVPN.exe",
+          "CyberGhost.exe",
+          "WindscribeService.exe",
+          "Windscribe.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "NordVPN",
+          "ExpressVPN",
+          "Surfshark",
+          "ProtonVPN"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.totalav",
+      "name": "TotalAV / ScanGuard / PC Protect",
+      "vendor": "Vari",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "TotalAV.exe",
+          "ScanGuard.exe",
+          "PCProtect.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "TotalAV",
+          "ScanGuard"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.trendmicro",
+      "name": "Trend Micro",
+      "vendor": "Trend Micro",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "uiSeAgnt.exe",
+          "PtSessionAgent.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Trend Micro Client Framework"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "sec.webroot",
+      "name": "Webroot",
+      "vendor": "Webroot / OpenText",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia o agente di un programma di sicurezza.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [
+          "WRSA.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "WRSVC"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "util.adobe-acrotray",
+      "name": "Adobe AcroTray / Acrobat Collaboration Synchronizer",
+      "vendor": "Adobe",
+      "category": "utility",
+      "safe": true,
+      "reason": "Icona di Acrobat e sincronizzazione delle revisioni condivise. Acrobat e Reader aprono i PDF anche senza.",
+      "warning": "Le revisioni condivise di Acrobat si aggiornano solo quando Acrobat e' aperto.",
+      "match": {
+        "exe_names": [
+          "acrotray.exe",
+          "AdobeCollabSync.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Acrobat Assistant 8.0",
+          "AdobeAAMUpdater-1.0"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://community.adobe.com/t5/download-install/windows-autorun-entries-wich-programs-for-which-purpose/m-p/10982233",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "util.adobe-ccx",
+      "name": "Adobe CCXProcess",
+      "vendor": "Adobe",
+      "category": "utility",
+      "safe": true,
+      "reason": "Processo di supporto di Creative Cloud (contenuti e modelli). Riparte comunque quando si apre un'app Adobe.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "CCXProcess.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "CCXProcess"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://community.adobe.com/t5/creative-cloud-services-discussions/ccxprocess-scheduled-task/m-p/14771653",
+        "https://community.adobe.com/t5/download-install/windows-autorun-entries-wich-programs-for-which-purpose/m-p/10982233"
+      ]
+    },
+    {
+      "id": "util.adobe-gc",
+      "name": "Adobe GC Invoker Utility",
+      "vendor": "Adobe",
+      "category": "utility",
+      "safe": true,
+      "reason": "Controllo dell'integrita' e della licenza del software Adobe. Il controllo viene comunque eseguito quando si usano le app Adobe.",
+      "warning": "Su alcune installazioni Adobe lo ricrea dopo l'aggiornamento.",
+      "match": {
+        "exe_names": [
+          "AGCInvokerUtility.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AdobeGCInvoker-1.0"
+        ],
+        "entry_prefixes": [
+          "AdobeGCInvoker-1.0-"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://helpx.adobe.com/ph_fil/creative-cloud/kb/adobegcinvoker-process-filling-up-task-scheduler.html",
+        "https://windowsreport.com/adobegcclient-invoker-utility/"
+      ]
+    },
+    {
+      "id": "util.adobe-update",
+      "name": "Adobe Acrobat Update Task / Adobe ARM",
+      "vendor": "Adobe",
+      "category": "updater",
+      "safe": false,
+      "reason": "Aggiorna Acrobat e Adobe Reader.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
+      "match": {
+        "exe_names": [
+          "AdobeARM.exe",
+          "armsvc.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Adobe Acrobat Update Task",
+          "Adobe ARM"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://community.adobe.com/t5/download-install/windows-autorun-entries-wich-programs-for-which-purpose/m-p/10982233",
+        "https://community.adobe.com/t5/acrobat-reader-discussions/how-to-prevent-unwanted-adobe-processes-from-starting-or-even-better-from-being-installed-in/m-p/14999010"
+      ]
+    },
+    {
+      "id": "util.anydesk",
+      "name": "AnyDesk",
+      "vendor": "AnyDesk Software",
+      "category": "utility",
+      "safe": false,
+      "reason": "Programma di assistenza remota.",
+      "warning": "Serve all'assistenza remota: se il cliente o il tecnico lo usano per collegarsi, deve restare attivo.",
+      "match": {
+        "exe_names": [
+          "AnyDesk.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AnyDesk"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.ccleaner",
+      "name": "CCleaner (monitoraggio e aggiornamenti)",
+      "vendor": "Piriform / Gen Digital",
+      "category": "utility",
+      "safe": true,
+      "reason": "Componenti di CCleaner che restano in esecuzione (Smart Cleaning, controllo aggiornamenti, offerte). CCleaner si usa comunque aprendolo a mano.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "CCleaner64.exe",
+          "CCleaner.exe",
+          "CCUpdate.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "CCleaner Smart Cleaning",
+          "CCleaner Monitoring",
+          "CCleaner Browser"
+        ],
+        "entry_prefixes": [
+          "CCleaner Update",
+          "CCleanerBrowser"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.download-managers",
+      "name": "Download manager (IDM, Free Download Manager...)",
+      "vendor": "Vari",
+      "category": "utility",
+      "safe": true,
+      "reason": "Gestori di download. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "I download dal browser non passano dal programma finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "IDMan.exe",
+          "fdm.exe",
+          "jdownloader2.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "IDMan",
+          "Free Download Manager"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.everything",
+      "name": "Everything (ricerca file)",
+      "vendor": "voidtools",
+      "category": "utility",
+      "safe": true,
+      "reason": "Indicizza i nomi dei file per la ricerca istantanea. Spento, si avvia alla prima ricerca.",
+      "warning": "La prima ricerca dopo l'accesso richiede qualche secondo per indicizzare.",
+      "match": {
+        "exe_names": [
+          "Everything.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Everything"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.flux",
+      "name": "f.lux",
+      "vendor": "f.lux Software",
+      "category": "utility",
+      "safe": true,
+      "reason": "Regola il colore dello schermo la sera. Windows ha la funzione equivalente 'Luce notturna'.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "flux.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "f.lux"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.grammarly",
+      "name": "Grammarly per Windows",
+      "vendor": "Grammarly",
+      "category": "utility",
+      "safe": true,
+      "reason": "Correttore che si aggancia a tutte le app di scrittura. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il controllo testi non funziona finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "Grammarly.Desktop.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Grammarly"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.iobit",
+      "name": "IObit (Uninstaller, Smart Defrag, Malware Fighter...)",
+      "vendor": "IObit",
+      "category": "pup",
+      "safe": true,
+      "reason": "Software IObit che resta in background con promozioni e avvisi. Si usa comunque aprendolo a mano.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "IObitUninstaler.exe",
+          "SmartDefrag.exe",
+          "IMF.exe",
+          "IObitPerformanceMonitor.exe",
+          "LiveUpdate.exe"
+        ],
+        "path_hints": [
+          "\\IObit\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.java-update",
+      "name": "Java Update Scheduler",
+      "vendor": "Oracle",
+      "category": "updater",
+      "safe": false,
+      "reason": "Controlla gli aggiornamenti di Java.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo. Se Java non serve al cliente, meglio disinstallarlo.",
+      "match": {
+        "exe_names": [
+          "jusched.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SunJavaUpdateSched"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.java.com/en/download/help/java_update.html",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.keepass",
+      "name": "Gestori di password (KeePass, Bitwarden, 1Password...)",
+      "vendor": "Vari",
+      "category": "utility",
+      "safe": true,
+      "reason": "Gestori di password. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il riempimento automatico delle password nelle app desktop parte solo dopo l'apertura.",
+      "match": {
+        "exe_names": [
+          "KeePass.exe",
+          "KeePassXC.exe",
+          "Bitwarden.exe",
+          "1Password.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "KeePass",
+          "KeePassXC",
+          "Bitwarden",
+          "1Password"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.macrium-reflect",
+      "name": "Backup pianificati (Macrium, AOMEI, EaseUS Todo, Acronis)",
+      "vendor": "Vari",
+      "category": "utility",
+      "safe": false,
+      "reason": "Agenti dei programmi di backup che eseguono le copie pianificate.",
+      "warning": "Spegnendolo i backup pianificati possono non partire: lasciarlo se il cliente fa backup.",
+      "match": {
+        "exe_names": [
+          "ReflectMonitor.exe",
+          "ABNotify.exe",
+          "TrueImageMonitor.exe",
+          "AcronisTibMounterMonitor.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AOMEI Backupper",
+          "Acronis True Image Monitor",
+          "Macrium Reflect Monitor"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.powertoys",
+      "name": "Microsoft PowerToys",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Strumenti aggiuntivi di Windows (FancyZones, PowerRename...). Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Scorciatoie e funzioni di PowerToys non sono attive finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "PowerToys.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "PowerToys"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.printer-brother",
+      "name": "Brother ControlCenter / Status Monitor",
+      "vendor": "Brother",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Centro di controllo e monitor dello stato delle stampanti Brother.",
+      "warning": "Senza di esso il tasto Scan to PC della stampante non funziona.",
+      "match": {
+        "exe_names": [
+          "BrCcBoot.exe",
+          "BrStMonW.exe",
+          "BrCtrlCntr.exe",
+          "ControlCenter4.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ControlCenter4",
+          "BrStsMon00"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.printer-canon",
+      "name": "Canon IJ Network Scanner Selector / Quick Menu",
+      "vendor": "Canon",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Selettore dello scanner di rete e menu rapido delle stampanti Canon.",
+      "warning": "Senza di esso la scansione dal pulsante della stampante o dal PC in rete puo' non funzionare.",
+      "match": {
+        "exe_names": [
+          "CNMNSST.exe",
+          "CNQMMAIN.EXE",
+          "CNQMSWMC.exe",
+          "CNMNSST2.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Canon IJ Network Scanner Selector EX",
+          "Canon Quick Menu"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.printer-epson",
+      "name": "Epson (monitor stato stampante, Event Manager)",
+      "vendor": "Seiko Epson",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Monitor dello stato della stampante Epson e tasto Scan del dispositivo.",
+      "warning": "Senza di esso non arrivano avvisi di inchiostro/carta e il tasto Scan della stampante puo' non funzionare.",
+      "match": {
+        "exe_names": [
+          "E_YATIYEE.EXE",
+          "EEventManager.exe",
+          "EPCP.exe",
+          "E_IATIBAE.EXE",
+          "E_IATIGNE.EXE"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "EPSON Status Monitor",
+          "Epson Event Manager"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.printer-hp-legacy",
+      "name": "HP Digital Imaging Monitor / avvisi stampante HP",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Monitor delle stampanti e dei multifunzione HP (vecchie suite software).",
+      "warning": "Senza di esso possono non funzionare il tasto Scan e gli avvisi della stampante.",
+      "match": {
+        "exe_names": [
+          "hpqtra08.exe",
+          "hpqste08.exe",
+          "HPStatusAlerts.exe",
+          "HPNetworkCommunicator.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HP Digital Imaging Monitor"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.quicktime",
+      "name": "QuickTime Task",
+      "vendor": "Apple",
+      "category": "utility",
+      "safe": true,
+      "reason": "Icona di QuickTime per Windows, prodotto abbandonato da Apple. Disinstallare QuickTime e' consigliato.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "qttask.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "QuickTime Task"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://support.apple.com/en-us/102665"
+      ]
+    },
+    {
+      "id": "util.rainmeter",
+      "name": "Rainmeter",
+      "vendor": "Rainmeter",
+      "category": "utility",
+      "safe": true,
+      "reason": "Widget personalizzati sul desktop. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Rainmeter.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Rainmeter"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.rustdesk",
+      "name": "RustDesk",
+      "vendor": "RustDesk",
+      "category": "utility",
+      "safe": false,
+      "reason": "Programma di assistenza remota.",
+      "warning": "Serve all'assistenza remota: se il cliente o il tecnico lo usano per collegarsi, deve restare attivo.",
+      "match": {
+        "exe_names": [
+          "rustdesk.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "RustDesk"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.sharex",
+      "name": "ShareX / Greenshot / Lightshot",
+      "vendor": "Vari",
+      "category": "utility",
+      "safe": true,
+      "reason": "Programmi per catture schermo. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il tasto Stamp non usa il programma finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "ShareX.exe",
+          "Greenshot.exe",
+          "Lightshot.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ShareX",
+          "Greenshot",
+          "Lightshot"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.teamviewer",
+      "name": "TeamViewer",
+      "vendor": "TeamViewer",
+      "category": "utility",
+      "safe": false,
+      "reason": "Programma di assistenza remota.",
+      "warning": "Serve all'assistenza remota: se il cliente o il tecnico lo usano per collegarsi, deve restare attivo.",
+      "match": {
+        "exe_names": [
+          "TeamViewer.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "TeamViewer"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.torrent",
+      "name": "Client torrent (uTorrent, BitTorrent, qBittorrent...)",
+      "vendor": "Vari",
+      "category": "utility",
+      "safe": true,
+      "reason": "Client P2P che, avviati da soli, consumano banda e disco in background. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "uTorrent.exe",
+          "BitTorrent.exe",
+          "qbittorrent.exe",
+          "utweb.exe",
+          "btweb.exe",
+          "Vuze.exe",
+          "Deluge.exe",
+          "tixati.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "uTorrent",
+          "BitTorrent",
+          "qBittorrent",
+          "utweb",
+          "BitTorrent Web"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.wallpaper",
+      "name": "Sfondi animati (Wallpaper Engine, Lively)",
+      "vendor": "Vari",
+      "category": "utility",
+      "safe": true,
+      "reason": "Sfondi animati che consumano GPU e memoria. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Lo sfondo animato non parte finche' non viene aperto.",
+      "match": {
+        "exe_names": [
+          "wallpaper32.exe",
+          "wallpaper64.exe",
+          "Lively.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Wallpaper Engine"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "12030rocksdanister.LivelyWallpaper"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.winrar",
+      "name": "WinRAR (avviso licenza)",
+      "vendor": "win.rar GmbH",
+      "category": "utility",
+      "safe": true,
+      "reason": "WinRAR non ha bisogno di partire con Windows; una voce all'avvio di solito viene da versioni modificate o bundle.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "WinRAR.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "util.winzip",
+      "name": "WinZip (icona e aggiornamenti)",
+      "vendor": "WinZip Computing",
+      "category": "utility",
+      "safe": true,
+      "reason": "Accesso rapido e notifiche di WinZip. L'apertura dei file .zip non ne ha bisogno.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "WZQKPICK32.EXE",
+          "WZQKPICK.EXE",
+          "wzpreload.exe",
+          "WinZipUN.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "WinZip UN",
+          "WinZip Preload",
+          "WinZip Quick Pick"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    }
+  ]
+}

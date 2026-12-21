@@ -1,0 +1,458 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "win.copilot",
+      "name": "Microsoft Copilot (app)",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "App dell'assistente Copilot. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.Copilot"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.cortana",
+      "name": "Cortana",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "Assistente vocale Cortana, dismesso da Microsoft. Non serve all'avvio.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.549981C3F5F10"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.ctfmon",
+      "name": "Input e lingua (ctfmon)",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": false,
+      "reason": "Gestisce tastiere, lingue, input penna e riconoscimento vocale.",
+      "warning": "Senza di esso la barra della lingua e la digitazione in alcune app possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "ctfmon.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.edge-autolaunch",
+      "name": "Microsoft Edge (avvio in background)",
+      "vendor": "Microsoft",
+      "category": "browser",
+      "safe": true,
+      "reason": "Edge si precarica all'accesso a Windows per aprirsi piu' in fretta. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Windows o Edge possono riattivarlo dopo un aggiornamento: in quel caso disattivare anche 'Avvio rapido' nelle impostazioni di Edge.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "MicrosoftEdgeAutoLaunch_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://woshub.com/disable-edge-auto-startup/",
+        "https://learn.microsoft.com/en-us/answers/a/6198230",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "win.edge-update",
+      "name": "Microsoft Edge Update",
+      "vendor": "Microsoft",
+      "category": "updater",
+      "safe": false,
+      "reason": "Aggiorna Microsoft Edge e WebView2, usato da molte applicazioni.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
+      "match": {
+        "exe_names": [
+          "MicrosoftEdgeUpdate.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "MicrosoftEdgeUpdateTaskMachine"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/restoreonstartup",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "win.mswidgets-devhome",
+      "name": "Dev Home",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Pannello per sviluppatori (dismesso). Non serve all'avvio.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.Windows.DevHome"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.office-hub",
+      "name": "Microsoft 365 (Office) - app",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "App di accesso a Microsoft 365. Word, Excel e Outlook funzionano normalmente senza di essa.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.MicrosoftOfficeHub"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.onedrive",
+      "name": "Microsoft OneDrive",
+      "vendor": "Microsoft",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza Desktop, Documenti e Immagini con il cloud Microsoft.",
+      "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio. Se la cartella Desktop o Documenti e' in OneDrive, il cliente vede file solo online.",
+      "match": {
+        "exe_names": [
+          "OneDrive.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "OneDrive"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/office/turn-off-disable-or-uninstall-onedrive-f32a17ce-3336-40fe-9c38-6efb09f944b0",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "win.onedrive-update",
+      "name": "Aggiornamento di OneDrive (attivita' pianificata)",
+      "vendor": "Microsoft",
+      "category": "updater",
+      "safe": false,
+      "reason": "Attivita' pianificata che aggiorna OneDrive.",
+      "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [
+          "OneDrive Standalone Update Task"
+        ],
+        "entry_prefixes": [
+          "OneDrive Standalone Update Task-"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/office/turn-off-disable-or-uninstall-onedrive-f32a17ce-3336-40fe-9c38-6efb09f944b0",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "win.outlook-new",
+      "name": "Outlook (nuovo)",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Nuovo Outlook per Windows. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Le notifiche di posta arrivano solo con Outlook aperto.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.OutlookForWindows"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.phonelink",
+      "name": "Collegamento al telefono",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "Collega uno smartphone a Windows per notifiche, SMS e foto. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non vede notifiche e SMS del telefono sul PC finche' non apre l'app.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.YourPhone"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.securityhealth",
+      "name": "Icona di Sicurezza di Windows",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": false,
+      "reason": "Icona nell'area di notifica di Sicurezza di Windows (Defender). Avvisa di minacce e protezione disattivata.",
+      "warning": "Spegnerla nasconde gli avvisi di sicurezza al cliente, anche se la protezione resta attiva. Lasciarla.",
+      "match": {
+        "exe_names": [
+          "SecurityHealthSystray.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SecurityHealth"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://malwaretips.com/blogs/securityhealthsystray-exe-what-it-is-should-i-remove-it/",
+        "https://winaero.com/hide-windows-security-tray-icon-windows-10",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "win.skype",
+      "name": "Skype",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Skype, dismesso da Microsoft a maggio 2025. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "Skype.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Skype for Desktop",
+          "Skype"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.SkypeApp"
+        ]
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://maketecheasier.com/programs-slowing-down-windows-startup"
+      ]
+    },
+    {
+      "id": "win.teams-classic",
+      "name": "Microsoft Teams classico",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Versione classica di Teams (dismessa da Microsoft). Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "Teams.exe"
+        ],
+        "path_hints": [
+          "\\Microsoft\\Teams\\"
+        ],
+        "entry_names": [
+          "com.squirrel.Teams.Teams"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "win.teams-machinewide",
+      "name": "Teams Machine-Wide Installer",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Reinstalla Teams classico in ogni profilo utente all'accesso. Inutile con il nuovo Teams.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [
+          "TeamsMachineInstaller",
+          "TeamsMachineUninstallerLocalAppData",
+          "TeamsMachineUninstallerProgramData"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://support.microsoft.com/en-us/help/4558286"
+      ]
+    },
+    {
+      "id": "win.teams-new",
+      "name": "Microsoft Teams (nuovo)",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Client Teams per lavoro e scuola. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [
+          "ms-teams.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "MSTeams"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.teams-personal",
+      "name": "Microsoft Teams (uso personale / chat di Windows 11)",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Chat di Teams integrata in Windows 11 per account personali. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il cliente non riceve messaggi e chiamate finche' non apre l'app.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "MicrosoftTeams"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.wmdc",
+      "name": "Windows Mobile Device Center",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Sincronizzazione per vecchi dispositivi Windows Mobile/CE.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "wmdc.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
+        "https://www.computerhope.com/issues/ch001641.htm"
+      ]
+    },
+    {
+      "id": "win.xbox-app",
+      "name": "App Xbox",
+      "vendor": "Microsoft",
+      "category": "gaming",
+      "safe": true,
+      "reason": "App Xbox / PC Game Pass. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.GamingApp"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
+        "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    }
+  ]
+}

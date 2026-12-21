@@ -1,0 +1,714 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "hp.audioswitch",
+      "name": "HP Audio Switch",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Icona per scegliere l'uscita audio. Windows lo fa gia' dal pannello audio.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "HPAudioSwitch.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HPAudioSwitch"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "hp.coolsense",
+      "name": "HP CoolSense",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Regola le ventole in base alla temperatura della scocca.",
+      "warning": "Su alcuni modelli HP senza di esso il portatile scalda di piu' o le ventole girano diversamente.",
+      "match": {
+        "exe_names": [
+          "CoolSense.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "CoolSense"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "hp.hotkeys",
+      "name": "HP Hotkey Support / System Event Utility",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Gestisce i tasti funzione HP (luminosita', Wi-Fi, microfono).",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "HotKeyServiceUWP.exe",
+          "HPHotkeyNotification.exe",
+          "HPMSGSVC.exe",
+          "HPSystemEventUtilityHost.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPSystemEventUtility"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "hp.jumpstart",
+      "name": "HP JumpStart / HP Welcome",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Schermate di benvenuto e registrazione HP del primo avvio.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "HPJumpStartLaunch.exe",
+          "HPWelcome.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HP JumpStart Launch"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "hp.omen-light",
+      "name": "OMEN Light Studio",
+      "vendor": "HP",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Effetti di illuminazione RGB dei PC OMEN.",
+      "warning": "L'illuminazione resta sull'ultimo effetto salvato.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.OMENLightStudio"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "hp.support-assistant-desktop",
+      "name": "HP Support Assistant (versione desktop)",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Centro assistenza HP. Si apre dal menu Start quando serve.",
+      "warning": "Gli avvisi di aggiornamenti HP compaiono solo aprendo l'app.",
+      "match": {
+        "exe_names": [
+          "HPSA_Service.exe",
+          "HPSupportAssistant.exe",
+          "HPSF.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HP Support Assistant"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "hp.wolf-ui",
+      "name": "HP Wolf Security (interfaccia)",
+      "vendor": "HP",
+      "category": "security",
+      "safe": false,
+      "reason": "Interfaccia di HP Wolf Security / Sure Click.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo. Alcuni utenti la spengono se va in conflitto con un altro antivirus: in quel caso meglio disinstallarla.",
+      "match": {
+        "exe_names": [
+          "HP.Sure.Click.Tray.exe",
+          "BrConsole.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://h30434.www3.hp.com/t5/Notebooks-Archive-Read-Only/HP-Wolf-Security-causing-issues/m-p/8068198",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "oem.hp.accessorycenter",
+      "name": "HP Accessory Center",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Necessaria per personalizzare gli accessori HP; senza accessori HP è superflua.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPAccessoryCenter"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.aiexperience",
+      "name": "HP AI Companion / AI Experience Center",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPAIExperienceCenter"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.audiocontrol",
+      "name": "HP Audio Control / B&O Audio Control",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Rimuovere puo' peggiorare la qualita' audio o disattivare equalizzatori e cancellazione del rumore.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPAudioControl",
+          "RealtekSemiconductorCorp.HPAudioControl"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.cloudrecovery",
+      "name": "HP Cloud Recovery Tool",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Strumento di ripristino: di norma conservarlo, serve per reinstallare l'immagine HP.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPCloudRecoveryTool"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.displaycenter",
+      "name": "HP Display Center",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Serve per configurare i monitor HP collegati: conservarla se il cliente usa un monitor HP.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPDisplayCenter"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.easyclean",
+      "name": "HP Easy Clean",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPEasyClean"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.fileviewer",
+      "name": "HP File Viewer / Desktop Support Utilities",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPFileViewer",
+          "AD2F1837.HPDesktopSupportUtilities"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.hwdiagnostics",
+      "name": "HP PC Hardware Diagnostics",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Utile al tecnico per test hardware: di norma conservarla.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPPCHardwareDiagnosticsWindows"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.myhp",
+      "name": "myHP",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Su alcuni modelli gestisce impostazioni di display, audio, fotocamera e alimentazione.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.myHP"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.omen",
+      "name": "OMEN Gaming Hub / Command Center",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Gestisce ventole, illuminazione e profili prestazioni sui PC OMEN/Victus.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.OMENCommandCenter"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.powermanager",
+      "name": "HP Power Manager",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Gestione batteria e profili energetici HP.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPPowerManager"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.privacysettings",
+      "name": "HP Privacy Settings",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPPrivacySettings"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.programmablekey",
+      "name": "HP Programmable Key",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Senza l'app il tasto programmabile non esegue le azioni assegnate.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPProgrammableKey"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.quickdrop",
+      "name": "HP QuickDrop",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPQuickDrop"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.quickpair",
+      "name": "HP Quick Pair",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Gli accessori restano abbinabili dalle Impostazioni di Windows.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.8408B35F58B0"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.quicktouch",
+      "name": "HP QuickTouch",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPQuickTouch"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.smart",
+      "name": "HP Smart (stampanti)",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Necessaria se il cliente usa una stampante HP per scansioni o inchiostro Instant Ink.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPPrinterControl"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.supportassistant",
+      "name": "HP Support Assistant",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Sulla disinstallazione (BloatDB): Fornisce aggiornamenti di driver/BIOS HP e diagnostica: rimuovere solo se il tecnico gestisce gli aggiornamenti in altro modo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPSupportAssistant"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.systeminformation",
+      "name": "HP System Information",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPSystemInformation"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.hp.wolf",
+      "name": "HP Wolf Security / Sure Sense (suite di sicurezza)",
+      "vendor": "HP",
+      "category": "security",
+      "safe": false,
+      "reason": "Suite di sicurezza preinstallata dal produttore.",
+      "warning": "Programma di sicurezza: lasciarlo attivo. Se e' un antivirus in prova o indesiderato, disinstallarlo con il Debloat invece di spegnerlo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AD2F1837.HPSureShieldAI"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
+        "https://h30434.www3.hp.com/t5/Gaming-Notebooks/HP-Support-Assistant/td-p/8013431",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    }
+  ]
+}

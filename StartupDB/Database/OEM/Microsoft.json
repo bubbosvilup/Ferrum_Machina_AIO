@@ -1,0 +1,32 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "oem.surface.app",
+      "name": "Surface (app)",
+      "vendor": "Microsoft",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Necessaria per configurare la Surface Pen e le periferiche Surface.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.SurfaceApp",
+          "Microsoft.SurfaceHub"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "asus.aisuite",
+      "name": "ASUS AI Suite / GPU Tweak",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Ventole, overclock e risparmio energetico delle schede madri e schede video ASUS.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "AsusSoftwareManager.exe",
+          "AISuite3.exe",
+          "GPUTweakIII.exe",
+          "GPUTweakII.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://servers.asus.com/support/faq/detail/1044726"
+      ]
+    },
+    {
+      "id": "asus.armourycrate-desktop",
+      "name": "Armoury Crate (componenti desktop)",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Modalita' prestazioni, ventole, GPU e illuminazione dei PC ASUS ROG/TUF.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Si puo' spegnere solo su PC fissi dove serve soltanto per l'RGB.",
+      "match": {
+        "exe_names": [
+          "ArmouryCrate.exe",
+          "ArmouryCrate.UserSessionHelper.exe",
+          "ArmourySocketServer.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://windowsloop.com/disable-asus-armoury-crate-startup/",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://servers.asus.com/support/faq/detail/1044726"
+      ]
+    },
+    {
+      "id": "asus.giftbox",
+      "name": "ASUS GiftBox / Welcome",
+      "vendor": "ASUS",
+      "category": "oem",
+      "safe": true,
+      "reason": "Promozioni e app consigliate ASUS.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ASUSGIFTBOX",
+          "B9ECED6F.ASUSWelcome"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "asus.smartgesture",
+      "name": "ASUS Smart Gesture",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Gesti del touchpad dei vecchi portatili ASUS.",
+      "warning": "Spegnendolo gesti e scorrimento del touchpad possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "AsTPCenter_64.exe",
+          "AsusTPCenter.exe",
+          "AsusTPLoader.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726"
+      ]
+    },
+    {
+      "id": "oem.asus.armourycrate",
+      "name": "Armoury Crate",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Gestisce ventole, illuminazione RGB, profili prestazioni e GPU su ROG/TUF. Per una rimozione completa ASUS fornisce 'Armoury Crate Uninstall Tool'.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ArmouryCrate"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.expertwidget",
+      "name": "ASUS ExpertWidget",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. ATTENZIONE: definisce i tasti F1-F4 sugli ExpertBook.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ASUSExpertWidget"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.glidex",
+      "name": "ASUS GlideX",
+      "vendor": "ASUS",
+      "category": "oem",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Serve a duplicare o estendere lo schermo su un telefono o tablet: se il cliente lo usa, va lasciato.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.Glidex"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.keyboardhotkeys",
+      "name": "ASUS Keyboard Hotkeys",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Rimuovendola alcuni tasti Fn (es. microfono, schermo) possono smettere di funzionare.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ASUSKeyboardHotkeys"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.myasus",
+      "name": "MyASUS",
+      "vendor": "ASUS",
+      "category": "oem",
+      "safe": true,
+      "reason": "Centro assistenza e aggiornamenti ASUS. Le funzioni hardware (tasti, ventole, carica) sono gestite dai servizi ASUS, non dall'app aperta.",
+      "warning": "Il limite di carica della batteria e le impostazioni restano attive; le notifiche di aggiornamento compaiono solo aprendo MyASUS.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ASUSPCAssistant"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.proartcreatorhub",
+      "name": "ProArt Creator Hub",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Su PC ProArt gestisce colore e prestazioni: conservarla se il cliente la usa.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ProArtCreatorCenter"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.rog-gamevisual",
+      "name": "ROG GameVisual",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Si perdono i profili colore ROG; lo schermo continua a funzionare.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ROGGameVisual"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.screenxpert",
+      "name": "ScreenXpert / ScreenPad Master",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Necessario per ScreenPad e doppio schermo sui modelli che li hanno.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.ScreenPadMaster"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.splendid-appx",
+      "name": "ASUS Splendid (app Store)",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Rimuovendola si perdono le modalità colore e il filtro luce blu di ASUS.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.Splendid"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.asus.tufauracore",
+      "name": "TUF Aura Core",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Senza l'app l'illuminazione della tastiera non è più personalizzabile.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "B9ECED6F.TUFAuraCore"
+        ]
+      },
+      "sources": [
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    }
+  ]
+}

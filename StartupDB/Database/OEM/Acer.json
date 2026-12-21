@@ -1,0 +1,218 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "acer.jumpstart",
+      "name": "Acer Jumpstart / Registration / Portal",
+      "vendor": "Acer",
+      "category": "oem",
+      "safe": true,
+      "reason": "Registrazione, benvenuto e portale promozionale Acer.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "AcerRegistration.exe",
+          "AcerJumpstart.exe",
+          "AcerPortal.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AcerRegistration"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AcerIncorporated.AcerJumpstart",
+          "AcerIncorporated.AcerRegistration"
+        ]
+      },
+      "sources": [
+        "https://community.acer.com/cz/kb/articles/145-acer-care-center",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "acer.quickaccess-desktop",
+      "name": "Acer Quick Access (servizio utente)",
+      "vendor": "Acer",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Filtro luce blu, ricarica USB a PC spento e scelte rapide Acer.",
+      "warning": "Le impostazioni di Quick Access (luce blu, USB) possono non essere applicate.",
+      "match": {
+        "exe_names": [
+          "QAAgent.exe",
+          "QAAdminAgent.exe",
+          "QuickAccess.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
+        "https://malwaretips.com/blogs/?p=188553"
+      ]
+    },
+    {
+      "id": "oem.acer.carecenter",
+      "name": "Acer Care Center",
+      "vendor": "Acer",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Fornisce aggiornamenti e controlli Acer.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AcerIncorporated.AcerCareCenterS"
+        ]
+      },
+      "sources": [
+        "https://community.acer.com/cz/kb/articles/145-acer-care-center",
+        "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.acer.dts",
+      "name": "DTS Audio Processing",
+      "vendor": "Acer",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Effetti audio DTS: rimuoverli puo' peggiorare l'audio.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DTSInc.DTSAudioProcessing"
+        ]
+      },
+      "sources": [
+        "https://community.acer.com/cz/kb/articles/145-acer-care-center",
+        "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.acer.predatorsense",
+      "name": "PredatorSense",
+      "vendor": "Acer",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sui Predator gestisce ventole e profili prestazionali: conservarla se il cliente gioca.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AcerIncorporated.PredatorSenseV30"
+        ]
+      },
+      "sources": [
+        "https://community.acer.com/cz/kb/articles/145-acer-care-center",
+        "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.acer.proshield",
+      "name": "Acer ProShield Plus",
+      "vendor": "Acer",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Su PC aziendali potrebbe essere richiesta dalla policy.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "InsydeSoftwareCorp.AcerProShieldPlus"
+        ]
+      },
+      "sources": [
+        "https://community.acer.com/cz/kb/articles/145-acer-care-center",
+        "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.acer.purifiedvoice",
+      "name": "Acer Purified Voice",
+      "vendor": "Acer",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Cancellazione rumore del microfono.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AcerIncorporated.AcerPurifiedVoiceConsoleR"
+        ]
+      },
+      "sources": [
+        "https://community.acer.com/cz/kb/articles/145-acer-care-center",
+        "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.acer.quickaccess",
+      "name": "Acer Quick Access",
+      "vendor": "Acer",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Gestisce luce blu, carica USB da spento e altre impostazioni hardware.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "AcerIncorporated.QuickAccess"
+        ]
+      },
+      "sources": [
+        "https://community.acer.com/cz/kb/articles/145-acer-care-center",
+        "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    }
+  ]
+}
