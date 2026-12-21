@@ -1,0 +1,50 @@
+{
+  "format": "ferrum-machina-package",
+  "schema": 1,
+  "name": "FM Privacy Cleaner - Legacy",
+  "version": "1.0",
+  "commands": [
+    {
+      "id": "fm-win-privacy-cleaner-legacy",
+      "title": "FM Privacy Cleaner - Legacy",
+      "description": "Pulizia selettiva di fine lavorazione nel profilo corrente. Menu interattivo, conferme per appunti e cronologia Esegui; apertura strumenti nativi per temporanei e altre cronologie. Non rimuove automaticamente dati personali.",
+      "category": "cleanup",
+      "command": "@echo off\nsetlocal EnableExtensions DisableDelayedExpansion\necho FM PRIVACY CLEANER - Windows Legacy v1.0\necho Profilo corrente: %USERNAME%\necho Usare nel profilo corretto, senza elevazione.\necho Le cronologie possono contenere dati del cliente.\nset \"FM_PICK=\"\nset /p \"FM_PICK=Confermare profilo e autorizzazione digitando SI: \"\nset FM_PICK 2>nul | findstr /i /x /c:\"FM_PICK=SI\" >nul\nif errorlevel 1 goto FM_END\n:FM_MENU\necho.\necho 1 - Appunti correnti (se disponibile)\necho 2 - Pulizia disco (selezione manuale)\necho 3 - Documenti recenti (collegamenti)\necho 4 - Cronologia Esplora risorse / menu Start (manuale)\necho 5 - Cronologia Esegui (Win+R)\necho 6 - Cartella cronologia PowerShell (se presente)\necho 7 - Browser (istruzioni)\necho 8 - Cartella temporanea (verifica manuale)\necho Q - Esci\nset \"FM_PICK=\"\nset /p \"FM_PICK=Scelta: \"\nset FM_PICK 2>nul | findstr /i /x /c:\"FM_PICK=Q\" >nul && goto FM_END\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=1\" >nul && goto FM_CLIP\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=2\" >nul && goto FM_DISK\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=3\" >nul && goto FM_RECENT\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=4\" >nul && goto FM_EXPLORER\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=5\" >nul && goto FM_RUN\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=6\" >nul && goto FM_PS\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=7\" >nul && goto FM_BROWSER\nset FM_PICK 2>nul | findstr /x /c:\"FM_PICK=8\" >nul && goto FM_TEMP\necho Scelta non valida.\ngoto FM_MENU\n:FM_CLIP\necho Gli appunti correnti saranno sostituiti con testo vuoto.\nset \"FM_PICK=\"\nset /p \"FM_PICK=Digitare SI per confermare: \"\nset FM_PICK 2>nul | findstr /i /x /c:\"FM_PICK=SI\" >nul\nif errorlevel 1 goto FM_MENU\nif exist \"%SystemRoot%\\System32\\clip.exe\" (\n  type nul | \"%SystemRoot%\\System32\\clip.exe\"\n  if errorlevel 1 (echo Operazione non completata.) else (echo Comando appunti completato; verificare.)\n  goto FM_MENU\n)\nif exist \"%SystemRoot%\\System32\\clipbrd.exe\" (\n  echo In Visualizzatore Appunti scegliere Modifica - Elimina, se disponibile.\n  start \"\" \"%SystemRoot%\\System32\\clipbrd.exe\"\n) else (\n  echo Nessuna utility appunti disponibile. Copiare manualmente testo innocuo.\n)\ngoto FM_MENU\n:FM_DISK\necho Selezionare solo categorie temporanee pertinenti, NON Cestino o dati del cliente.\nstart \"\" cleanmgr.exe\ngoto FM_MENU\n:FM_RECENT\necho Rimuovere solo i collegamenti della lavorazione, non i documenti originali.\nset \"FM_RECENT=\"\nfor /f \"tokens=2,*\" %%A in ('reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders\" /v Recent 2^>nul') do if /i \"%%A\"==\"REG_SZ\" set \"FM_RECENT=%%B\"\nif not defined FM_RECENT (echo Percorso non rilevato. Usare menu Start - Documenti recenti. & goto FM_MENU)\nif exist \"%FM_RECENT%\\\" start \"\" explorer.exe \"%FM_RECENT%\"\ngoto FM_MENU\n:FM_EXPLORER\necho XP: proprieta menu Start, Personalizza, Avanzate, Cancella elenco.\necho Vista/7/8/8.1: verificare le opzioni privacy di Start/taskbar.\necho Non cambiare impostazioni permanenti del cliente.\nstart \"\" control.exe folders\ngoto FM_MENU\n:FM_RUN\necho Questa azione cancella TUTTA la cronologia Esegui del profilo corrente.\nset \"FM_PICK=\"\nset /p \"FM_PICK=Digitare SI per confermare: \"\nset FM_PICK 2>nul | findstr /i /x /c:\"FM_PICK=SI\" >nul\nif errorlevel 1 goto FM_MENU\nreg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\" >nul 2>nul\nif errorlevel 1 (echo Elenco non presente o non accessibile. & goto FM_MENU)\nreg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\" /f\nif errorlevel 1 (echo Operazione non completata.) else (echo Elenco rimosso; verificare al prossimo accesso.)\ngoto FM_MENU\n:FM_PS\necho Chiudere le altre console. Rimuovere solo righe della lavorazione identificabili.\nif exist \"%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine\\\" (start \"\" explorer.exe \"%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine\") else (echo Cartella non presente.)\ngoto FM_MENU\n:FM_BROWSER\necho Aprire il browser utilizzato. Ctrl+H se supportato, selezionare solo voci di prova.\necho Non cancellare password, cookie, sessioni o cronologia completa senza autorizzazione.\ngoto FM_MENU\n:FM_TEMP\necho Controllare soltanto file di prova riconoscibili. Non eliminare file in uso.\nif defined TEMP if exist \"%TEMP%\\\" start \"\" explorer.exe \"%TEMP%\"\ngoto FM_MENU\n:FM_END\nendlocal\n",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "XP",
+        "Vista",
+        "7",
+        "8",
+        "8.1"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": true,
+      "keywords": [
+        "privacy",
+        "riconsegna",
+        "appunti",
+        "recenti",
+        "cronologia",
+        "temporanei"
+      ],
+      "symptoms": [
+        "tracce della lavorazione"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-delete",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr",
+        "https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline?view=powershell-7.4",
+        "https://www.sony-asia.com/electronics/support/articles/S500031278",
+        "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742028(v=ws.11)"
+      ]
+    }
+  ],
+  "procedures": []
+}
