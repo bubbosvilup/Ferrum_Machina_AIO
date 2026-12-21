@@ -33,7 +33,7 @@ Assert ([bool](Mut { param($c) $c.entries[0].scope.os_versions = @('7') })) 'os 
 Assert ([bool](Mut { param($c) $c.entries[0].recommended = 'true' })) 'recommended stringa rifiutato'
 
 # 2b. Chiavi normalizzate per nomi e publisher
-Assert ((ConvertTo-FMNameKey "McAfee`u{00AE} Total  Protection ") -eq 'mcafee total protection') 'nome senza (R) e spazi'
+Assert ((ConvertTo-FMNameKey "McAfee$([char]0x00AE) Total  Protection ") -eq 'mcafee total protection') 'nome senza (R) e spazi'
 Assert ((ConvertTo-FMPublisherKey 'McAfee, LLC') -eq 'mcafee') 'McAfee, LLC'
 Assert ((ConvertTo-FMPublisherKey 'McAfee, Inc.') -eq 'mcafee') 'McAfee, Inc.'
 Assert ((ConvertTo-FMPublisherKey 'McAfee') -eq 'mcafee') 'McAfee'
@@ -43,7 +43,7 @@ Assert ((ConvertTo-FMPublisherKey 'Inc.') -eq 'inc') 'publisher solo forma socie
 $mcSys = [pscustomobject]@{ Os = '11'; Manufacturer = 'Other'; Family = ''; Models = @() }
 $mcIdx = New-FMIndex @($db.entries | Where-Object { Test-FMScope $_ $mcSys })
 foreach ($case in @(
-    @("McAfee`u{00AE} Total Protection", 'McAfee, LLC', 'sec.mcafee-suite'),
+    @("McAfee$([char]0x00AE) Total Protection", 'McAfee, LLC', 'sec.mcafee-suite'),
     @('McAfee LiveSafe', 'McAfee', 'sec.mcafee-suite'),
     @('McAfee Total Protection 2025', 'McAfee, Inc.', 'sec.mcafee-suite'),
     @('McAfee WebAdvisor', 'McAfee', 'promo.mcafee-webadvisor'),
