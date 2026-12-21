@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schema",
+    "version",
+    "entries"
+  ],
+  "properties": {
+    "format": {
+      "const": "ferrum-machina-bloatdb"
+    },
+    "schema": {
+      "const": 2
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category",
+        "match",
+        "scope",
+        "recommended",
+        "reason",
+        "warning",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9._-]{1,120}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "category": {
+          "enum": [
+            "promotion",
+            "optional_app",
+            "oem_utility",
+            "security_trial",
+            "windows_integration",
+            "hardware_utility"
+          ]
+        },
+        "match": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "appx_names",
+            "desktop_names",
+            "desktop_name_prefixes",
+            "publishers"
+          ],
+          "properties": {
+            "appx_names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            },
+            "desktop_names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            },
+            "publishers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            },
+            "desktop_name_prefixes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 256
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            }
+          },
+          "anyOf": [
+            {
+              "properties": {
+                "appx_names": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "desktop_names": {
+                  "minItems": 1
+                },
+                "publishers": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "properties": {
+                "desktop_name_prefixes": {
+                  "minItems": 1
+                },
+                "publishers": {
+                  "minItems": 1
+                }
+              }
+            }
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "os_versions",
+            "manufacturers",
+            "families",
+            "models"
+          ],
+          "properties": {
+            "os_versions": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "10",
+                  "11"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "manufacturers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            },
+            "families": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "uniqueItems": true,
+              "maxItems": 64
+            }
+          }
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "warning": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 2048
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "match": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "desktop_names": {
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "desktop_name_prefixes": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "match": {
+                "properties": {
+                  "publishers": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "oem_utility",
+                  "security_trial",
+                  "windows_integration",
+                  "hardware_utility"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recommended": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "families": {
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "models": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "properties": {
+                  "manufacturers": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "title": "Ferrum Machina BloatDB schema 2"
+}

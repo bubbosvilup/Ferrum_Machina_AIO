@@ -1,0 +1,618 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "ms.aihub",
+      "name": "AI Hub / Microsoft Store AI",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Windows.AIHub"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Vetrina promozionale di app IA.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingsearch",
+      "name": "Ricerca Bing (pacchetto)",
+      "category": "windows_integration",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingSearch"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Pacchetto Bing della ricerca web.",
+      "warning": "Modifica i risultati web della ricerca di Windows.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.clipchamp",
+      "name": "Clipchamp",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Clipchamp.Clipchamp"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Editor video promozionale preinstallato; reinstallabile dallo Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.copilot",
+      "name": "Microsoft Copilot (app)",
+      "category": "windows_integration",
+      "match": {
+        "appx_names": [
+          "Microsoft.Copilot"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Copilot installata automaticamente.",
+      "warning": "Il tasto Copilot della tastiera aprira' un'altra app o nulla.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.crossdevice",
+      "name": "Esperienza su piu' dispositivi",
+      "category": "windows_integration",
+      "match": {
+        "appx_names": [
+          "MicrosoftWindows.CrossDevice"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Componente per integrare smartphone e PC.",
+      "warning": "Usato da Collegamento al telefono e dalla fotocamera del telefono come webcam.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.devhome",
+      "name": "Dev Home",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Windows.DevHome"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Strumento per sviluppatori dismesso da Microsoft.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.family",
+      "name": "Microsoft Family Safety",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "MicrosoftCorporationII.MicrosoftFamily"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Controllo genitori Microsoft.",
+      "warning": "Non rimuovere se ci sono account di minori gestiti con Family Safety.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.gameassist",
+      "name": "Edge Game Assist",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Edge.GameAssist"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Browser in sovraimpressione per giochi.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.gamingapp",
+      "name": "App Xbox",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.GamingApp"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Xbox / Game Pass.",
+      "warning": "Necessaria per giochi Game Pass e dello Store Xbox.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.journal",
+      "name": "Microsoft Journal",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MicrosoftJournal"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di note a penna sperimentale.",
+      "warning": "Se usata con la penna, le note locali vanno salvate prima.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.m365companions",
+      "name": "Microsoft 365 Companions",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.M365Companions"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App accessorie di Microsoft 365 installate automaticamente.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.outlook-new",
+      "name": "Outlook (nuovo) per Windows",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.OutlookForWindows"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Nuovo client Outlook installato automaticamente.",
+      "warning": "Se il cliente legge la posta con il nuovo Outlook, configurare un'alternativa prima.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.pcmanager",
+      "name": "Microsoft PC Manager",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MicrosoftPCManager",
+          "Microsoft.PCManager"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Utility di 'ottimizzazione' promossa da Microsoft, non necessaria.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.powerautomate",
+      "name": "Power Automate Desktop",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.PowerAutomateDesktop",
+          "Microsoft.PowerAutomateDesktopCopilotPlugin"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Strumento di automazione aziendale raramente usato su PC consumer.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.quickassist",
+      "name": "Assistenza rapida (Quick Assist)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "MicrosoftCorporationII.QuickAssist"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Strumento di assistenza remota.",
+      "warning": "Utile al tecnico per il supporto remoto: di norma conservarlo.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.startexperiences",
+      "name": "App Esperienze (Start Experiences)",
+      "category": "windows_integration",
+      "match": {
+        "appx_names": [
+          "Microsoft.StartExperiencesApp"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Componente di contenuti consigliati del menu Start.",
+      "warning": "Verificare il menu Start dopo la rimozione.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.teams-new",
+      "name": "Microsoft Teams (nuovo)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "MSTeams"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Nuovo Teams, sia per lavoro sia personale.",
+      "warning": "Usato per lavoro e scuola: rimuovere solo se il cliente non usa Teams.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.teams-personal",
+      "name": "Microsoft Teams (personale, chat di Windows 11)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "MicrosoftTeams"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Teams consumer integrato in Windows 11 22H2, dismesso.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.todos",
+      "name": "Microsoft To Do",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Todos"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App elenco attivita'.",
+      "warning": "Le attivita' sono sincronizzate con l'account Microsoft, ma l'app sparisce.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.widgets",
+      "name": "Widget (Windows Web Experience Pack)",
+      "category": "windows_integration",
+      "match": {
+        "appx_names": [
+          "MicrosoftWindows.Client.WebExperience"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Pannello Widget/notizie di Windows 11.",
+      "warning": "Rimuove i widget e il meteo sulla barra; reinstallabile dallo Store come 'Windows Web Experience Pack'.",
+      "sources": [
+        "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/how-to-update-the-windows-web-experience-pack",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.windows365",
+      "name": "Windows 365 / Windows App",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "MicrosoftCorporationII.Windows365"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Client per PC cloud aziendali.",
+      "warning": "Necessario se il cliente usa Windows 365 o Azure Virtual Desktop.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    }
+  ]
+}

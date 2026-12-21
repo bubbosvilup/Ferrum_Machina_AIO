@@ -1,0 +1,3174 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "ms.bingbar",
+      "name": "Bing Bar",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Bing Bar"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Barra degli strumenti Bing obsoleta.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "ms.office-c2r-trial",
+      "name": "Microsoft 365 / Office preinstallato (prova)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Microsoft 365 -",
+          "Microsoft 365 Apps for business -",
+          "Microsoft 365 Apps for enterprise -",
+          "Microsoft Office Home and Student 2021 -",
+          "Microsoft Office Home and Student 2019 -",
+          "Office 16 Click-to-Run"
+        ],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Office Click-to-Run preinstallato in versione di prova sui PC nuovi; le lingue diverse hanno nomi diversi.",
+      "warning": "ATTENZIONE: lo stesso nome compare anche per Office con licenza valida. Rimuovere solo se il cliente non ha un abbonamento o una licenza attiva su questo PC.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU",
+        "https://support.microsoft.com/en-us/office/uninstall-office-from-a-pc-9dd49b83-264a-477a-8fcc-2fdf5dbf61d8"
+      ]
+    },
+    {
+      "id": "ms.onedrive",
+      "name": "Microsoft OneDrive",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Microsoft OneDrive"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Client di sincronizzazione OneDrive.",
+      "warning": "ATTENZIONE: se il cliente sincronizza Desktop/Documenti/Immagini con OneDrive, la rimozione interrompe la sincronizzazione e i file solo-online non saranno accessibili. Verificare prima.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://support.microsoft.com/en-us/office/turn-off-disable-or-uninstall-onedrive-f32a17ce-3336-40fe-9c38-6efb09f944b0"
+      ]
+    },
+    {
+      "id": "ms.onenote-c2r",
+      "name": "Microsoft OneNote (Click-to-Run)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Microsoft OneNote -"
+        ],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "OneNote installato separatamente da Office in alcuni PC nuovi.",
+      "warning": "Verificare che i blocchi appunti siano sincronizzati con OneDrive prima della rimozione.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU",
+        "https://support.microsoft.com/en-us/office/uninstall-office-from-a-pc-9dd49b83-264a-477a-8fcc-2fdf5dbf61d8"
+      ]
+    },
+    {
+      "id": "ms.pchealthcheck",
+      "name": "Controllo integrita' del PC (PC Health Check)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Windows PC Health Check"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Strumento di verifica compatibilita' Windows 11 installato tramite Windows Update.",
+      "warning": "",
+      "sources": [
+        "https://support.microsoft.com/en-us/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844"
+      ]
+    },
+    {
+      "id": "ms.searchinbing",
+      "name": "Microsoft Search in Bing",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Microsoft Search in Bing"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Estensione installata da Office che cambia il motore di ricerca di Chrome in Bing.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/deployoffice/microsoft-search-bing"
+      ]
+    },
+    {
+      "id": "ms.skype-desktop",
+      "name": "Skype (desktop)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Skype version",
+          "Skype™"
+        ],
+        "publishers": [
+          "Skype Technologies S.A.",
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Skype e' stato dismesso da Microsoft nel 2025.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU",
+        "https://support.microsoft.com/en-us/skype/skype-is-retiring-in-may-2025-what-you-need-to-know-2a7d2501-427f-485e-8be0-2068a9f90472"
+      ]
+    },
+    {
+      "id": "ms.teams-classic",
+      "name": "Microsoft Teams classico",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Microsoft Teams",
+          "Microsoft Teams classic"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Teams classico, dismesso da Microsoft.",
+      "warning": "Verificare che il cliente usi il nuovo Teams prima di rimuovere il classico.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-classic-client-end-of-availability"
+      ]
+    },
+    {
+      "id": "ms.teams-machinewide",
+      "name": "Teams Machine-Wide Installer (classico)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Teams Machine-Wide Installer"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Installatore del Teams classico, dismesso nel 2024; reinstalla Teams classico a ogni accesso.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-classic-client-end-of-availability"
+      ]
+    },
+    {
+      "id": "ms.update-assistant",
+      "name": "Assistente aggiornamento a Windows 10/11",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Windows 10 Update Assistant",
+          "Windows 11 Installation Assistant"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Assistente di aggiornamento rimasto installato dopo l'upgrade.",
+      "warning": "",
+      "sources": [
+        "https://support.microsoft.com/en-us/windows/windows-10-update-assistant-3550dfb2-a015-7765-12ea-fba2ac36fb3f"
+      ]
+    },
+    {
+      "id": "promo.adobe-trial",
+      "name": "Adobe Creative Cloud (promozione OEM)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Adobe Creative Cloud All Apps 2-month membership",
+          "Adobe Offers"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Adobe Inc.",
+          "Adobe Systems Incorporated",
+          "Adobe"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "promo.amazon",
+      "name": "Amazon (collegamento Store)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "Amazon.com.Amazon"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.amazon-desktop",
+      "name": "Amazon (collegamento promozionale)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Amazon",
+          "Amazon Assistant",
+          "Amazon 1Button App"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Amazon.com, Inc.",
+          "Amazon.com Services LLC",
+          "Amazon.com"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.avast-secure-browser",
+      "name": "Avast / AVG Secure Browser",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Avast Secure Browser",
+          "AVG Secure Browser",
+          "CCleaner Browser"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Avast Software",
+          "AVG Technologies",
+          "Gen Digital Inc.",
+          "Piriform Software Ltd"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Browser installato in bundle e impostato come predefinito senza richiesta esplicita.",
+      "warning": "Verificare che il cliente non lo usi come browser principale (segnalibri, password).",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus"
+      ]
+    },
+    {
+      "id": "promo.booking",
+      "name": "Booking.com (preinstallato)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "PricelinePartnerNetwork.Booking.comBigsavingsonhot"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "promo.booking-desktop",
+      "name": "Booking.com (collegamento promozionale)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Booking.com",
+          "Booking.com Partner App"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Booking.com",
+          "Booking.com B.V."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.caesars",
+      "name": "Caesars Slots",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "Playtika.CaesarsSlotsFreeCasino"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.candycrush",
+      "name": "Candy Crush Saga / Soda Saga / Friends",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "king.com.CandyCrushSaga",
+          "king.com.CandyCrushSodaSaga",
+          "king.com.CandyCrushFriends"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.codewriter",
+      "name": "Code Writer (Actipro)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "ActiproSoftwareLLC.562882FEEB491"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.cookingfever",
+      "name": "Cooking Fever",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "NORDCURRENT.COOKINGFEVER"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.corel",
+      "name": "Corel OEM (WinDVD, WinZip OEM, Roxio)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Corel WinDVD",
+          "WinZip 2",
+          "Roxio Creator",
+          "Corel DirectorZone",
+          "Corel PaintShop Pro"
+        ],
+        "publishers": [
+          "Corel Corporation",
+          "WinZip Computing",
+          "Roxio"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "Verificare che il cliente non abbia acquistato una licenza completa.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.cyberlink-mse",
+      "name": "CyberLink Media Suite Essentials",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "DB6EA5DB.CyberLinkMediaSuiteEssentials"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.cyberlink-suite",
+      "name": "CyberLink (PowerDVD, Power2Go, PowerDirector, YouCam OEM)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "CyberLink PowerDVD",
+          "CyberLink Power2Go",
+          "CyberLink PowerDirector",
+          "CyberLink YouCam",
+          "CyberLink Media Suite",
+          "CyberLink PhotoDirector",
+          "CyberLink LabelPrint",
+          "CyberLink Power Media Player",
+          "CyberLink MediaEspresso"
+        ],
+        "publishers": [
+          "CyberLink Corp.",
+          "CyberLink"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "Versioni OEM spesso necessarie per riprodurre DVD/Blu-ray o per la webcam su vecchi modelli: verificare.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.disneyplus",
+      "name": "Disney+ (preinstallato)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Disney.37853FC22B2CE"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "Se il cliente usa l'app, perdera' i contenuti scaricati.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.drawboard",
+      "name": "Drawboard PDF",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Drawboard.DrawboardPDF"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "Su PC con penna puo' essere usato per annotare PDF.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.dropbox-oem-appx",
+      "name": "Dropbox promozionale (OEM)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "C27EB4BA.DropboxOEM"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "promo.dropbox-promo",
+      "name": "Dropbox (promozione OEM)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Dropbox 25 GB",
+          "Dropbox Promotion",
+          "Dropbox Update Helper"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Dropbox, Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://help.dropbox.com/installs/uninstall-dropbox"
+      ]
+    },
+    {
+      "id": "promo.duolingo",
+      "name": "Duolingo",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "D5EA27B7.Duolingo-LearnLanguagesforFree"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.eclipsemanager",
+      "name": "Eclipse Manager",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "46928bounde.EclipseManager"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.espn",
+      "name": "ESPN",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "22364Disney.ESPNBetaPWA"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "promo.evernote",
+      "name": "Evernote (preinstallato)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Evernote"
+        ],
+        "desktop_name_prefixes": [
+          "Evernote v."
+        ],
+        "publishers": [
+          "Evernote Corp.",
+          "Evernote Corporation",
+          "Bending Spoons S.p.A."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "Verificare che le note del cliente siano sincronizzate.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.evernote-appx",
+      "name": "Evernote (preinstallato)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Evernote.Evernote"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "Verificare che le note del cliente siano sincronizzate.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "promo.expressvpn",
+      "name": "ExpressVPN (preinstallato in prova)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ExpressVPN"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ExpressVPN",
+          "Expressco Services, LLC"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "Se il cliente ha un abbonamento ExpressVPN, non rimuovere.",
+      "sources": [
+        "https://www.expressvpn.com/support/troubleshooting/uninstall-expressvpn-app/",
+        "https://apps.microsoft.com/detail/xp9m14xf781p6r",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/XP9M14XF781P6R",
+        "https://github.com/microsoft/winget-pkgs/tree/master/manifests/e/ExpressVPN/ExpressVPN"
+      ]
+    },
+    {
+      "id": "promo.facebook",
+      "name": "Facebook (app Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Facebook.Facebook"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.farmville",
+      "name": "FarmVille 2: Country Escape",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "D52A8D61.FarmVille2CountryEscape"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.fitbitcoach",
+      "name": "Fitbit Coach",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "Fitbit.FitbitCoach"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.flipboard",
+      "name": "Flipboard",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "Flipboard.Flipboard"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.foxit-trial",
+      "name": "Foxit PhantomPDF / PDF Editor (prova OEM)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Foxit PhantomPDF",
+          "Foxit PDF Editor"
+        ],
+        "publishers": [
+          "Foxit Software Inc.",
+          "Foxit Software Incorporated"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "Se il cliente ha acquistato la licenza, non rimuovere. Foxit Reader gratuito non e' incluso.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.gameloft",
+      "name": "Giochi Gameloft promozionali (March of Empires, Disney Magic Kingdoms, Asphalt, Dragon Mania)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "A278AB0D.MarchofEmpires",
+          "A278AB0D.DisneyMagicKingdoms",
+          "A278AB0D.DragonManiaLegends",
+          "GAMELOFTSA.Asphalt8Airborne"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.hiddencity",
+      "name": "Hidden City",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "828B5831.HiddenCityMysteryofShadows"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.iheartradio",
+      "name": "iHeartRadio",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "ClearChannelRadioDigital.iHeartRadio"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.instagram",
+      "name": "Instagram (app Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Facebook.Instagram",
+          "Facebook.InstagramBeta"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "promo.intel-unison",
+      "name": "Intel Unison",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Intel Unison",
+          "Intel® Unison™"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Intel Corporation",
+          "Intel"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "Intel ha dismesso Unison nel 2025.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "promo.keeper",
+      "name": "Keeper Password Manager (promo)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "KeeperSecurityInc.Keeper"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "Se il cliente salva password in Keeper, verificare l'esportazione o la sincronizzazione prima.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.king-other",
+      "name": "Bubble Witch 3 Saga / Farm Heroes Saga",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "king.com.BubbleWitch3Saga",
+          "king.com.FarmHeroesSaga"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.linkedin",
+      "name": "LinkedIn (app Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "7EE7776C.LinkedInforWindows"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.mcafee-webadvisor",
+      "name": "McAfee WebAdvisor / Security Scan",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "McAfee WebAdvisor",
+          "McAfee Web Advisor",
+          "McAfee Web Boost",
+          "McAfee Security Scan"
+        ],
+        "publishers": [
+          "McAfee, LLC",
+          "McAfee, Inc.",
+          "McAfee LLC",
+          "McAfee"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Estensione/servizio promozionale McAfee spesso installato insieme ad altri programmi (Adobe Reader, Flash, driver).",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://www.mcafee.com/support/s/article/000001616"
+      ]
+    },
+    {
+      "id": "promo.miro",
+      "name": "Miro (RealtimeBoard)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "RealtimeboardInc.RealtimeBoard"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "promo.netflix",
+      "name": "Netflix (preinstallato)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "4DF9E0F8.Netflix"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "Se il cliente usa l'app, perdera' i contenuti scaricati.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.netflix-desktop",
+      "name": "Collegamenti promozionali (Netflix, eBay, Spotify OEM)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Netflix",
+          "eBay",
+          "Spotify Promotion"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Netflix, Inc.",
+          "eBay Inc.",
+          "Spotify AB"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.nitro-trial",
+      "name": "Nitro PDF Pro (prova OEM)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Nitro Pro",
+          "Nitro PDF Pro"
+        ],
+        "publishers": [
+          "Nitro Software, Inc.",
+          "Nitro"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "Se il cliente ha acquistato la licenza, non rimuovere.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.nytcrossword",
+      "name": "NYT Crossword",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "TheNewYorkTimes.NYTCrossword"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.pandora",
+      "name": "Pandora",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "PandoraMediaInc.29680B314EFC2"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.passwordgenerator",
+      "name": "Password Generator Tool (promo OEM)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "55121DominqueTerry.PasswordGeneratorTool"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "promo.photoshopexpress",
+      "name": "Adobe Photoshop Express (preinstallato)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "AdobeSystemsIncorporated.AdobePhotoshopExpress"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.phototastic",
+      "name": "Phototastic Collage",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "ThumbmunkeysLtd.PhototasticCollage"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.picsart",
+      "name": "PicsArt",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "2FE3CB00.PicsArt-PhotoStudio"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.plex",
+      "name": "Plex (preinstallato)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "CAF9E577.Plex"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.polarr",
+      "name": "Polarr Photo Editor",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "613EBCEA.PolarrPhotoEditorAcademicEdition"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.primevideo",
+      "name": "Prime Video (preinstallato)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "AmazonVideo.PrimeVideo"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "Se il cliente usa l'app, perdera' i contenuti scaricati.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.royalrevolt",
+      "name": "Royal Revolt 2",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "flaregamesGmbH.RoyalRevolt2",
+          "flaregamesGmbH.RoyalRevolt"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.shazam",
+      "name": "Shazam",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "ShazamEntertainmentLtd.Shazam"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.sketchbook",
+      "name": "Autodesk SketchBook",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "89006A2E.AutodeskSketchBook"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.slingtv",
+      "name": "Sling TV",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "SlingTVLLC.SlingTV"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.spotify-store",
+      "name": "Spotify (preinstallato dallo Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "SpotifyAB.SpotifyMusic"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "Se il cliente usa Spotify, perdera' i brani scaricati offline.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.tiktok",
+      "name": "TikTok (preinstallato)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "BytedancePte.Ltd.TikTok"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.totalav",
+      "name": "TotalAV / PC Protect (scareware)",
+      "category": "security_trial",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "TotalAV",
+          "PC Protect",
+          "Total Adblock"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "TotalAV",
+          "Protected.net",
+          "Total Security Ltd"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Antivirus commerciale promosso tramite pubblicita' aggressive e avvisi allarmistici.",
+      "warning": "Se il cliente ha un abbonamento attivo, informarlo prima della rimozione.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "promo.tunein",
+      "name": "TuneIn Radio",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "TuneIn.TuneInRadio"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.twitter",
+      "name": "Twitter (app Store, dismessa)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "9E2F88E3.Twitter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.wildtangent",
+      "name": "WildTangent Games",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "WildTangent Games"
+        ],
+        "publishers": [
+          "WildTangent",
+          "WildTangent, Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o in prova preinstallato dal produttore.",
+      "warning": "",
+      "sources": [
+        "https://support.wildtangent.com/",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.winzip-uwp",
+      "name": "WinZip Universal",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "WinZipComputing.WinZipUniversal"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.wunderlist",
+      "name": "Wunderlist (dismessa)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "6Wunderkinder.Wunderlist"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.xing",
+      "name": "XING",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "XINGAG.XING"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "promo.yandexmusic",
+      "name": "Yandex Music",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "A025C540.Yandex.Music"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/W4RH4WK/Debloat-Windows-10/blob/master/scripts/remove-default-apps.ps1"
+      ]
+    },
+    {
+      "id": "pup.bytefence",
+      "name": "ByteFence Anti-Malware",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "ByteFence"
+        ],
+        "publishers": [
+          "Byte Technologies LLC",
+          "ByteFence"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.ccleaner-bundle",
+      "name": "CCleaner (installato in bundle)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "CCleaner",
+          "CCleaner 7"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Piriform",
+          "Piriform Software Ltd",
+          "Gen Digital Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Pulitore di sistema spesso installato in bundle con altri programmi e con promozioni insistenti.",
+      "warning": "Se il cliente lo usa consapevolmente, conservarlo.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria",
+        "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/Piriform/CCleaner",
+        "https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/Piriform/CCleaner/Slim"
+      ]
+    },
+    {
+      "id": "pup.conduit",
+      "name": "Conduit / Search Protect",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Search Protect",
+          "Conduit Search Protect"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Conduit",
+          "Client Connect LTD",
+          "Conduit Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.driversupport",
+      "name": "Driver Support / Driver Easy / Driver Updater (bundle)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Driver Support",
+          "Driver Support One",
+          "DriverSupport",
+          "Driver Updater",
+          "Driver Booster Free",
+          "Driver Booster"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Driver Support",
+          "Support.com, Inc.",
+          "PC Drivers HeadQuarters LP",
+          "IObit",
+          "Driver Updater"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "Non sono driver: sono programmi che propongono aggiornamenti a pagamento. I driver installati restano.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.iobit",
+      "name": "IObit Advanced SystemCare / Smart Defrag / Uninstaller",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Advanced SystemCare",
+          "IObit Uninstaller",
+          "Smart Defrag",
+          "IObit Malware Fighter",
+          "IObit Software Updater",
+          "IObit Smart Defrag"
+        ],
+        "publishers": [
+          "IObit",
+          "IObit Information Technology"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.mywebsearch",
+      "name": "MyWebSearch / Mindspark",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "MyWebSearch"
+        ],
+        "publishers": [
+          "Mindspark Interactive Network",
+          "Mindspark Interactive Network, Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.onelaunch",
+      "name": "OneLaunch",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "OneLaunch"
+        ],
+        "publishers": [
+          "OneLaunch Technologies Inc.",
+          "OneLaunch"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.pcaccelerate",
+      "name": "PC Accelerate / PC Optimizer Pro / Speedy PC",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "PC Accelerate Pro",
+          "PC Optimizer Pro",
+          "SpeedyPC Pro",
+          "PC Speed Maximizer",
+          "Advanced PC Cleanup",
+          "Smart PC Cleaner"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "PC Accelerate",
+          "Xportsoft Technologies",
+          "Systweak Software",
+          "Systweak Inc",
+          "SpeedyPC Software",
+          "Avanquest Software"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.pcappstore",
+      "name": "PC App Store",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "PC App Store"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Baidu, Inc.",
+          "Baidu"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.reimage",
+      "name": "Reimage Repair / Restoro / Fortect",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Reimage Repair",
+          "Restoro",
+          "Fortect"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Reimage",
+          "Restoro",
+          "Fortect"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.segurazo",
+      "name": "Segurazo / SAntivirus",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Segurazo antivirus",
+          "SAntivirus",
+          "Segurazo"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Digital Communications Ltd.",
+          "Segurazo"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.shiftbrowser",
+      "name": "Shift Browser",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Shift Browser",
+          "Shift"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Shift Technologies Inc.",
+          "Redbrick Technologies Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.toolbars",
+      "name": "Barre degli strumenti (Ask, Yahoo, Google Toolbar)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Ask Toolbar",
+          "Yahoo! Toolbar",
+          "Google Toolbar for Internet Explorer",
+          "Search App by Ask"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "APN, LLC",
+          "Yahoo! Inc.",
+          "Google Inc.",
+          "Google LLC",
+          "Ask.com"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.wavebrowser",
+      "name": "Wave Browser",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Wave Browser"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Wavesor Software",
+          "Wavesor Software (Eightpoint Technologies Ltd. SEZC)",
+          "Eightpoint Technologies Ltd. SEZC"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.webcompanion",
+      "name": "Web Companion (Lavasoft/Adaware)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Web Companion",
+          "Adaware Web Companion"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lavasoft",
+          "Adaware",
+          "Lavasoft Software Canada Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "pup.webdiscover",
+      "name": "WebDiscover Browser",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "WebDiscover"
+        ],
+        "publishers": [
+          "WebDiscover",
+          "Web Discover Corp."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://learn.microsoft.com/en-us/defender-xdr/criteria"
+      ]
+    },
+    {
+      "id": "sec.avast-avg",
+      "name": "Avast / AVG Antivirus (gratuito o in prova)",
+      "category": "security_trial",
+      "match": {
+        "appx_names": [
+          "51CA791E.AvastAntivirusDownloadCenter"
+        ],
+        "desktop_names": [
+          "Avast Free Antivirus",
+          "Avast Premium Security",
+          "Avast One",
+          "AVG AntiVirus FREE",
+          "AVG Internet Security",
+          "AVG Ultimate"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Avast Software",
+          "AVG Technologies",
+          "Gen Digital Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Antivirus gratuito spesso installato in bundle con altri programmi (CCleaner, driver).",
+      "warning": "Se il cliente ha scelto o pagato Avast/AVG, non rimuovere.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
+        "https://apps.microsoft.com/detail/9nblggh5xg3k",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NBLGGH5XG3K",
+        "https://apps.microsoft.com/detail/xpdnzjfncr1b07",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/XPDNZJFNCR1B07"
+      ]
+    },
+    {
+      "id": "sec.avira",
+      "name": "Avira Security (gratuito)",
+      "category": "security_trial",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Avira Security",
+          "Avira Free Antivirus",
+          "Avira Antivirus",
+          "Avira Phantom VPN",
+          "Avira Software Updater",
+          "Avira System Speedup"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Avira Operations GmbH",
+          "Avira Operations GmbH & Co. KG",
+          "Gen Digital Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Antivirus gratuito spesso installato in bundle.",
+      "warning": "Se il cliente ha scelto Avira, non rimuovere.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus"
+      ]
+    },
+    {
+      "id": "sec.mcafee-suite",
+      "name": "McAfee (suite antivirus preinstallata)",
+      "category": "security_trial",
+      "match": {
+        "appx_names": [
+          "5A894077.McAfeeSecurity",
+          "McAfeeWPSSparsePackage"
+        ],
+        "desktop_names": [
+          "McAfee Security",
+          "McAfee+"
+        ],
+        "desktop_name_prefixes": [
+          "McAfee LiveSafe",
+          "McAfee Total Protection",
+          "McAfee AntiVirus",
+          "McAfee Internet Security",
+          "McAfee Safe Connect",
+          "McAfee Personal Security",
+          "McAfee Multi Access",
+          "McAfee Smart AV"
+        ],
+        "publishers": [
+          "McAfee, LLC",
+          "McAfee, Inc.",
+          "McAfee LLC",
+          "McAfee"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Antivirus in prova preinstallato dai produttori; alla rimozione Microsoft Defender si riattiva automaticamente.",
+      "warning": "Se il cliente ha pagato l'abbonamento McAfee, non rimuovere. Se il disinstallatore fallisce usare McAfee Consumer Product Removal (MCPR) e riavviare.",
+      "sources": [
+        "https://www.asus.com/support/faq/1034198/",
+        "https://www.mcafee.com/support/s/article/000001616",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "sec.norton",
+      "name": "Norton (suite antivirus)",
+      "category": "security_trial",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Norton"
+        ],
+        "publishers": [
+          "NortonLifeLock Inc",
+          "NortonLifeLock Inc.",
+          "Gen Digital Inc.",
+          "Symantec Corporation",
+          "Norton"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Antivirus in prova preinstallato o in bundle; alla rimozione Microsoft Defender si riattiva.",
+      "warning": "Se il cliente ha l'abbonamento Norton, non rimuovere. In caso di problemi usare Norton Remove and Reinstall.",
+      "sources": [
+        "https://support.norton.com/sp/en/us/home/current/solutions/v60392881",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.avast-cleanup",
+      "name": "Avast Cleanup",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Avast Cleanup Premium",
+          "Avast Cleanup"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Avast Software",
+          "Gen Digital Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Pulizia e ottimizzazione Avast a pagamento, spesso installata in prova insieme all'antivirus Avast.",
+      "warning": "Se il cliente ha acquistato la licenza, conservarla.",
+      "sources": [
+        "https://apps.microsoft.com/detail/xp9kn6zfrx08wd",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/XP9KN6ZFRX08WD"
+      ]
+    },
+    {
+      "id": "promo.onecalendar",
+      "name": "One Calendar",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "64885BlueEdge.OneCalendar"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App calendario di terze parti distribuita come app promozionale.",
+      "warning": "",
+      "sources": [
+        "https://apps.microsoft.com/detail/9wzdncrdr0sf",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9WZDNCRDR0SF",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "promo.hulu",
+      "name": "Hulu",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "HULULLC.HULUPLUS"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di streaming sponsorizzata.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.loop",
+      "name": "Microsoft Loop",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MicrosoftLoop"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Microsoft per spazi di lavoro collaborativi Loop.",
+      "warning": "Serve solo a chi usa Loop con un account Microsoft 365.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9p1hq5tqzmgd",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9P1HQ5TQZMGD"
+      ]
+    },
+    {
+      "id": "ms.bingwallpaper",
+      "name": "Bing Wallpaper",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingWallpaper"
+        ],
+        "desktop_names": [
+          "Bing Wallpaper"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Microsoft Corporation"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Cambia ogni giorno lo sfondo con l'immagine di Bing; promosso da Bing.com e dalle offerte Microsoft.",
+      "warning": "Il cliente potrebbe averlo installato apposta.",
+      "sources": [
+        "https://apps.microsoft.com/detail/xpfp7f8rl7mb1w",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/XPFP7F8RL7MB1W",
+        "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/BingWallpaper"
+      ]
+    }
+  ]
+}

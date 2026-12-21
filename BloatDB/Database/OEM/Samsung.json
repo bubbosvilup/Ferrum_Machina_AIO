@@ -1,0 +1,340 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "samsung.account",
+      "name": "Samsung Account / Cloud / Care+ / Analytics",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.SamsungAccount",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungCloudPlatformManag",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungPCCleaner",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungSmartSwitch"
+        ],
+        "desktop_names": [
+          "Samsung Account",
+          "Samsung Cloud",
+          "Samsung Care+",
+          "Samsung Analytics Agent",
+          "Samsung Device Care",
+          "Galaxy Book Smart Switch",
+          "Galaxy Book Smart Switch service",
+          "Quick Search",
+          "Quick Search Service",
+          "Goodnotes for GalaxyBook"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Samsung Electronics Co., Ltd.",
+          "Samsung Electronics",
+          "Samsung",
+          "Samsung Electronics Co, Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://apps.microsoft.com/detail/9p98t77876kz",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9P98T77876KZ",
+        "https://apps.microsoft.com/detail/9nfwhchm52hq",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NFWHCHM52HQ",
+        "https://apps.microsoft.com/detail/9nblggh4xdv0",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NBLGGH4XDV0",
+        "https://apps.microsoft.com/detail/9nh4f7j77cpd",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NH4F7J77CPD"
+      ]
+    },
+    {
+      "id": "samsung.bixby",
+      "name": "Bixby",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.Bixby"
+        ],
+        "desktop_names": [
+          "Bixby"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Samsung Electronics Co., Ltd.",
+          "Samsung Electronics",
+          "Samsung",
+          "Samsung Electronics Co, Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Assistente vocale Samsung, ridondante su PC.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "samsung.connectivity",
+      "name": "Samsung Flow / Quick Share / Multi Control / Second Screen / SmartThings",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCoLtd.SamsungFlux",
+          "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare",
+          "SAMSUNGELECTRONICSCoLtd.MultiControl",
+          "SAMSUNGELECTRONICSCoLtd.SecondScreen",
+          "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows",
+          "SAMSUNGELECTRONICSCoLtd.SamsungContinuityService",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungFind"
+        ],
+        "desktop_names": [
+          "Samsung Flow",
+          "Quick Share",
+          "Multi Control",
+          "Second Screen",
+          "SmartThings",
+          "Samsung Continuity Service"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Samsung Electronics Co., Ltd.",
+          "Samsung Electronics",
+          "Samsung",
+          "Samsung Electronics Co, Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Integrazione con smartphone e dispositivi Samsung.",
+      "warning": "Utile se il cliente ha un telefono Galaxy.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://apps.microsoft.com/detail/9ngw9k44gq5f",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NGW9K44GQ5F",
+        "https://apps.microsoft.com/detail/9mwd59czj1rn",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9MWD59CZJ1RN"
+      ]
+    },
+    {
+      "id": "samsung.notes",
+      "name": "Samsung Notes",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCoLtd.SamsungNotes"
+        ],
+        "desktop_names": [
+          "Samsung Notes"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Samsung Electronics Co., Ltd.",
+          "Samsung Electronics",
+          "Samsung",
+          "Samsung Electronics Co, Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App note Samsung.",
+      "warning": "Le note locali non sincronizzate andranno perse.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "samsung.settings",
+      "name": "Samsung Settings / Update",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.SamsungUpdate"
+        ],
+        "desktop_names": [
+          "Samsung Settings",
+          "Samsung Update",
+          "Samsung Update Service",
+          "Studio mode",
+          "Display Profile",
+          "ColorEngine"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Samsung Electronics Co., Ltd.",
+          "Samsung Electronics",
+          "Samsung",
+          "Samsung Electronics Co, Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: Samsung Settings gestisce batteria, tasti e display; Samsung Update fornisce driver e BIOS.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://apps.microsoft.com/detail/9nq3hdb99vbf",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NQ3HDB99VBF"
+      ]
+    },
+    {
+      "id": "samsung.studio",
+      "name": "Samsung Studio / Screen Recorder / PENUP / Gallery / Live Wallpaper",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.SamsungStudio",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording",
+          "SAMSUNGELECTRONICSCO.LTD.PENUP",
+          "SAMSUNGELECTRONICSCO.LTD.PCGallery",
+          "Sidia.LiveWallpaper"
+        ],
+        "desktop_names": [
+          "Samsung Studio",
+          "Samsung Studio for Gallery",
+          "Screen Recorder",
+          "Samsung Gallery",
+          "Live Wallpaper",
+          "Live Wallpaper Service"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Samsung Electronics Co., Ltd.",
+          "Samsung Electronics",
+          "Samsung",
+          "Samsung Electronics Co, Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App multimediali Samsung preinstallate.",
+      "warning": "Verificare che il cliente non abbia contenuti in queste app.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "samsung.welcome",
+      "name": "Samsung Welcome / Galaxy Book Experience",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome"
+        ],
+        "desktop_names": [
+          "Galaxy Book Experience",
+          "Samsung Welcome"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Samsung Electronics Co., Ltd.",
+          "Samsung Electronics",
+          "Samsung",
+          "Samsung Electronics Co, Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "samsung.galaxybuds",
+      "name": "Galaxy Buds",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.GalaxyBuds"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Gestione delle cuffie Samsung Galaxy Buds.",
+      "warning": "Superflua senza Galaxy Buds.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9nhtlwtkfznb",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NHTLWTKFZNB"
+      ]
+    }
+  ]
+}

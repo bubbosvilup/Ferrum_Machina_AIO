@@ -1,0 +1,106 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "lg.monitorapp",
+      "name": "LG Monitor / Control Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "LGElectronics.LGMonitorApp",
+          "LGElectronics.LGControlCenter",
+          "LGElectronics.LGUpdateInstaller"
+        ],
+        "desktop_names": [
+          "LG Control Center",
+          "LG Update",
+          "LG Easy Guide",
+          "LG Reader Mode",
+          "LG Smart Assistant"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "LG Electronics Inc.",
+          "LG Electronics"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://apps.microsoft.com/detail/9ns1bb1x0d4k",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NS1BB1X0D4K"
+      ]
+    },
+    {
+      "id": "lg.powermanager",
+      "name": "LG PowerManager",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "LGElectronics.33990BCA1EA5F"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Profili energetici e batteria dei notebook LG gram.",
+      "warning": "Gestisce la carica della batteria sui gram: conservarla se usata.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9mwj6kbwqs31",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9MWJ6KBWQS31"
+      ]
+    },
+    {
+      "id": "lg.troubleshooting",
+      "name": "LG TroubleShooting",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "LGElectronics.LGTroubleShooting2.0"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Strumento LG di diagnosi e risoluzione problemi.",
+      "warning": "Utile solo per l'assistenza LG.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9pf6mzj9t7cm",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9PF6MZJ9T7CM"
+      ]
+    }
+  ]
+}

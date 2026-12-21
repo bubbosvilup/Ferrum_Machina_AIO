@@ -1,0 +1,72 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "razer.cortex",
+      "name": "Razer Cortex",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Razer Cortex"
+        ],
+        "publishers": [
+          "Razer Inc.",
+          "Razer Inc",
+          "Razer"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Game booster/launcher promosso da Razer Synapse.",
+      "warning": "Verificare che il cliente non lo usi.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "razer.synapse",
+      "name": "Razer Synapse / Central",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Razer Synapse",
+          "Razer Central"
+        ],
+        "publishers": [
+          "Razer Inc.",
+          "Razer Inc",
+          "Razer"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Necessario per illuminazione, macro e profili di periferiche e portatili Razer.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    }
+  ]
+}

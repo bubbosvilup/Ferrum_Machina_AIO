@@ -1,0 +1,432 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "acer.carecenter",
+      "name": "Acer Care Center",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AcerIncorporated.AcerCareCenterS"
+        ],
+        "desktop_names": [
+          "Acer Care Center"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "Fornisce aggiornamenti e controlli Acer.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU",
+        "https://community.acer.com/en/kb/articles/14882"
+      ]
+    },
+    {
+      "id": "acer.collection",
+      "name": "Acer Collection",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "AcerIncorporated.AcerCollectionS",
+          "AcerIncorporated.4703949AD09F"
+        ],
+        "desktop_names": [
+          "Acer Collection",
+          "Acer Collection S"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Vetrina di app sponsorizzate Acer.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.configmanager",
+      "name": "Acer Configuration Manager",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Acer Configuration Manager"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.controlcentre",
+      "name": "Acer Control Centre",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Acer Control Centre",
+          "ControlCenter Service"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.dts",
+      "name": "DTS Audio Processing",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "DTSInc.DTSAudioProcessing"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Effetti audio DTS: rimuoverli puo' peggiorare l'audio.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "acer.jumpstart",
+      "name": "Acer Jumpstart / Registration",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "AcerIncorporated.AcerRegistration"
+        ],
+        "desktop_names": [
+          "Acer Jumpstart",
+          "Acer Product Registration",
+          "Acer Registration"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.portal",
+      "name": "Acer Portal / abFiles / abPhoto / abMedia / abDocs",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Acer Portal",
+          "abFiles",
+          "abPhoto",
+          "abMedia",
+          "abDocs",
+          "AcerCloud"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Servizi cloud Acer dismessi.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.proshield",
+      "name": "Acer ProShield Plus",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "InsydeSoftwareCorp.AcerProShieldPlus"
+        ],
+        "desktop_names": [
+          "Acer ProShield Plus",
+          "Acer ProShield Plus Service"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Suite di sicurezza Acer per PC business.",
+      "warning": "Su PC aziendali potrebbe essere richiesta dalla policy.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.purifiedvoice",
+      "name": "Acer Purified Voice",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AcerIncorporated.AcerPurifiedVoiceConsoleR"
+        ],
+        "desktop_names": [
+          "Acer Purified Voice Console"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Cancellazione rumore del microfono.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.quickaccess",
+      "name": "Acer Quick Access",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AcerIncorporated.QuickAccess"
+        ],
+        "desktop_names": [
+          "Acer Quick Access",
+          "Acer Quick Access Service",
+          "Quick Access Service"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestisce luce blu, carica USB da spento e altre impostazioni hardware.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.uep",
+      "name": "Acer User Experience Improvement Program (telemetria)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Acer User Experience Improvement Program Service",
+          "User Experience Improvement Program Service",
+          "Acer UEIP Framework"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Acer Incorporated",
+          "Acer",
+          "Acer Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Servizio di telemetria o analisi del produttore, senza funzioni visibili per l'utente.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "acer.predatorsense",
+      "name": "PredatorSense",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AcerIncorporated.PredatorSenseV30"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Controllo di ventole, overclock e illuminazione dei PC Acer Predator.",
+      "warning": "Sui Predator gestisce ventole e profili prestazionali: conservarla se il cliente gioca.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9mwxq15jq4xr",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9MWXQ15JQ4XR"
+      ]
+    }
+  ]
+}

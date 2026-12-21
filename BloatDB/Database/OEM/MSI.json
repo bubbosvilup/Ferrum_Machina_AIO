@@ -1,0 +1,187 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "msi.appplayer",
+      "name": "MSI App Player (BlueStacks)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "MSI App Player"
+        ],
+        "publishers": [
+          "Micro-Star International Co., Ltd.",
+          "MSI",
+          "Micro-Star INT'L CO., LTD.",
+          "Micro-Star International",
+          "MICRO-STAR INT'L,.LTD.",
+          "BlueStack Systems, Inc.",
+          "BlueStack Systems"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Emulatore Android promozionale preinstallato.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "msi.businesscenter",
+      "name": "MSI Center Pro / Business Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "9426MICRO-STARINTERNATION.BusinessCenter"
+        ],
+        "desktop_names": [
+          "MSI Center Pro"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Micro-Star International Co., Ltd.",
+          "MSI",
+          "Micro-Star INT'L CO., LTD.",
+          "Micro-Star International",
+          "MICRO-STAR INT'L,.LTD."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://www.msi.com/Landing/MSI-Center"
+      ]
+    },
+    {
+      "id": "msi.center",
+      "name": "MSI Center / Dragon Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "9426MICRO-STARINTERNATION.MSICenter",
+          "9426MICRO-STARINTERNATION.DragonCenter",
+          "9426MICRO-STARINTERNATION.MSICenterS"
+        ],
+        "desktop_names": [
+          "MSI Center",
+          "Dragon Center",
+          "MSI SDK"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Micro-Star International Co., Ltd.",
+          "MSI",
+          "Micro-Star INT'L CO., LTD.",
+          "Micro-Star International",
+          "MICRO-STAR INT'L,.LTD."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestisce ventole, profili prestazioni, illuminazione e batteria sui PC MSI.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://www.msi.com/Landing/MSI-Center",
+        "https://apps.microsoft.com/detail/9n16zdnsns37",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9N16ZDNSNS37"
+      ]
+    },
+    {
+      "id": "msi.nahimic",
+      "name": "Nahimic",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "A-Volute.Nahimic",
+          "A-Volute.Nahimic3"
+        ],
+        "desktop_names": [
+          "Nahimic",
+          "Nahimic Companion"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "A-Volute",
+          "Nahimic"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Effetti audio: rimuoverli puo' peggiorare l'audio. Alcuni utenti lo rimuovono per problemi di stabilita'.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "msi.creatorcenter",
+      "name": "MSI Creator Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "9426MICRO-STARINTERNATION.CreatorCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Profili prestazionali e colore per i notebook MSI Creator.",
+      "warning": "Conservarla sui modelli Creator se il cliente usa i profili.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9n218q6czmp1",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9N218Q6CZMP1"
+      ]
+    }
+  ]
+}

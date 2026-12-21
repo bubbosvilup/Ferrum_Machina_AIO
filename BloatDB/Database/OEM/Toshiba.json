@@ -1,0 +1,179 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "toshiba.eco",
+      "name": "TOSHIBA eco Utility",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "TOSHIBA eco Utility"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "TOSHIBA Corporation",
+          "Toshiba",
+          "Dynabook Inc.",
+          "Toshiba Client Solutions Co., Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "toshiba.hw",
+      "name": "TOSHIBA Value Added Package / Function Key / Hardware Setup",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "TOSHIBA Value Added Package",
+          "TOSHIBA Function Key",
+          "TOSHIBA System Settings",
+          "TOSHIBA HDD/SSD Alert",
+          "TOSHIBA Password Utility"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "TOSHIBA Corporation",
+          "Toshiba",
+          "Dynabook Inc.",
+          "Toshiba Client Solutions Co., Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: gestisce i tasti funzione e impostazioni hardware.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "toshiba.promo",
+      "name": "TOSHIBA App Place / Book Place / ReelTime / Places",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "TOSHIBA App Place",
+          "TOSHIBA Book Place",
+          "TOSHIBA ReelTime",
+          "TOSHIBA Places Icon Utility",
+          "TOSHIBA Media Player",
+          "TOSHIBA Online Product Information",
+          "TOSHIBA Manuals"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "TOSHIBA Corporation",
+          "Toshiba",
+          "Dynabook Inc.",
+          "Toshiba Client Solutions Co., Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "toshiba.servicestation",
+      "name": "TOSHIBA Service Station / dynabook Service Station",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "TOSHIBA Service Station",
+          "dynabook Service Station"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "TOSHIBA Corporation",
+          "Toshiba",
+          "Dynabook Inc.",
+          "Toshiba Client Solutions Co., Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "dynabook.supportutility",
+      "name": "dynabook Support Utility",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "7906AAC0.dynabookSupportUtility"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Informazioni di sistema e supporto dynabook.",
+      "warning": "Utile solo per l'assistenza dynabook.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9plv5dtb04kd",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9PLV5DTB04KD"
+      ]
+    }
+  ]
+}
