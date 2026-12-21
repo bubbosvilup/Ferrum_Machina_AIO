@@ -32,17 +32,22 @@ var J: TJob; F: TWorkspaceForm; C: TCommandCard; I, X,Y, W,H: Integer; D: TJSONO
   end;
 begin
   Check(not DirectoryExistsUTF8(WorkDirectory),'Usare cartella nuova dedicata');
+  // Senza catalogo il banco apre un avviso modale e il test resterebbe in attesa.
+  Check(FileExistsUTF8(ExtractFilePath(ParamStr(0))+'Catalogo'+PathDelim+'procedure.json'),'Copiare Catalogo accanto al test');
   J:=TJob.CreateJob('000TESTGUI','Fisso','Windows','11'); Path:=J.Path;
   F:=TWorkspaceForm.CreateForJob(nil,J);
   try
     F.Show; Application.ProcessMessages;
-    Check(TListBox(F.FindComponent('DemoResults')).Items.Count=6,'Ricerca vuota non mostra sei demo');
+    Check(F.FindComponent('CatalogResults') is TListBox,'Elenco catalogo assente');
+    Check(TListBox(F.FindComponent('CatalogResults')).Items.Count>0,'Ricerca vuota non mostra il catalogo');
     Check(TEdit(F.FindComponent('WorkspaceDescription')).Top>=
       TLabel(F.FindComponent('ProblemLabel')).Top+TLabel(F.FindComponent('ProblemLabel')).Height,'Descrizione sopra la sua etichetta');
     Check((F.Model.Count=0) and (F.Surface.ControlCount=0),'Banco non vuoto');
     Before:=ReadUTF8(Path); F.Close; Check(ReadUTF8(Path)=Before,'Aprire M02 modifica il JSON');
     F.Show;
-    Button(F,'Importa').Click; Pump(30); Check(F.Model.Count=6,'Importazione procedura non operativa');
+    Button(F,'Importa').Click; Pump(30); Check(F.Model.Count=2,'Importazione procedura non operativa');
+    while F.Model.Count<6 do F.Model.ImportDemo([F.Model.Count],True);
+    F.RebuildCards; Application.ProcessMessages;
     CheckCards; C:=nil;
     for I:=0 to F.Surface.ControlCount-1 do if F.Surface.Controls[I] is TCommandCard then begin C:=TCommandCard(F.Surface.Controls[I]); Break; end;
     Check(C<>nil,'Card grafica assente'); ID:=C.InstanceID;
