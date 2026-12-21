@@ -108,7 +108,7 @@
         "-File",
         "${workspaceFolder}/scripts/package-portable.ps1",
         "-Arsenal",
-        "${workspaceFolder}/../FerrumMachina-Arsenal"
+        "${workspaceFolder}/../Arsenal"
       ],
       "problemMatcher": []
     }

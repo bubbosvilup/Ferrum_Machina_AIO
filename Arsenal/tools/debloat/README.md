@@ -1,4 +1,4 @@
-# FM Debloat Modern 3.1 — sorgenti
+# FM Debloat Modern 3.1.1 — sorgenti
 
 `Windows/Pulizia/FM_Debloat_OEM.fmp` è **generato**: non modificarlo a mano.
 
@@ -12,13 +12,13 @@
 ## Rigenerare il pacchetto
 
 ```
-python3 tools/debloat/build_fmp.py ../FerrumMachina-BloatDB/database.json
+python3 tools/debloat/build_fmp.py          # usa ../BloatDB/database.json
 python3 tools/setup/build_fmp.py   # aggiorna anche la procedura "Preparazione PC nuovo"
 pwsh -NoProfile -File tools/debloat/tests/Engine.Tests.ps1
 pwsh -NoProfile -File tools/debloat/tests/Session.Tests.ps1
 ```
 
-Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il motore scarica comunque l'ultima versione di BloatDB da `main` quando c'è rete: per aggiungere bloatware basta aggiornare BloatDB, non serve reimportare il pacchetto in Ferrum Machina.
+Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il motore scarica comunque l'ultima versione di `BloatDB/database.json` dal `main` di Ferrum_Machina_AIO quando c'è rete: per aggiungere bloatware basta aggiornare BloatDB, non serve reimportare il pacchetto in Ferrum Machina.
 
 ## Comportamento
 

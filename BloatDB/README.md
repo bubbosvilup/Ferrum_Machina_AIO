@@ -21,7 +21,7 @@ Database pubblico di bloatware per **FM Debloat Modern** (Windows 10/11). Contie
 python3 tools/build.py --version 0.3.0
 ```
 
-Valida ogni file (schema, chiavi duplicate, identità uniche, prefissi, ambiti, fonti), aggiorna la versione e rigenera `database.json`. `--check` verifica senza scrivere. Il client usa la nuova versione appena il commit è su `main`; per aggiornare anche la copia incorporata nel pacchetto FMP vedere `tools/debloat` in FerrumMachina-Arsenal.
+Valida ogni file (schema, chiavi duplicate, identità uniche, prefissi, ambiti, fonti), aggiorna la versione e rigenera `database.json`. `--check` verifica senza scrivere. Il client scarica `BloatDB/database.json` dal `main` di Ferrum_Machina_AIO e usa la nuova versione appena il commit è su `main`; per aggiornare anche la copia incorporata nel pacchetto FMP vedere [Arsenal/tools/debloat](../Arsenal/tools/debloat).
 
 ## Fonti
 

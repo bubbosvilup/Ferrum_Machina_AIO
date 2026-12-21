@@ -8,7 +8,7 @@ M07 R2: nessun cambiamento allo schema. Gli script PowerShell estesi rimangono n
 campo command e FM genera automaticamente il file .ps1 protetto all'esecuzione.
 Le normali graffe PowerShell non sono segnaposto: solo i token esatti `{{id}}`
 conformi al formato degli ID usano la sintassi FM riservata. Per modalità file,
-codifica, filesystem supportati e pulizia vedere [M07_R2.md](M07_R2.md).
+codifica, filesystem supportati e pulizia vedere [M07_R2.md](../App/docs/M07_R2.md).
 Richiede FM M07 o successiva; non è il JSON di una lavorazione né un catalogo grezzo.
 
 ## Struttura obbligatoria
@@ -133,9 +133,9 @@ le card esistenti conservano i propri snapshot.
 
 ## Esempi completi validi
 
-- [Un comando](examples/M07_comando.fmp).
-- [Raccolta di due comandi](examples/M07_raccolta.fmp).
-- [Procedura autosufficiente con entrambi i comandi](examples/M07_procedura_completa.fmp).
+- [Un comando](../App/docs/examples/M07_comando.fmp).
+- [Raccolta di due comandi](../App/docs/examples/M07_raccolta.fmp).
+- [Procedura autosufficiente con entrambi i comandi](../App/docs/examples/M07_procedura_completa.fmp).
 
 Per generare pacchetti con strumenti esterni, usare questa struttura completa, conservare
 gli ID negli aggiornamenti e includere sempre tutti i campi obbligatori. Nessuna integrazione

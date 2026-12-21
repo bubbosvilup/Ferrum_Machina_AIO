@@ -17,7 +17,7 @@ apre nella vista a 64 bit. Avvii non elevati invariati. Collaudo UAC reale al pr
 tramite una copia di lavoro su NTFS locale; lavorazioni fino a 8 MiB per gli script
 PowerShell estesi. [Note e verifiche](docs/M07_R4.md).
 Build: task VS Code predefinito (kit copiato in `dist/i386-win32`); distribuzione:
-`.\scripts\package-portable.ps1 [-Arsenal ..\FerrumMachina-Arsenal]`.
+`.\scripts\package-portable.ps1 [-Arsenal ..\Arsenal]` (dalla cartella `App` di Ferrum_Machina_AIO).
 
 ## M07 R2 — script PowerShell estesi
 

@@ -3,7 +3,7 @@ param(
   [string]$Arsenal = ''
 )
 # Distribuzione portable con catalogo vuoto, documentazione FMP e kit chiavetta.
-# -Arsenal: percorso facoltativo della repo FerrumMachina-Arsenal; i pacchetti .fmp vengono copiati
+# -Arsenal: percorso facoltativo della cartella Arsenal (in Ferrum_Machina_AIO: ..\Arsenal); i pacchetti .fmp vengono copiati
 # in Pacchetti\Arsenal per l'importazione dal menu CATALOGO (nessuna importazione automatica).
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot

@@ -2,8 +2,8 @@
 # Mostra solo il software riconosciuto da BloatDB; il tecnico sceglie e conferma.
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '3.1.0'
-$FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/FerrumMachina-BloatDB/main/database.json'
+$FMVersion = '3.1.1'
+$FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/Ferrum_Machina_AIO/main/BloatDB/database.json'
 $FMDbMaxBytes = 4194304
 $FMEmbeddedDb = '__FM_EMBEDDED_DB__'
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Genera Windows/Pulizia/FM_Debloat_OEM.fmp dal motore PowerShell e da BloatDB.
 
-Uso: python3 tools/debloat/build_fmp.py PERCORSO/FerrumMachina-BloatDB/database.json
+Uso: python3 tools/debloat/build_fmp.py [PERCORSO/database.json]
+
+Senza argomenti usa BloatDB/database.json del repository Ferrum_Machina_AIO.
 
 Il database viene validato (stesse regole del motore), compresso con gzip e
 incorporato in Base64 come fallback offline. Il risultato e' deterministico.
@@ -17,14 +19,16 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Debloat_Modern.ps1"
 OUT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
-PACKAGE_VERSION = "3.1.0"
+PACKAGE_VERSION = "3.1.1"
+DEFAULT_DB = ROOT.parent / "BloatDB" / "database.json"
 MARKER = "__FM_EMBEDDED_DB__"
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) > 2:
         sys.exit(__doc__)
-    db_text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+    db_path = pathlib.Path(sys.argv[1]) if len(sys.argv) == 2 else DEFAULT_DB
+    db_text = db_path.read_text(encoding="utf-8")
     db = json.loads(db_text)
     if db.get("format") != "ferrum-machina-bloatdb" or db.get("schema") != 2:
         sys.exit("database non compatibile (serve schema 2)")
@@ -65,7 +69,7 @@ def main():
                      "programmi OEM superflui", "antivirus in prova", "browser o toolbar indesiderati"],
         "parameters": [],
         "sources": [
-            "https://github.com/bubbosvilup/FerrumMachina-BloatDB",
+            "https://github.com/bubbosvilup/Ferrum_Machina_AIO/tree/main/BloatDB",
             "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
             "https://learn.microsoft.com/en-us/powershell/module/dism/remove-appxprovisionedpackage",
             "https://learn.microsoft.com/windows/win32/msi/uninstall-registry-key",

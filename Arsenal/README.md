@@ -2,7 +2,7 @@
 
 **Autore:** Nicco
 
-Ferrum Machina Arsenal è il repository ufficiale dei pacchetti FMP importabili in Ferrum Machina. Il codice sorgente dell'applicazione è mantenuto separatamente in [ITHelper](https://github.com/bubbosvilup/ITHelper).
+Ferrum Machina Arsenal è il repository ufficiale dei pacchetti FMP importabili in Ferrum Machina. Il codice sorgente dell'applicazione è in [App/](../App) dello stesso repository Ferrum_Machina_AIO.
 
 ## Organizzazione
 
@@ -19,4 +19,4 @@ Un **comando singolo** contiene una sola voce eseguibile. Una **raccolta** raggr
 
 Prima di eseguire uno strumento, verifica versioni del sistema operativo, prerequisiti e stato di collaudo. Prova gli strumenti in laboratorio prima di usarli su sistemi operativi di lavoro.
 
-Consulta la [specifica ufficiale FMP Schema 1](FMP_FORMAT.md). I documenti e gli esempi citati nella specifica sono nella [cartella docs di ITHelper al checkpoint 0e63556](https://github.com/bubbosvilup/ITHelper/tree/0e63556/docs).
+Consulta la [specifica ufficiale FMP Schema 1](FMP_FORMAT.md). I documenti e gli esempi citati nella specifica sono in [App/docs](../App/docs).
