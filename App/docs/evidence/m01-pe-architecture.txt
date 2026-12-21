@@ -1,0 +1,4 @@
+C:\Users\be_fr\ITHelper\dist\i386-win32\FerrumMachina.exe:     file format pei-i386
+architecture: i386, flags 0x00000102:
+EXEC_P, D_PAGED
+start address 0x00402b50

@@ -1,0 +1,1 @@
+OK: scrittura negata segnalata: Unable to create file "C:\Users\be_fr\ITHelper\build\acl-test-dedicated\scrittura-vietata.txt.tmp": Access is denied.

@@ -1,0 +1,8 @@
+/dist/
+/build/
+*.lps
+*.bak
+*.ppu
+*.o
+*.or
+*.compiled

@@ -1,0 +1,18 @@
+{
+  "pid": 12436,
+  "attached": true,
+  "screen_info_ok": true,
+  "cursor": [
+    49,
+    3
+  ],
+  "attributes": 7,
+  "window_class": "ConsoleWindowClass",
+  "rect": [
+    234,
+    234,
+    1227,
+    753
+  ],
+  "visible": true
+}

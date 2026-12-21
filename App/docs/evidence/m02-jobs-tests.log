@@ -1,0 +1,6 @@
+OK: creazione/caricamento, zeri iniziali, Unicode, schema, versioni, timestamp, campi futuri.
+OK: identificativi, traversal, duplicati, corruzione, backup, recupero, temporanei, conflitti, I/O e riprova.
+Dati sintetici conservati: C:\Users\be_fr\ITHelper\build\M02 dati città Ω fm_jobs_tests 20261207-232530236
+OK: campi obbligatori, cambio OS/versioni/manuale, annulla senza file, creazione dal pulsante.
+OK: autosalvataggio Unicode, ritorno al menu, salvataggio alla chiusura, riapertura senza alterazioni.
+Dati sintetici conservati: C:\Users\be_fr\ITHelper\build\M02 dati città Ω fm_job_forms_tests 20261207-232532307

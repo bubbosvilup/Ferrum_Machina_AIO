@@ -1,0 +1,20 @@
+{
+  "schema" : 1,
+  "app" : "Ferrum Machina",
+  "document_type" : "work_order",
+  "number" : "00010482",
+  "device" : "Notebook",
+  "os_family" : "Windows",
+  "os_version" : "11",
+  "created_at" : "2026-12-07T23:10:55",
+  "modified_at" : "2026-12-07T23:18:06",
+  "description" : "Prova sintetica: ritorno al menu — città Ω",
+  "notes" : "Dati di collaudo, nessun cliente reale. Unicode: 日本語, è, Ω.",
+  "history" : [
+  ],
+  "procedures" : [
+  ],
+  "cards" : [
+  ],
+  "checkpoint" : {}
+}

@@ -1,0 +1,13 @@
+* text=auto
+*.md text eol=lf
+*.pas text eol=lf
+*.lpr text eol=lf
+*.lpi text eol=lf
+*.json text eol=lf
+*.ps1 text eol=lf
+*.sh text eol=lf
+*.txt text eol=lf
+*.log text eol=lf
+.gitattributes text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf

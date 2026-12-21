@@ -1,0 +1,154 @@
+[
+    {
+        "ModuleName":  "ferrum_machina_m00.exe",
+        "FileName":  "C:\\Users\\be_fr\\ITHelper\\build\\Prova portable città Ω\\ferrum_machina_m00.exe"
+    },
+    {
+        "ModuleName":  "ntdll.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\ntdll.dll"
+    },
+    {
+        "ModuleName":  "KERNEL32.DLL",
+        "FileName":  "C:\\WINDOWS\\System32\\KERNEL32.DLL"
+    },
+    {
+        "ModuleName":  "KERNELBASE.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\KERNELBASE.dll"
+    },
+    {
+        "ModuleName":  "oleaut32.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\oleaut32.dll"
+    },
+    {
+        "ModuleName":  "msvcp_win.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\msvcp_win.dll"
+    },
+    {
+        "ModuleName":  "ucrtbase.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\ucrtbase.dll"
+    },
+    {
+        "ModuleName":  "combase.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\combase.dll"
+    },
+    {
+        "ModuleName":  "RPCRT4.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\RPCRT4.dll"
+    },
+    {
+        "ModuleName":  "user32.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\user32.dll"
+    },
+    {
+        "ModuleName":  "win32u.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\win32u.dll"
+    },
+    {
+        "ModuleName":  "GDI32.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\GDI32.dll"
+    },
+    {
+        "ModuleName":  "gdi32full.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\gdi32full.dll"
+    },
+    {
+        "ModuleName":  "shell32.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\shell32.dll"
+    },
+    {
+        "ModuleName":  "ole32.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\ole32.dll"
+    },
+    {
+        "ModuleName":  "comctl32.dll",
+        "FileName":  "C:\\WINDOWS\\WinSxS\\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.26100.8521_none_cf9e08b68ea73d80\\comctl32.dll"
+    },
+    {
+        "ModuleName":  "ADVAPI32.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\ADVAPI32.dll"
+    },
+    {
+        "ModuleName":  "msvcrt.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\msvcrt.dll"
+    },
+    {
+        "ModuleName":  "sechost.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\sechost.dll"
+    },
+    {
+        "ModuleName":  "version.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\version.dll"
+    },
+    {
+        "ModuleName":  "IMM32.DLL",
+        "FileName":  "C:\\WINDOWS\\System32\\IMM32.DLL"
+    },
+    {
+        "ModuleName":  "uxtheme.dll",
+        "FileName":  "C:\\WINDOWS\\system32\\uxtheme.dll"
+    },
+    {
+        "ModuleName":  "msimg32.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\msimg32.dll"
+    },
+    {
+        "ModuleName":  "dwmapi.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\dwmapi.dll"
+    },
+    {
+        "ModuleName":  "kernel.appcore.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\kernel.appcore.dll"
+    },
+    {
+        "ModuleName":  "bcryptPrimitives.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\bcryptPrimitives.dll"
+    },
+    {
+        "ModuleName":  "MSCTF.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\MSCTF.dll"
+    },
+    {
+        "ModuleName":  "windows.storage.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\windows.storage.dll"
+    },
+    {
+        "ModuleName":  "SHCORE.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\SHCORE.dll"
+    },
+    {
+        "ModuleName":  "shlwapi.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\shlwapi.dll"
+    },
+    {
+        "ModuleName":  "profapi.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\profapi.dll"
+    },
+    {
+        "ModuleName":  "comctl32.DLL",
+        "FileName":  "C:\\WINDOWS\\WinSxS\\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_85b44febf7b1c4e3\\comctl32.DLL"
+    },
+    {
+        "ModuleName":  "TextShaping.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\TextShaping.dll"
+    },
+    {
+        "ModuleName":  "textinputframework.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\textinputframework.dll"
+    },
+    {
+        "ModuleName":  "uiautomationcore.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\uiautomationcore.dll"
+    },
+    {
+        "ModuleName":  "clbcatq.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\clbcatq.dll"
+    },
+    {
+        "ModuleName":  "OLEACC.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\OLEACC.dll"
+    },
+    {
+        "ModuleName":  "threadpoolwinrt.dll",
+        "FileName":  "C:\\Windows\\System32\\threadpoolwinrt.dll"
+    }
+]

@@ -1,0 +1,116 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "FM: build Windows i386 (M02 e regressioni)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/build.ps1",
+        "-Cpu",
+        "i386"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: test persistenza Windows i386",
+      "type": "process",
+      "command": "${workspaceFolder}/dist/i386-win32/fm_storage_tests.exe",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: prepara distribuzione M00a",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/package.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: test layout M00a R2",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/test-layout.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: test menu M01 Windows i386",
+      "type": "process",
+      "command": "${workspaceFolder}/dist/i386-win32/fm_menu_tests.exe",
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: prepara distribuzione M01",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/package-m01.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: test lavorazioni M02",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/test-jobs.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: prepara distribuzione M02",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/package-m02.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: prepara distribuzione portable (kit chiavetta)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/package-portable.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FM: prepara distribuzione portable con pacchetti Arsenal",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/scripts/package-portable.ps1",
+        "-Arsenal",
+        "${workspaceFolder}/../FerrumMachina-Arsenal"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
