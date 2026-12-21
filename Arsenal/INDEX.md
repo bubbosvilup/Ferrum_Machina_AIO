@@ -6,9 +6,10 @@
 | FM Debloat OEM Windows 7 | 1.1.0 | Windows 7 | Pulizia | Comando | Sperimentale | [FM_Debloat_OEM_Windows7.fmp](Windows/Pulizia/FM_Debloat_OEM_Windows7.fmp) |
 | FM Privacy Cleaner Modern | 1.1.0 | Windows 10/11 | Pulizia | Comando | Sperimentale | [FM_Privacy_Cleaner_Modern.fmp](Windows/Pulizia/FM_Privacy_Cleaner_Modern.fmp) |
 | FM Privacy Cleaner Legacy | 1.0 | XP/Vista/7/8/8.1 | Pulizia | Comando | Sperimentale | [FM_Privacy_Cleaner_Legacy.fmp](Windows/Pulizia/FM_Privacy_Cleaner_Legacy.fmp) |
-| FM Radiografia | 1.0.0 | Windows 10/11 | Diagnostica | Comando | Sperimentale | [FM_Radiografia.fmp](Windows/Diagnostica/FM_Radiografia.fmp) |
+| FM Controllo avvio (StartupDB) | 1.0.0 | Windows 10/11 | Ottimizzazione | Comando | Sperimentale | [FM_Controllo_Avvio.fmp](Windows/Ottimizzazione/FM_Controllo_Avvio.fmp) |
+| FM Radiografia | 1.0.1 | Windows 10/11 | Diagnostica | Comando | Sperimentale | [FM_Radiografia.fmp](Windows/Diagnostica/FM_Radiografia.fmp) |
 | FM Allestimento | 1.2.0 | Windows 10/11 | Configurazione | Comando | Sperimentale | [FM_Allestimento.fmp](Windows/Configurazione/FM_Allestimento.fmp) |
-| FM Preparazione PC nuovo (Debloat → Allestimento) | 1.0.0 (Debloat 3.1.1, Allestimento 1.2.0) | Windows 10/11 | Configurazione | Procedura | Sperimentale | [FM_Preparazione_PC_Nuovo.fmp](Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp) |
+| FM Preparazione PC nuovo (Debloat → Controllo avvio → Allestimento) | 1.1.0 (Debloat 3.1.1, Controllo avvio 1.0.0, Allestimento 1.2.0) | Windows 10/11 | Configurazione | Procedura | Sperimentale | [FM_Preparazione_PC_Nuovo.fmp](Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp) |
 | FM Sicurezza pre-intervento | 1.0.0 | Windows 10/11 | Operazioni critiche | Comando | Sperimentale | [FM_Sicurezza_Pre_Intervento.fmp](Windows/OperazioniCritiche/FM_Sicurezza_Pre_Intervento.fmp) |
 | FM Salvataggio dati | 1.0.0 | Windows 10/11 | Configurazione | Comando | Sperimentale | [FM_Salvataggio_Dati.fmp](Windows/Configurazione/FM_Salvataggio_Dati.fmp) |
 

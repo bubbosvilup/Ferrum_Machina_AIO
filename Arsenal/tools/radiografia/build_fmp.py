@@ -16,7 +16,7 @@ ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Radiografia.ps1"
 TEMPLATE = HERE / "report_template.html"
 OUT = ROOT / "Windows" / "Diagnostica" / "FM_Radiografia.fmp"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 MARKER = "'__FM_REPORT_TEMPLATE__'"
 
 

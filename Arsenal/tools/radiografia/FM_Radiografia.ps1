@@ -3,7 +3,7 @@
 # aggiornamenti, avvio e rete, con lettura ragionata del Registro eventi.
 # Nessuna modifica al PC: produce un report HTML interattivo (vista cliente/tecnico) e un JSON.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.0.1'
 $FMDays = 30
 $FMReportTemplate = '__FM_REPORT_TEMPLATE__'
 
@@ -667,14 +667,14 @@ function Test-FMStartup([object]$S) {
         if ($times.Count) {
             $avg = [math]::Round(($times | Measure-Object -Average).Average)
             $st = if ($avg -gt 120) { 'crit' } elseif ($avg -gt 60) { 'warn' } else { 'ok' }
-            Add-FMItem $S $st 'Tempo di avvio' "circa $avg secondi" "Media degli ultimi $($times.Count) avvii completi (fino al desktop)." $(if ($st -ne 'ok') { 'Avvio lento: ridurre i programmi in avvio automatico; se il disco è meccanico valutare un SSD.' } else { '' })
+            Add-FMItem $S $st 'Tempo di avvio' "circa $avg secondi" "Media degli ultimi $($times.Count) avvii completi (fino al desktop)." $(if ($st -ne 'ok') { 'Avvio lento: ridurre i programmi in avvio automatico con FM Controllo avvio; se il disco è meccanico valutare un SSD.' } else { '' })
         }
     } catch { $null = $_ }
     $items = @()
     try { $items = @(Get-FMCim 'Win32_StartupCommand') } catch { $null = $_ }
     if ($items.Count) {
         $st = if ($items.Count -gt 20) { 'warn' } else { 'ok' }
-        Add-FMItem $S $st 'Programmi in avvio automatico' "$($items.Count)" (($items | Select-Object -First 8 | ForEach-Object { [string]$_.Name }) -join ', ') $(if ($st -eq 'warn') { 'Molti programmi partono con Windows: disattivare i superflui da Gestione attività > Avvio.' } else { '' })
+        Add-FMItem $S $st 'Programmi in avvio automatico' "$($items.Count)" (($items | Select-Object -First 8 | ForEach-Object { [string]$_.Name }) -join ', ') $(if ($st -eq 'warn') { 'Molti programmi partono con Windows: spegnere i superflui con FM Controllo avvio (Ottimizzazione), che indica cosa si può spegnere e cosa lasciare.' } else { '' })
         $rows = New-Object 'System.Collections.Generic.List[object]'; foreach ($i in $items) { $rows.Add(@([string]$i.Name, [string]$i.Location, [string]$i.User, (ConvertTo-FMShort ([string]$i.Command) 160))) }
         Add-FMTable $S 'Avvio automatico' @('Nome', 'Posizione', 'Utente', 'Comando') $rows.ToArray()
     }

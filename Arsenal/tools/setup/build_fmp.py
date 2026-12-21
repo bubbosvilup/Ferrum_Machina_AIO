@@ -5,8 +5,9 @@ Uso: python3 tools/setup/build_fmp.py
 
 - Windows/Configurazione/FM_Allestimento.fmp: comando singolo.
 - Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp: procedura autosufficiente
-  Debloat Modern -> Allestimento (include entrambi i comandi). Il comando Debloat viene
-  copiato da Windows/Pulizia/FM_Debloat_OEM.fmp: rigenerare dopo ogni build del Debloat.
+  Debloat Modern -> Controllo avvio -> Allestimento (include i tre comandi). Debloat e
+  Controllo avvio vengono copiati da Windows/Pulizia/FM_Debloat_OEM.fmp e da
+  Windows/Ottimizzazione/FM_Controllo_Avvio.fmp: rigenerare dopo ogni loro build.
 Il risultato e' deterministico.
 """
 import json
@@ -18,9 +19,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Allestimento.ps1"
 DEBLOAT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
+STARTUP = ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp"
 OUT_DIR = ROOT / "Windows" / "Configurazione"
 VERSION = "1.2.0"
-PROC_VERSION = "1.0.0"
+PROC_VERSION = "1.1.0"
 ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
 
 
@@ -82,22 +84,27 @@ def main():
     debloat = [c for c in debloat_pkg["commands"] if c["id"] == "fm-win-oem-debloat"]
     if len(debloat) != 1:
         sys.exit("comando fm-win-oem-debloat non trovato")
+    startup_pkg = json.loads(STARTUP.read_text(encoding="utf-8-sig"))
+    startup = [c for c in startup_pkg["commands"] if c["id"] == "fm-win-startup-check"]
+    if len(startup) != 1:
+        sys.exit("comando fm-win-startup-check non trovato")
     procedure = {
         "id": "std-win-new-pc-setup",
         "name": "Preparazione PC nuovo",
         "description": (
             "Sequenza per i PC nuovi da consegnare: 1) Debloat Modern rimuove il software "
-            "promozionale riconosciuto da BloatDB; 2) Allestimento installa i programmi di base "
-            "scelti. Ogni passo resta interattivo e va avviato dal tecnico."
+            "promozionale riconosciuto da BloatDB; 2) Controllo avvio spegne all'avvio i programmi "
+            "superflui rimasti (StartupDB); 3) Allestimento installa i programmi di base scelti. "
+            "Ogni passo resta interattivo e va avviato dal tecnico."
         ),
         "os_family": "Windows",
         "os_versions": ["10", "11"],
-        "command_ids": ["fm-win-oem-debloat", "fm-win-setup-apps"],
+        "command_ids": ["fm-win-oem-debloat", "fm-win-startup-check", "fm-win-setup-apps"],
     }
     write(OUT_DIR / "FM_Preparazione_PC_Nuovo.fmp", {
         "format": "ferrum-machina-package", "schema": 1, "name": "FM Preparazione PC nuovo",
-        "version": f"{PROC_VERSION}+debloat.{debloat_pkg['version']}+allestimento.{VERSION}",
-        "commands": [debloat[0], command], "procedures": [procedure]})
+        "version": f"{PROC_VERSION}+debloat.{debloat_pkg['version']}+avvio.{startup_pkg['version']}+allestimento.{VERSION}",
+        "commands": [debloat[0], startup[0], command], "procedures": [procedure]})
 
 
 if __name__ == "__main__":

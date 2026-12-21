@@ -677,6 +677,7 @@ function Start-FMSession {
     $ok = @($results | Where-Object { $_.Outcome -eq 'Rimosso' }).Count
     Write-Host ("Rimossi {0} su {1}." -f $ok, $results.Count)
     if ($stop -or @($results | Where-Object { $_.Reboot -or $_.Outcome -eq 'Ancora presente' }).Count) { Write-Warning 'Riavviare il PC e, se restano voci, rilanciare il Debloat.' }
+    Write-Host 'Per i programmi rimasti che partono con Windows usare FM Controllo avvio (Ottimizzazione).'
     Write-Host 'Gli esiti non vengono trasferiti automaticamente a FM: riportarli nella lavorazione se necessario.'
 }
 
