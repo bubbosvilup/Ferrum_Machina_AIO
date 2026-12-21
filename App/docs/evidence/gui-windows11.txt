@@ -1,0 +1,25 @@
+Prove del 7 dicembre 2026, Windows 11 Home x64 10.0.26300.
+Osservazione diretta tramite Computer Use della GUI LCL Win32.
+Cartella prova: C:/Users/be_fr/ITHelper/build/Prova portable città Ω
+
+GUI nativa visibile; card diagnostica RGB fisso e testo nero osservati nel tema corrente.
+Copia comando: pulsante premuto, log conferma; Get-Clipboard verificato esattamente "ver".
+Drag: da posizione 24,24 a 168,120; JSON letto da disco, coordinate multiple di 24.
+TXT: pulsante premuto, file UTF-8 letto da disco con accenti, Ω e giapponese preservati.
+Riavvio: chiusura ordinata e riapertura, card e nota ripristinate da JSON (168,120).
+Corruzione controllata: modificato esclusivamente il JSON della cartella di prova.
+Annullamento recupero: hash del backup invariato, principale ancora "{"; salvataggio bloccato con messaggio visibile.
+Ripristino confermato: dialogo italiano Ripristina/Annulla; principale uguale al backup per SHA256 e backup invariato.
+Directory distribuzione, sistema e profilo corrente lette nel log; nessuna selezione di profilo cliente.
+
+CMD: primo tentativo ShellExecuteW /K ver: proprietario segnala finestra vuota; test non superato.
+Correzione: CreateProcessW, CREATE_NEW_CONSOLE, bInheritHandles=False, /D /K ver.
+Processo avviato da FM osservato tramite Win32_Process, comando esatto /D /K ver.
+Proprietario conferma sulla nuova console: "Sì, versione visibile e prompt aperto".
+FM non acquisisce automaticamente output, non cambia codepage e non richiede elevazione.
+PowerShell Windows rilevato; avvio versione 5.1.26100.9818 verificato separatamente tramite CLI.
+
+Limiti: nessun test su XP, nessuna USB reale FAT32/exFAT, nessun ambiente Windows pulito senza toolchain.
+Offline con rete fisicamente assente non verificato: nessuna protezione o scheda di rete disabilitata.
+Nessuna prova di perdita alimentazione, rimozione durante scrittura o guasto hardware.
+Cambio tema e contrasto su altri OS rimangono prove manuali.

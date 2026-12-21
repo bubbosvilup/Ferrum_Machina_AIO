@@ -1,0 +1,1403 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "hp.3ddriveguard",
+      "name": "HP 3D DriveGuard",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP 3D DriveGuard"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: protegge il disco meccanico dalle cadute. Rimuovere solo se il PC ha un SSD.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.aiexperience",
+      "name": "HP AI Companion / AI Experience Center",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPAIExperienceCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.audiocontrol",
+      "name": "HP Audio Control / B&O Audio Control",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPAudioControl",
+          "RealtekSemiconductorCorp.HPAudioControl"
+        ],
+        "desktop_names": [
+          "HP Audio Control",
+          "HP Audio Switch"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Rimuovere puo' peggiorare la qualita' audio o disattivare equalizzatori e cancellazione del rumore.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.connected",
+      "name": "HP Connected Music / Photo",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPConnectedMusic",
+          "AD2F1837.HPConnectedPhotopoweredbySnapfish"
+        ],
+        "desktop_names": [
+          "HP Connected Music",
+          "HP Connected Photo"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Servizi promozionali HP dismessi.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.connectionoptimizer",
+      "name": "HP Connection Optimizer",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Connection Optimizer",
+          "HP Connect Optimizer"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "Ottimizza il passaggio tra reti: di norma superfluo.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.coolsense",
+      "name": "HP CoolSense",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP CoolSense"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Controllo temperatura/ventole su portatili HP meno recenti.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.customerexperience",
+      "name": "HP Customer Experience / Feedback / Odometer (telemetria)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Customer Experience Enhancements",
+          "HP Customer Feedback",
+          "HP Odometer"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Servizio di telemetria o analisi del produttore, senza funzioni visibili per l'utente.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.documentation",
+      "name": "HP Documentation",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Documentation"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Manuali HP installati in locale; consultabili online.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.easyclean",
+      "name": "HP Easy Clean",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPEasyClean"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.eprint",
+      "name": "HP ePrint",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP ePrint",
+          "HP ePrint SW"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Vecchio software HP per stampa via e-mail.",
+      "warning": "Verificare che il cliente non lo usi per stampare.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.fileviewer",
+      "name": "HP File Viewer / Desktop Support Utilities",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPFileViewer",
+          "AD2F1837.HPDesktopSupportUtilities"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.hwdiagnostics",
+      "name": "HP PC Hardware Diagnostics",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPPCHardwareDiagnosticsWindows"
+        ],
+        "desktop_names": [
+          "HP PC Hardware Diagnostics Windows"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Diagnostica hardware HP.",
+      "warning": "Utile al tecnico per test hardware: di norma conservarla.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.insights",
+      "name": "HP Insights / Insights Analytics (telemetria)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Insights",
+          "HP Insights Analytics",
+          "HP Insights Analytics - Dependencies",
+          "HP Insights Analytics Service",
+          "WXP Insights",
+          "WXP Insights Agent",
+          "WXP Insights Analytics",
+          "HP Smart Support"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Servizio di telemetria o analisi del produttore, senza funzioni visibili per l'utente.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.jumpstart",
+      "name": "HP JumpStart",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPJumpStarts"
+        ],
+        "desktop_names": [
+          "HP JumpStart Apps",
+          "HP JumpStart Launch",
+          "HP JumpStart Bridge",
+          "HP JumpStarts"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.legacytools",
+      "name": "HP Velocity / Sure Connect / Battery Recall (vecchi)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Velocity",
+          "HP Sure Connect",
+          "HP Battery Recall Utility"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility HP di vecchia generazione, dismesse o superflue.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.macaddress",
+      "name": "HP MAC Address Manager",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP MAC Address Manager"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestisce il MAC passthrough con dock HP: in ambienti aziendali con filtro MAC puo' servire.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "hp.myhp",
+      "name": "myHP",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.myHP"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "Su alcuni modelli gestisce impostazioni di display, audio, fotocamera e alimentazione.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.notifications",
+      "name": "HP Notifications",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Notifications"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Notifiche promozionali e di servizio HP.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.omen",
+      "name": "OMEN Gaming Hub / Command Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.OMENCommandCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestisce ventole, illuminazione e profili prestazioni sui PC OMEN/Victus.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.performanceadvisor",
+      "name": "HP Performance Advisor",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Performance Advisor"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.polylens",
+      "name": "Poly Lens",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Poly Lens"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P.",
+          "Poly",
+          "Plantronics, Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App per cuffie e webcam Poly.",
+      "warning": "Necessaria per aggiornare cuffie/webcam Poly se il cliente le usa.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "hp.powermanager",
+      "name": "HP Power Manager",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPPowerManager"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestione batteria e profili energetici HP.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.presencevideo",
+      "name": "HP Presence Video",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Presence Video"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "Effetti video HP per la webcam: verificare che il cliente non li usi nelle videochiamate.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.privacysettings",
+      "name": "HP Privacy Settings",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPPrivacySettings"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.quickdrop",
+      "name": "HP QuickDrop",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPQuickDrop"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Trasferimento file tra telefono e PC HP.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.quicktouch",
+      "name": "HP QuickTouch",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPQuickTouch"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.registration",
+      "name": "HP Registration / Welcome",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPRegistration",
+          "AD2F1837.HPWelcome"
+        ],
+        "desktop_names": [
+          "HP Registration Service",
+          "HP Welcome",
+          "HP Product Registration"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.smart",
+      "name": "HP Smart (stampanti)",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPPrinterControl"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App HP per stampanti e scanner.",
+      "warning": "Necessaria se il cliente usa una stampante HP per scansioni o inchiostro Instant Ink.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.supportassistant",
+      "name": "HP Support Assistant",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPSupportAssistant"
+        ],
+        "desktop_names": [
+          "HP Support Assistant",
+          "HP Support Solutions Framework",
+          "HP Support Framework"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "Fornisce aggiornamenti di driver/BIOS HP e diagnostica: rimuovere solo se il tecnico gestisce gli aggiornamenti in altro modo.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU",
+        "https://support.hp.com/us-en/help/hp-support-assistant"
+      ]
+    },
+    {
+      "id": "hp.systemdefaults",
+      "name": "HP System Default Settings",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP System Default Settings"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Componente HP che applica impostazioni predefinite di fabbrica.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "hp.systemevent",
+      "name": "HP System Event Utility / Hotkey",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP System Event Utility",
+          "HP Hotkey Support"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: gestisce i tasti funzione (luminosita', audio, Wi-Fi) su molti portatili HP.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.systeminformation",
+      "name": "HP System Information",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPSystemInformation"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.touchpoint",
+      "name": "HP Touchpoint Analytics Client (telemetria)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "HP Touchpoint Analytics Client",
+          "HP Touchpoint Manager"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Servizio di telemetria o analisi del produttore, senza funzioni visibili per l'utente.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "hp.wolf",
+      "name": "HP Wolf Security / Sure Sense (suite di sicurezza)",
+      "category": "security_trial",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPSureShieldAI"
+        ],
+        "desktop_names": [
+          "HP Wolf Security",
+          "HP Wolf Security - Console",
+          "HP Security Update Service",
+          "HP Wolf Security Application Support for Sure Sense",
+          "HP Wolf Security Application Support for Windows",
+          "HP Sure Sense Installer",
+          "HP Sure Sense",
+          "HP Sure Run",
+          "HP Sure Run Module",
+          "HP Client Security Manager",
+          "HP ProtectTools Security Manager"
+        ],
+        "desktop_name_prefixes": [
+          "HP Wolf Security Application Support for Chrome"
+        ],
+        "publishers": [
+          "HP Inc.",
+          "HP",
+          "HP Inc",
+          "Hewlett-Packard Company",
+          "Hewlett-Packard",
+          "HP Development Company, L.P."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Suite di sicurezza HP preinstallata (isolamento browser, antimalware Sure Sense).",
+      "warning": "Su PC aziendali potrebbe essere richiesta dalla policy. Ordine consigliato: HP Wolf Security, riavvio, poi Console e HP Security Update Service; possono servire due passaggi con riavvio.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU",
+        "https://h30434.www3.hp.com/t5/Notebook-Software-and-How-To-Questions/Uninstall-of-HP-Wolf-Security-Sequence-Error-on-Step-2-HP/m-p/8863274"
+      ]
+    },
+    {
+      "id": "hp.workwell",
+      "name": "HP WorkWell",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPWorkWell"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di benessere promozionale HP.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "hp.displaycenter",
+      "name": "HP Display Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPDisplayCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App HP per impostazioni dei monitor HP (luminosità, modalità colore, aggiornamento firmware del monitor).",
+      "warning": "Serve per configurare i monitor HP collegati: conservarla se il cliente usa un monitor HP.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9nt6fq9kqf90",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NT6FQ9KQF90"
+      ]
+    },
+    {
+      "id": "hp.programmablekey",
+      "name": "HP Programmable Key",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPProgrammableKey"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Configura il tasto programmabile presente su alcune tastiere e notebook HP.",
+      "warning": "Senza l'app il tasto programmabile non esegue le azioni assegnate.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9mw15f21r5g8",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9MW15F21R5G8"
+      ]
+    },
+    {
+      "id": "hp.accessorycenter",
+      "name": "HP Accessory Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPAccessoryCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Gestione di mouse, tastiere e cuffie HP (tasti, firmware, batteria).",
+      "warning": "Necessaria per personalizzare gli accessori HP; senza accessori HP è superflua.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9p87fcqvtc59",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9P87FCQVTC59"
+      ]
+    },
+    {
+      "id": "hp.quickpair",
+      "name": "HP Quick Pair",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.8408B35F58B0"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Abbinamento rapido Bluetooth degli accessori HP.",
+      "warning": "Gli accessori restano abbinabili dalle Impostazioni di Windows.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9p7m6z4t444v",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9P7M6Z4T444V"
+      ]
+    },
+    {
+      "id": "hp.cloudrecovery",
+      "name": "HP Cloud Recovery Tool",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AD2F1837.HPCloudRecoveryTool"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Strumento HP per creare una chiavetta di ripristino scaricando l'immagine di fabbrica.",
+      "warning": "Strumento di ripristino: di norma conservarlo, serve per reinstallare l'immagine HP.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9mtks9pr7r3n",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9MTKS9PR7R3N",
+        "https://github.com/microsoft/winget-pkgs/tree/master/manifests/h/HP/HPCloudRecoveryTool"
+      ]
+    }
+  ]
+}

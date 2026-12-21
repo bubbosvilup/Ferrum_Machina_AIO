@@ -1,0 +1,1371 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "ms.3dbuilder",
+      "name": "3D Builder",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.3DBuilder"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di modellazione 3D dismessa.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.3dviewer",
+      "name": "Visualizzatore 3D",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Microsoft3DViewer"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Visualizzatore 3D raramente utilizzato, dismesso.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.alarms",
+      "name": "Sveglie e orologio",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.WindowsAlarms"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Orologio.",
+      "warning": "Utile per timer e sveglie: rimuovere solo su richiesta.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingfinance",
+      "name": "MSN Finanza",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingFinance"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingfood",
+      "name": "MSN Cucina e vini",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingFoodAndDrink"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.binghealth",
+      "name": "MSN Salute e benessere",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingHealthAndFitness"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingnews",
+      "name": "Microsoft Notizie / MSN Notizie",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingNews",
+          "Microsoft.News"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingsports",
+      "name": "MSN Sport",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingSports"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingtranslator",
+      "name": "Traduttore Bing",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingTranslator"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingtravel",
+      "name": "MSN Viaggi",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingTravel"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.bingweather",
+      "name": "MSN Meteo",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.BingWeather"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di contenuti MSN/Bing preinstallata, non necessaria al sistema; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.cortana-app",
+      "name": "Cortana (app)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.549981C3F5F10"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App Cortana dismessa da Microsoft; non necessaria a ricerca e Start.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.desktop-store-office",
+      "name": "Microsoft Office (versione Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Office.Desktop"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Office distribuito tramite Store (Desktop Bridge), spesso in prova sui PC nuovi.",
+      "warning": "Se il cliente ha una licenza Office attiva su questa installazione dovra' reinstallarlo.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.feedbackhub",
+      "name": "Hub di Feedback",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.WindowsFeedbackHub"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Invio di feedback a Microsoft; inutile per l'utente finale.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.gethelp",
+      "name": "Assistenza (Get Help)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.GetHelp"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App per contattare il supporto Microsoft.",
+      "warning": "Alcune procedure di risoluzione problemi di Windows aprono questa app: rimuoverla solo se il cliente non la usa.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.getstarted",
+      "name": "Suggerimenti (Tips)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Getstarted"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App promozionale di suggerimenti su Windows.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.mailcalendar",
+      "name": "Posta e Calendario (classiche)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "microsoft.windowscommunicationsapps"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Posta e Calendario dismesse da Microsoft a fine 2024.",
+      "warning": "Verificare che il cliente non legga la posta con questa app: account e messaggi locali spariscono.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.maps",
+      "name": "Mappe Windows",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.WindowsMaps"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App Mappe dismessa da Microsoft.",
+      "warning": "Eventuali mappe offline scaricate verranno rimosse.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.messaging",
+      "name": "Messaggi Microsoft",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Messaging"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di messaggistica dismessa.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.minecraft-uwp",
+      "name": "Minecraft (Windows 10 Edition, promo)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MinecraftUWP"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Gioco o versione di prova preinstallata.",
+      "warning": "Se il cliente ha acquistato il gioco, i mondi salvati localmente possono andare persi.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.mixedreality",
+      "name": "Portale realta' mista",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MixedReality.Portal"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Serve solo con visori Windows Mixed Reality (supporto rimosso).",
+      "warning": "Non rimuovere se il cliente usa un visore Windows Mixed Reality.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.networkspeedtest",
+      "name": "Network Speed Test",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.NetworkSpeedTest"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Utility di test della rete raramente usata.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.officehub",
+      "name": "Microsoft 365 (Office) - app hub",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MicrosoftOfficeHub"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Launcher promozionale di Microsoft 365; non contiene Word/Excel e non e' necessario per usarli.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.officelens",
+      "name": "Office Lens",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Office.Lens"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di scansione dismessa.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.oneconnect",
+      "name": "Piani mobili / Paid Wi-Fi",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.OneConnect"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App per piani dati cellulari, inutile sui PC senza modem.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.onenote-uwp",
+      "name": "OneNote per Windows 10",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Office.OneNote"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Versione Store di OneNote, dismessa e sostituita da OneNote di Microsoft 365.",
+      "warning": "Note non sincronizzate potrebbero andare perse: verificare la sincronizzazione.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.paint3d",
+      "name": "Paint 3D",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MSPaint"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Paint 3D, dismesso da Microsoft (non e' il Paint classico).",
+      "warning": "Il cliente potrebbe avere progetti in Paint 3D.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.people",
+      "name": "Contatti (People)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.People"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Contatti, dismessa nelle versioni recenti.",
+      "warning": "Puo' essere usata da Posta e Calendario classiche.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.powerbi",
+      "name": "Power BI Desktop (Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MicrosoftPowerBIForWindows"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App aziendale raramente necessaria su PC consumer.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.print3d",
+      "name": "Print 3D",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Print3D"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App di stampa 3D dismessa.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.readinglist",
+      "name": "Elenco di lettura",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.WindowsReadingList"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App dismessa.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.remotedesktop",
+      "name": "Desktop remoto (app Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.RemoteDesktop"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Client Desktop remoto della Store (non mstsc).",
+      "warning": "Rimuovere solo se il cliente non si collega a PC remoti con questa app.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.skype-uwp",
+      "name": "Skype (app Store)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.SkypeApp"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Skype e' stato dismesso da Microsoft nel 2025.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.solitaire",
+      "name": "Microsoft Solitaire Collection",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MicrosoftSolitaireCollection"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Gioco con pubblicita' preinstallato; reinstallabile dal Microsoft Store.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.soundrecorder",
+      "name": "Registratore vocale",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.WindowsSoundRecorder"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Registratore.",
+      "warning": "Le registrazioni restano nei Documenti, ma l'app sparisce.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.stickynotes",
+      "name": "Sticky Notes",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.MicrosoftStickyNotes"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App note adesive.",
+      "warning": "Molti utenti tengono appunti in Sticky Notes: rimuovere solo se non usata.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.sway",
+      "name": "Sway",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Office.Sway"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App Sway raramente utilizzata.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.todo-old",
+      "name": "Microsoft To Do (versione precedente)",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Office.Todo.List"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Vecchio pacchetto di To Do / Wunderlist.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.wallet",
+      "name": "Microsoft Wallet",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Wallet"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App dismessa.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.whiteboard",
+      "name": "Microsoft Whiteboard",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.Whiteboard"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Lavagna digitale.",
+      "warning": "Utile su PC con penna/touch.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.xboxapp-legacy",
+      "name": "Xbox Console Companion",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.XboxApp"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Vecchia app Xbox per console, dismessa.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.xboxgameoverlay",
+      "name": "Xbox Game Bar Plugin",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.XboxGameOverlay"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Componente della Game Bar.",
+      "warning": "Serve per registrazione schermo e funzioni di gioco.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.xboxgamingoverlay",
+      "name": "Xbox Game Bar",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.XboxGamingOverlay"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Barra di gioco (Win+G).",
+      "warning": "Usata anche per registrare lo schermo; alcuni giochi la richiedono.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.xboxspeech",
+      "name": "Xbox Speech To Text Overlay",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.XboxSpeechToTextOverlay"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Componente di accessibilita' per la chat vocale di gioco.",
+      "warning": "Puo' servire ad alcuni giochi Xbox.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.yourphone",
+      "name": "Collegamento al telefono",
+      "category": "windows_integration",
+      "match": {
+        "appx_names": [
+          "Microsoft.YourPhone"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Collega lo smartphone al PC.",
+      "warning": "Il cliente potrebbe usarla per SMS, foto e notifiche del telefono.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.zunemusic",
+      "name": "Groove Musica / Lettore multimediale",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.ZuneMusic"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Lettore musicale Microsoft (in Windows 11 e' il nuovo Lettore multimediale).",
+      "warning": "In Windows 11 e' il lettore audio/video predefinito: rimuovere solo se il cliente usa un altro lettore.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "ms.zunevideo",
+      "name": "Film e TV",
+      "category": "optional_app",
+      "match": {
+        "appx_names": [
+          "Microsoft.ZuneVideo"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Lettore video Store dismesso; Lettore multimediale e altri lettori lo sostituiscono.",
+      "warning": "",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    }
+  ]
+}

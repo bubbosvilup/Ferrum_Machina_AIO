@@ -1,0 +1,74 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "fujitsu.hw",
+      "name": "Fujitsu Function Manager / Battery Charging Control",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Fujitsu Function Manager",
+          "FUJITSU System Extension Utility",
+          "Battery Charging Control",
+          "FUJITSU Button Utility"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "FUJITSU LIMITED",
+          "Fujitsu Client Computing Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: tasti funzione e gestione batteria.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "fujitsu.promo",
+      "name": "Fujitsu Manuals / Registration",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Fujitsu Manual Viewer",
+          "FUJITSU Product Registration",
+          "Fujitsu Registration Utility"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "FUJITSU LIMITED",
+          "Fujitsu Client Computing Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    }
+  ]
+}

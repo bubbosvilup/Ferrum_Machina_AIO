@@ -1,0 +1,964 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "lenovo.ainow",
+      "name": "Lenovo AI Now",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo AI Now"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.appexplorer",
+      "name": "Lenovo App Explorer",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo App Explorer",
+          "App Explorer"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited",
+          "SweetLabs",
+          "SweetLabs, Inc."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Vetrina di app sponsorizzate (SweetLabs).",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU",
+        "https://support.lenovo.com/solutions/ht508689"
+      ]
+    },
+    {
+      "id": "lenovo.camerasettings",
+      "name": "Lenovo Camera Settings",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "E046963F.cameraSettings"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Impostazioni webcam (su alcuni modelli serve per la privacy shutter).",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.dock",
+      "name": "Lenovo Dock Manager / Legion Accessory Central",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Dock Manager",
+          "Legion Accessory Central"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Aggiornamento firmware di dock e accessori Lenovo/Legion.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.glance",
+      "name": "Glance by Mirametrix",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "MirametrixInc.GlancebyMirametrix"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Funzioni di attenzione/presenza tramite webcam.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "lenovo.id",
+      "name": "Lenovo ID / Lenovo Settings (vecchie app)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "LenovoCorporation.LenovoID",
+          "LenovoCorporation.LenovoSettings",
+          "E046963F.LenovoSettingsforEnterprise"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Lenovo dismesse, sostituite da Vantage.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "lenovo.legacy",
+      "name": "Lenovo Solution Center / Companion / Photo Master / Reach / Motion Control (vecchi)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Solution Center",
+          "Lenovo Companion",
+          "Lenovo Photo Master",
+          "Lenovo Reach",
+          "Lenovo Motion Control",
+          "Lenovo Patch Utility",
+          "Lenovo PC Manager"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Lenovo di vecchia generazione, dismesse; Lenovo Solution Center ha avuto vulnerabilita' note.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "lenovo.qira",
+      "name": "Lenovo Qira",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Qira"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Assistente AI Lenovo preinstallato.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.quickclean",
+      "name": "Lenovo Quick Clean",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Quick Clean"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.readyfor",
+      "name": "Lenovo Ready For",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Ready For Assistant",
+          "Lenovo Ready For",
+          "Ready For",
+          "Smart Connect",
+          "Ready For Assistant / Smart Connect"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited",
+          "Motorola Mobility LLC",
+          "Motorola",
+          "(C) Motorola"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Collegamento tra smartphone Motorola/Lenovo e PC.",
+      "warning": "Utile se il cliente ha uno smartphone Motorola.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://apps.microsoft.com/detail/xp8jrf5sxv03zm",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/XP8JRF5SXV03ZM",
+        "https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Motorola/ReadyForAssistant"
+      ]
+    },
+    {
+      "id": "lenovo.servicebridge",
+      "name": "Lenovo Service Bridge",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Service Bridge"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Componente usato dal sito di supporto Lenovo per riconoscere il PC.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.smartappearance",
+      "name": "Lenovo Smart Appearance",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "E0469640.SmartAppearance"
+        ],
+        "desktop_names": [
+          "Lenovo Smart Appearance",
+          "Lenovo Smart Appearance Components"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "Effetti per la webcam.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.smartcommunication",
+      "name": "Lenovo Smart Communication",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "E0469640.LenovoSmartCommunication"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Cancellazione rumore del microfono.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.smartmeetings",
+      "name": "Lenovo Smart Meetings / AI Meeting Manager",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "E046963F.AIMeetingManager"
+        ],
+        "desktop_names": [
+          "Lenovo Smart Meetings",
+          "Lenovo Smart Meeting",
+          "Lenovo Smart Meeting Components",
+          "AI Meeting Manager",
+          "AI Meeting Manager Service"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "Effetti per videochiamate: verificare che il cliente non li usi.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.smartnoise",
+      "name": "Lenovo Smart Noise Cancellation / Fortemedia / Elevoc",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "4505Fortemedia.FMAPOControl2",
+          "ElevocTechnologyCo.Ltd.SmartMicrophoneSettings"
+        ],
+        "desktop_names": [
+          "Lenovo Smart Noise Cancellation"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestione microfono e cancellazione rumore: rimuoverla puo' peggiorare l'audio in chiamata.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.smartstorage",
+      "name": "Lenovo Smart Storage",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Smart Storage"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.subscription",
+      "name": "Lenovo Subscription Marketplace",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Subscription Marketplace"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.systemupdate",
+      "name": "Lenovo System Update",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo System Update",
+          "ThinkVantage System Update"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Aggiornamento driver/BIOS Lenovo.",
+      "warning": "Utile per mantenere aggiornati driver e BIOS: di norma conservarlo.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "lenovo.trackpoint",
+      "name": "TrackPoint Quick Menu",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "E0469640.TrackPointQuickMenu"
+        ],
+        "desktop_names": [
+          "TrackPoint Quick Menu"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.userguide",
+      "name": "Lenovo User Guide",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo User Guide"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Manuale locale, consultabile online.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.utility",
+      "name": "Lenovo Utility / Hotkeys",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "E0469640.LenovoUtility"
+        ],
+        "desktop_names": [
+          "Lenovo Hotkeys",
+          "Lenovo Utility"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: gestisce tasti funzione e notifiche OSD su molti Lenovo.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.vantage",
+      "name": "Lenovo Vantage",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "E046963F.LenovoCompanion",
+          "LenovoCompanyLimited.LenovoVantageService"
+        ],
+        "desktop_names": [
+          "Lenovo Vantage",
+          "Lenovo Vantage Service",
+          "Lenovo Commercial Vantage"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Centro di controllo Lenovo: aggiornamenti, batteria, tastiera, fotocamera.",
+      "warning": "Su molti modelli gestisce modalita' di carica, retroilluminazione e Fn-Lock. Rimuovendo Vantage rimuovere anche 'Lenovo Vantage Service'. Reinstallabile dal Microsoft Store.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU",
+        "https://support.lenovo.com/solutions/ht508689",
+        "https://support.lenovo.com/solutions/hf003321"
+      ]
+    },
+    {
+      "id": "lenovo.view",
+      "name": "Lenovo View",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo View"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Effetti webcam: verificare che il cliente non li usi.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.welcome",
+      "name": "Lenovo Welcome / Lenovo Now",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Welcome",
+          "Lenovo Now",
+          "LenovoNow",
+          "LenovoWelcome"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://github.com/arcadesdude/BRU",
+        "https://support.lenovo.com/solutions/ht508689"
+      ]
+    },
+    {
+      "id": "lenovo.xrite",
+      "name": "X-Rite Color Assistant",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "X-Rite Color Assistant"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "X-Rite",
+          "X-Rite, Inc.",
+          "X-Rite Incorporated",
+          "Lenovo Group Ltd.",
+          "Lenovo",
+          "Lenovo Inc.",
+          "Lenovo (Beijing) Limited"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Profili colore del display su alcuni Lenovo: rimuoverlo puo' alterare la resa dei colori.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "lenovo.displaycontrolcenter",
+      "name": "Lenovo Display Control Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "E046963F.LenovoDisplayControlCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Impostazioni dei monitor Lenovo collegati (colore, luminosità, firmware).",
+      "warning": "Superflua senza monitor Lenovo.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9n6pgt5dkqfq",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9N6PGT5DKQFQ"
+      ]
+    },
+    {
+      "id": "lenovo.accessoriesdisplay",
+      "name": "Lenovo Accessories and Display Manager",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Lenovo Accessories and Display Manager"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Lenovo Group Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Gestione di accessori e monitor Lenovo (versione desktop).",
+      "warning": "Superflua senza accessori o monitor Lenovo.",
+      "sources": [
+        "https://apps.microsoft.com/detail/xp8cjs4gf2r4qs",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/XP8CJS4GF2R4QS"
+      ]
+    },
+    {
+      "id": "lenovo.pensettings",
+      "name": "Lenovo Pen Settings",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "WacomTechnologyCorp.157535B83C264"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Impostazioni della penna Lenovo (Wacom) su convertibili e tablet.",
+      "warning": "Senza l'app si perdono pulsanti e sensibilità personalizzati della penna.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9mvlwt5dmskr",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9MVLWT5DMSKR"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+program fm_catalog_tests;
+{$mode objfpc}{$H+}{$codepage utf8}
+uses Classes, SysUtils, fpjson, jsonparser, LazFileUtils, fm_catalog, fm_board_data, fm_jobs, fm_storage;
+procedure Check(Value: Boolean; const Msg: string);
+begin if not Value then raise Exception.Create(Msg); end;
+procedure PutRaw(const Path, Value: string);
+var S: TFileStream;
+begin S:=TFileStream.Create(Path,fmCreate); try if Value<>'' then S.WriteBuffer(Value[1],Length(Value)); finally S.Free; end; end;
+procedure Run;
+var C: TCatalog; M: TBoardModel; J: TJob; D,Root,P,Item: TJSONObject; A: TJSONArray;
+  Skipped: TStringList; W,Mac,Procedures,Dir,Reason,ID,ID2,Path,Before,DiskBefore: string;
+  Failed: Boolean;
+  procedure Save;
+  var Doc: TJSONObject;
+  begin Doc:=M.Document; try J.SaveDocument(Doc); M.Saved; finally Doc.Free; end; end;
+  procedure LoadClean;
+  begin
+    PutRaw(Dir+'windows.json',W); PutRaw(Dir+'macos.json',Mac); PutRaw(Dir+'procedure.json',Procedures);
+    C.Load(Dir); Check(C.Issues.Count=0,'Catalogo iniziale: '+C.Issues.Text);
+    Check((C.CommandCount=4) and (C.ProcedureCount=2),'Contenuto iniziale inatteso');
+  end;
+  procedure RejectWindows;
+  begin
+    PutRaw(Dir+'windows.json',Root.AsJSON); C.Load(Dir);
+    Check((C.CommandCount=2) and (C.Issues.Count>0),'File invalido caricato anche parzialmente');
+  end;
+begin
+  C:=TCatalog.Create; M:=nil; J:=nil; Skipped:=TStringList.Create;
+  Dir:=CatalogDirectory; W:=ReadUTF8(Dir+'windows.json'); Mac:=ReadUTF8(Dir+'macos.json'); Procedures:=ReadUTF8(Dir+'procedure.json');
+  // Fixture della suite M04: prime due voci stabili, indipendente dalle aggiunte M05.
+  Root:=TJSONObject(GetJSON(W));
+  try
+    A:=TJSONArray(Root.Find('commands')); while A.Count>2 do A.Delete(A.Count-1); W:=Root.AsJSON;
+  finally Root.Free; end;
+  try
+    LoadClean;
+    Check(CatalogCompatible(C.FindCommand('win-ver'),'Windows','XP',Reason),'Legacy XP non riconosciuto');
+    Check(CatalogCompatible(C.FindCommand('win-whoami'),'Windows','11',Reason),'Windows moderno non riconosciuto');
+    Check(not CatalogCompatible(C.FindCommand('win-whoami'),'Windows','XP',Reason) and (Reason<>''),'Compatibilità XP inventata');
+    Check(not CatalogCompatible(C.FindCommand('win-ver'),'Mac','11',Reason),'Famiglie confuse');
+    Check(CatalogCompatible(C.FindCommand('mac-sw-vers'),'Mac',' ventura 13 ',Reason),'Versione Mac esatta non riconosciuta');
+    Check(not CatalogCompatible(C.FindCommand('mac-sw-vers'),'Mac','Versione futura',Reason),'Versione libera presunta compatibile');
+    Check(C.Matches(C.FindCommand('win-ver'),'Windows',''),'Ricerca vuota');
+    Check(not C.Matches(C.FindCommand('mac-sw-vers'),'Windows',''),'Ricerca mescola famiglie');
+    Item:=C.FindCommand('win-ver');
+    Check(C.Matches(Item,'Windows','VERSIONE WINDOWS'),'Titolo case insensitive');
+    Check(C.Matches(Item,'Windows','LEGACY'),'Parole chiave');
+    Check(C.Matches(Item,'Windows','versione sconosciuta'),'Sintomi');
+    Check(C.Matches(Item,'Windows','senza modifiche'),'Descrizione');
+    Check(C.Matches(C.FindCommand('mac-kernel'),'Mac','UNAME -R'),'Comando multilinea');
+    Item.Strings['title']:='Titolo ÀCCÈNTI Ω';
+    Check(C.Matches(Item,'Windows','àccènti ω'),'Ricerca Unicode');
+    Check(not C.Matches(Item,'Windows','inesistente'),'Ricerca falso positivo');
+    LoadClean;
+    PutRaw(Dir+'windows.json',#$EF#$BB#$BF+W); C.Load(Dir); Check(C.Issues.Count=0,'BOM UTF-8 rifiutato');
+    PutRaw(Dir+'windows.json','{corrotto'); C.Load(Dir);
+    Check((C.CommandCount=2) and (Pos('windows.json',C.Issues.Text)>0),'JSON corrotto non segnalato');
+    PutRaw(Dir+'windows.json',W+' garbage'); C.Load(Dir);
+    Check((C.CommandCount=2) and (C.Issues.Count>0),'Contenuto dopo JSON accettato');
+    PutRaw(Dir+'windows.json',W+#$FF); C.Load(Dir); Check(Pos('UTF-8',C.Issues.Text)>0,'UTF-8 corrotto accettato');
+    Check(RenameFileUTF8(Dir+'windows.json',Dir+'windows.missing'),'Preparazione file mancante');
+    try C.Load(Dir); Check(Pos('File mancante',C.Issues.Text)>0,'File mancante non segnalato');
+    finally Check(RenameFileUTF8(Dir+'windows.missing',Dir+'windows.json'),'Ripristino fixture'); end;
+    Root:=TJSONObject(GetJSON(W));
+    try
+      A:=TJSONArray(Root.Find('commands')); A.Add(A[0].Clone); RejectWindows; A.Delete(A.Count-1);
+      Item:=TJSONObject(A[0]); Item.Strings['category']:='unknown'; RejectWindows; Item.Strings['category']:='diagnostic';
+      Item.Delete('requires_admin'); Item.Add('requires_admin','false'); RejectWindows;
+      Item.Delete('requires_admin'); Item.Add('requires_admin',False);
+      Item.Delete('keywords'); RejectWindows; Item.Add('keywords',TJSONArray.Create);
+      Item.Strings['command']:='echo {{missing}}'; RejectWindows;
+      Item.Strings['command']:='echo {{label}}';
+      TJSONArray(Item.Find('parameters')).Add(TJSONObject.Create(['name','label','description','Test','required',True,'default','']));
+      PutRaw(Dir+'windows.json',Root.AsJSON); C.Load(Dir); Check(C.CommandCount=4,'Parametro valido rifiutato');
+      P:=C.CardSnapshot(C.FindCommand('win-ver'));
+      try Check((P.Get('current_command','')='echo {{label}}') and (TJSONArray(P.Find('parameters')).Count=1),'Parametro risolto o perso prima di M05');
+      finally P.Free; end;
+      TJSONArray(Item.Find('parameters')).Add(TJSONArray(Item.Find('parameters'))[0].Clone); RejectWindows;
+    finally Root.Free; end;
+    LoadClean;
+    Root:=TJSONObject(GetJSON(Mac));
+    try TJSONObject(TJSONArray(Root.Find('commands'))[0]).Strings['id']:='win-ver'; PutRaw(Dir+'macos.json',Root.AsJSON); C.Load(Dir);
+      Check((C.CommandCount=2) and (Pos('duplicato',C.Issues.Text)>0),'ID duplicato tra file accettato');
+    finally Root.Free; end;
+    LoadClean;
+    Root:=TJSONObject(GetJSON(Procedures));
+    try
+      P:=TJSONObject(TJSONArray(Root.Find('procedures'))[0]);
+      TJSONArray(P.Find('command_ids')).Add('not-found'); TJSONArray(P.Find('command_ids')).Add('mac-sw-vers');
+      PutRaw(Dir+'procedure.json',Root.AsJSON); C.Load(Dir);
+      Check((Pos('comando mancante',C.Issues.Text)>0) and (Pos('famiglia incompatibile',C.Issues.Text)>0),'Riferimenti non segnalati');
+      P:=C.StandardProcedure(0); Skipped.Clear; A:=C.ProcedureCards(P,'Windows','XP',Skipped);
+      try Check((A.Count=1) and (Skipped.Count=3),'Procedura non filtra incompatibili/mancanti');
+      finally A.Free; end;
+    finally Root.Free; end;
+    LoadClean;
+    A:=C.ProcedureCards(C.StandardProcedure(0),'Mac','Ventura 13',Skipped);
+    try Check(A.Count=0,'Procedura di altra famiglia importabile'); finally A.Free; end;
+    Check(not DirectoryExistsUTF8(WorkDirectory),'Usare cartella test nuova');
+    J:=TJob.CreateJob('000M04','Notebook','Windows','11'); Path:=J.Path;
+    D:=J.Document; try M:=TBoardModel.Create(D); finally D.Free; end;
+    Before:=ReadUTF8(Path); C.Load(Dir); Check(ReadUTF8(Path)=Before,'Caricamento catalogo riscrive lavorazione');
+    Skipped.Clear; A:=C.ProcedureCards(C.StandardProcedure(0),'Windows','11',Skipped);
+    try
+      Check((A.Count=2) and (Skipped.Count=0),'Ordine procedura errato');
+      Check(TJSONObject(A[0]).Get('command_id','')='win-ver','Ordine comandi perso');
+      M.ImportCards(A,False,C.StandardProcedure(0)); ID:=M.Card(0).Get('instance_id',''); ID2:=M.Card(1).Get('instance_id','');
+      Check(TJSONObject(M.Card(1).Find('position')).Get('x',0)=408,'Posizionamento automatico cambiato');
+      Check(M.Card(1).Get('command_id','')='win-whoami','Ordine importazione perso');
+      Save; D:=M.Document; try Before:=D.AsJSON; finally D.Free; end;
+      Root:=TJSONObject(A[1].Clone);
+      try
+        TJSONObject(A[1]).Strings['category']:='unknown'; Failed:=False;
+        try M.ImportCards(A,True); except Failed:=True; end;
+        Check(Failed and not M.Dirty and (M.Count=2),'Importazione invalida applicata parzialmente');
+        TJSONObject(A[1]).Strings['category']:=Root.Get('category','');
+      finally Root.Free; end;
+      Failed:=False; try M.ImportCards(A,False); except Failed:=True; end;
+      Check(Failed and not M.Dirty,'Duplicato modifica lavorazione prima della conferma');
+      D:=M.Document; try Check(D.AsJSON=Before,'Duplicato altera storico/card'); finally D.Free; end;
+      M.ImportCards(A,True); Check(M.Card(2).Get('instance_id','')<>ID,'Istanza duplicata non indipendente');
+      M.SetCommand(ID,'ver'+#10+'echo Ω'); M.SetNotes(ID,'Note città Ω'); M.SetStatus(ID,'ok'); M.SetCompact(ID,True);
+      Check(M.MoveCard(ID,1536,768),'Spostamento card catalogo'); Save;
+      TJSONObject(A[0]).Strings['title']:='Mutato dopo importazione';
+      Check(M.FindCard(ID).Get('title','')='Versione Windows','Snapshot condivide dati sorgente');
+    finally A.Free; end;
+    Root:=TJSONObject(GetJSON(W));
+    try
+      TJSONObject(TJSONArray(Root.Find('commands'))[0]).Strings['title']:='Nuova voce esterna';
+      TJSONArray(Root.Find('commands')).Delete(1); PutRaw(Dir+'windows.json',Root.AsJSON); C.Load(Dir);
+      Check(C.Matches(C.FindCommand('win-ver'),'Windows','nuova voce'),'Catalogo non aggiornabile senza build');
+      Check(C.FindCommand('win-whoami')=nil,'Voce eliminata ancora presente');
+      Check(M.FindCard(ID2).Get('current_command','')='whoami','Rimozione catalogo altera card');
+    finally Root.Free; end;
+    DiskBefore:=ReadUTF8(Path); FreeAndNil(M); FreeAndNil(J); J:=TJob.LoadJob(Path);
+    D:=J.Document;
+    try
+      M:=TBoardModel.Create(D); P:=TJSONObject(TJSONArray(D.Find('procedures'))[0]);
+      Check(P.Get('name','')='Verifica informativa Windows','Snapshot procedura perso');
+      Check(TJSONArray(P.Find('instance_ids')).Count=2,'Legame procedura/card perso');
+    finally D.Free; end;
+    Item:=M.FindCard(ID); Check(IsCardCompact(Item),'Stato compatto perso');
+    Check((Item.Get('notes','')=UTF8String('Note città Ω')) and (Item.Get('status','')='ok'),'Note/stato persi');
+    Check(Item.Get('current_command','')=UTF8String('ver'+#10+'echo Ω'),'Comando modificato perso');
+    Check(Item.Get('original_command','')='ver','Originale perso');
+    Check(TJSONObject(Item.Find('position')).Get('x',0)=1536,'Coordinate perse');
+    Check(Item.Get('title','')='Versione Windows','Catalogo aggiornato altera snapshot dopo reload');
+    Check(Item.Find('os_versions')<>nil,'Metadati catalogo non copiati');
+    Save; Check(ReadUTF8(Path)=DiskBefore,'Sola riapertura riscrive lavorazione');
+    LoadClean;
+    WriteLn('OK: cataloghi UTF-8/BOM, errori/mancanti, duplicati intra/tra file, metadati e parametri.');
+    WriteLn('OK: ricerca 5 campi/Unicode/famiglia, compatibilità esplicita, procedure ordinate e riferimenti mancanti/incompatibili.');
+    WriteLn('OK: importazione/duplicati, snapshot indipendenti, aggiornamento esterno, persistenza di stato compatto/dati/storico.');
+  finally Skipped.Free; C.Free; M.Free; J.Free; end;
+end;
+begin try Run; except on E: Exception do begin WriteLn('ERRORE: ',E.Message); Halt(1); end; end; end.

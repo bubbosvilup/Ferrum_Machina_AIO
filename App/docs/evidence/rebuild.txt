@@ -1,0 +1,1 @@
+Stesso SHA256 dopo rebuild finale: True

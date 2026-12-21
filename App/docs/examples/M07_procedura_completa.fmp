@@ -1,0 +1,91 @@
+{
+  "format": "ferrum-machina-package",
+  "schema": 1,
+  "name": "Procedura informativa completa",
+  "version": "1.0",
+  "commands": [
+    {
+      "id": "win-ver",
+      "title": "Versione Windows",
+      "description": "Mostra la versione del sistema operativo dal prompt CMD, senza modifiche.",
+      "category": "diagnostic",
+      "command": "ver",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "XP",
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "versione",
+        "legacy",
+        "sistema"
+      ],
+      "symptoms": [
+        "versione sconosciuta"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://www.oreilly.com/library/view/windows-xp-in/0596002491/re326.html",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver"
+      ]
+    },
+    {
+      "id": "win-whoami",
+      "title": "Utente corrente Windows",
+      "description": "Mostra dominio e nome dell'account corrente, senza modificare utenti o privilegi.",
+      "category": "diagnostic",
+      "command": "whoami",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter",
+        "file:{{system_dir}}\\whoami.exe"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "utente",
+        "identità",
+        "account"
+      ],
+      "symptoms": [
+        "utente sconosciuto",
+        "permessi"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami"
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "id": "std-win-info",
+      "name": "Verifica informativa Windows",
+      "description": "Versione e account corrente; le voci non documentate per la versione scelta vengono segnalate e saltate.",
+      "os_family": "Windows",
+      "os_versions": [
+        "XP",
+        "10",
+        "11"
+      ],
+      "command_ids": [
+        "win-ver",
+        "win-whoami"
+      ]
+    }
+  ]
+}

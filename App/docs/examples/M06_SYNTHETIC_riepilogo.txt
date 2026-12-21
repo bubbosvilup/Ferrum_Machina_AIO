@@ -1,0 +1,380 @@
+Ferrum Machina 0.1.0 - Riepilogo lavorazione
+Documento locale UTF-8. Gli esiti sono dichiarati manualmente dal tecnico.
+Avvio del terminale NON equivale a completamento o successo del comando.
+
+=== DATI LAVORAZIONE ===
+Numero: 000M06-città-Ω
+Dispositivo: Fisso
+Sistema operativo: Windows
+Versione OS: 11
+Creazione: 2026-12-08T22:25:03
+Ultima modifica: 2026-12-08T22:25:03
+Esportazione: 2026-12-08T22:25:03
+--- Descrizione del problema ---
+Problema sintetico: città Ω, nessun dato cliente.
+--- fine Descrizione del problema ---
+
+=== PROCEDURE STANDARD IMPORTATE ===
+
+id: demo-six-categories
+title: Procedura DEMO — sei categorie
+imported_at: 2026-12-08T22:25:03
+instance_ids: ["card-{2C432022-AB8D-4980-B443-AC41234147B1}", "card-{1D50305C-296B-49E2-8336-403ECD6C0021}", "card-{4173007A-1345-4645-A1F2-2D30DD49E195}", "card-{3B737787-8186-41E6-8D2C-057D1D4E7504}", "card-{AA3D0DF4-4249-4C7E-A210-A7AE202BFD56}", "card-{75C16000-A334-4B04-89FA-48D19464E4C8}"]
+
+=== RIEPILOGO ESITI MANUALI - CARD PRESENTI ===
+Totale card presenti: 4
+Da eseguire: 1
+Eseguito — OK: 1
+Eseguito — Anomalia: 1
+Saltato: 1
+
+=== CARD PRESENTI - DATI COMPLETI ===
+
+>>> Da eseguire
+
+Titolo: Versione Windows — DEMO
+ID card: card-{2C432022-AB8D-4980-B443-AC41234147B1}
+ID comando: demo-diagnostic
+Descrizione: Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.
+Categoria: Diagnostica (diagnostic)
+Esito manuale: Da eseguire
+Terminale: cmd
+Richiede amministratore: false
+Ultima modifica card: 2026-12-08T22:25:03
+Visualizzazione: espansa
+--- Comando originale ---
+ver
+--- fine Comando originale ---
+--- Comando corrente ---
+echo COMANDO CORRENTE città 日本語 Ω
+ver
+--- fine Comando corrente ---
+--- Note individuali ---
+
+--- fine Note individuali ---
+
+>>> Eseguito — OK
+
+Titolo: Riparazione — DEMO
+ID card: card-{1D50305C-296B-49E2-8336-403ECD6C0021}
+ID comando: demo-repair
+Descrizione: Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.
+Categoria: Riparazione (repair)
+Esito manuale: Eseguito — OK
+Terminale: cmd
+Richiede amministratore: false
+Ultima modifica card: 2026-12-08T22:25:03
+Visualizzazione: compatta (dati completi inclusi)
+--- Comando originale e corrente (identici) ---
+echo FM DEMO repair
+--- fine Comando originale e corrente (identici) ---
+--- Note individuali ---
+NOTA COMPATTA: città 日本語 Ω
+--- fine Note individuali ---
+
+>>> Eseguito — Anomalia
+
+Titolo: Ottimizzazione — DEMO
+ID card: card-{4173007A-1345-4645-A1F2-2D30DD49E195}
+ID comando: demo-optimization
+Descrizione: Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.
+Categoria: Ottimizzazione (optimization)
+Esito manuale: Eseguito — Anomalia
+Terminale: cmd
+Richiede amministratore: false
+Ultima modifica card: 2026-12-08T22:25:03
+Visualizzazione: espansa
+--- Comando originale e corrente (identici) ---
+echo FM DEMO optimization
+--- fine Comando originale e corrente (identici) ---
+--- Note individuali ---
+
+--- fine Note individuali ---
+
+>>> Saltato
+
+Titolo: Pulizia — DEMO
+ID card: card-{3B737787-8186-41E6-8D2C-057D1D4E7504}
+ID comando: demo-cleanup
+Descrizione: Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.
+Categoria: Pulizia e debloating (cleanup)
+Esito manuale: Saltato
+Terminale: cmd
+Richiede amministratore: false
+Ultima modifica card: 2026-12-08T22:25:03
+Visualizzazione: espansa
+--- Comando originale e corrente (identici) ---
+echo FM DEMO cleanup
+--- fine Comando originale e corrente (identici) ---
+--- Note individuali ---
+
+--- fine Note individuali ---
+
+=== CRONOLOGIA E NOTE GENERALI ===
+--- Testo del tecnico ---
+CRONOLOGIA GENERALE
+Tutti gli eventi di avvio sono sintetici; nessun comando eseguito.
+--- fine Testo del tecnico ---
+
+=== RICHIESTE DI AVVIO, RISULTATI DELLA SHELL ED ERRORI ===
+Sono riportati solo gli eventi registrati, senza dedurre il completamento dei comandi.
+
+Richiesta di avvio
+at: 2026-12-08T22:25:03
+action: execution_requested
+instance_id: card-{2C432022-AB8D-4980-B443-AC41234147B1}
+request_id: richiesta-sintetica-1
+title: Versione Windows — DEMO
+--- Comando effettivo registrato ---
+echo STORICO AVVIATO Ω
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: false
+detail: Nessun processo reale avviato
+
+Avvio accettato dalla shell; completamento/esito NON verificati
+at: 2026-12-08T22:25:03
+action: execution_started
+instance_id: card-{2C432022-AB8D-4980-B443-AC41234147B1}
+request_id: richiesta-sintetica-1
+title: Versione Windows — DEMO
+--- Comando effettivo registrato ---
+echo STORICO AVVIATO Ω
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: false
+detail: Evento sintetico: shell accettata, completamento non verificato
+
+Richiesta di avvio
+at: 2026-12-08T22:25:03
+action: execution_requested
+instance_id: card-{4173007A-1345-4645-A1F2-2D30DD49E195}
+request_id: richiesta-sintetica-2
+title: Ottimizzazione — DEMO
+--- Comando effettivo registrato ---
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: true
+detail: Prova sintetica, nessun UAC reale
+
+Errore di avvio / eventuale rifiuto elevazione (vedere dettaglio)
+at: 2026-12-08T22:25:03
+action: execution_failed
+instance_id: card-{4173007A-1345-4645-A1F2-2D30DD49E195}
+request_id: richiesta-sintetica-2
+title: Ottimizzazione — DEMO
+--- Comando effettivo registrato ---
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: true
+detail: Annullamento elevazione sintetico: ERROR_CANCELLED 1223
+
+=== OPERAZIONI RIMOSSE CONSERVATE ===
+Le rimozioni sono eventi storici: un successivo ripristino non viene nascosto.
+
+Rimozione registrata
+at: 2026-12-08T22:25:03
+action: card_removed
+instance_id: card-{AA3D0DF4-4249-4C7E-A210-A7AE202BFD56}
+detail: Configurazione — DEMO
+title: Configurazione — DEMO
+
+Rimozione registrata
+at: 2026-12-08T22:25:03
+action: card_removed
+instance_id: card-{75C16000-A334-4B04-89FA-48D19464E4C8}
+detail: Operazione critica — DEMO
+title: Operazione critica — DEMO
+
+Ultima card rimossa: snapshot completo conservato nel checkpoint
+
+Titolo: Operazione critica — DEMO
+ID card: card-{75C16000-A334-4B04-89FA-48D19464E4C8}
+ID comando: demo-critical
+Descrizione: Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.
+Categoria: Operazioni critiche (critical)
+Esito manuale: Da eseguire
+Terminale: cmd
+Richiede amministratore: false
+Ultima modifica card: 2026-12-08T22:25:03
+Visualizzazione: espansa
+--- Comando originale e corrente (identici) ---
+echo FM DEMO critical
+--- fine Comando originale e corrente (identici) ---
+--- Note individuali ---
+NOTA ULTIMA RIMOSSA
+--- fine Note individuali ---
+Per rimozioni precedenti si includono soltanto i dati ancora conservati nello storico.
+
+=== STORICO DELLE MODIFICHE SIGNIFICATIVE ===
+
+Card importata
+at: 2026-12-08T22:25:03
+action: card_imported
+instance_id: card-{2C432022-AB8D-4980-B443-AC41234147B1}
+detail: demo-diagnostic
+title: Versione Windows — DEMO
+
+Card importata
+at: 2026-12-08T22:25:03
+action: card_imported
+instance_id: card-{1D50305C-296B-49E2-8336-403ECD6C0021}
+detail: demo-repair
+title: Riparazione — DEMO
+
+Card importata
+at: 2026-12-08T22:25:03
+action: card_imported
+instance_id: card-{4173007A-1345-4645-A1F2-2D30DD49E195}
+detail: demo-optimization
+title: Ottimizzazione — DEMO
+
+Card importata
+at: 2026-12-08T22:25:03
+action: card_imported
+instance_id: card-{3B737787-8186-41E6-8D2C-057D1D4E7504}
+detail: demo-cleanup
+title: Pulizia — DEMO
+
+Card importata
+at: 2026-12-08T22:25:03
+action: card_imported
+instance_id: card-{AA3D0DF4-4249-4C7E-A210-A7AE202BFD56}
+detail: demo-configuration
+title: Configurazione — DEMO
+
+Card importata
+at: 2026-12-08T22:25:03
+action: card_imported
+instance_id: card-{75C16000-A334-4B04-89FA-48D19464E4C8}
+detail: demo-critical
+title: Operazione critica — DEMO
+
+Esito manuale modificato
+at: 2026-12-08T22:25:03
+action: status_changed
+instance_id: card-{1D50305C-296B-49E2-8336-403ECD6C0021}
+detail: ok
+title: Riparazione — DEMO
+
+Esito manuale modificato
+at: 2026-12-08T22:25:03
+action: status_changed
+instance_id: card-{4173007A-1345-4645-A1F2-2D30DD49E195}
+detail: anomaly
+title: Ottimizzazione — DEMO
+
+Esito manuale modificato
+at: 2026-12-08T22:25:03
+action: status_changed
+instance_id: card-{3B737787-8186-41E6-8D2C-057D1D4E7504}
+detail: skipped
+title: Pulizia — DEMO
+
+Card compattata
+at: 2026-12-08T22:25:03
+action: card_compacted
+instance_id: card-{1D50305C-296B-49E2-8336-403ECD6C0021}
+detail:
+title: Riparazione — DEMO
+
+Note individuali modificate
+at: 2026-12-08T22:25:03
+action: card_notes_changed
+instance_id: card-{1D50305C-296B-49E2-8336-403ECD6C0021}
+detail:
+title: Riparazione — DEMO
+
+Rimozione registrata
+at: 2026-12-08T22:25:03
+action: card_removed
+instance_id: card-{AA3D0DF4-4249-4C7E-A210-A7AE202BFD56}
+detail: Configurazione — DEMO
+title: Configurazione — DEMO
+
+Note individuali modificate
+at: 2026-12-08T22:25:03
+action: card_notes_changed
+instance_id: card-{75C16000-A334-4B04-89FA-48D19464E4C8}
+detail:
+title: Operazione critica — DEMO
+
+Rimozione registrata
+at: 2026-12-08T22:25:03
+action: card_removed
+instance_id: card-{75C16000-A334-4B04-89FA-48D19464E4C8}
+detail: Operazione critica — DEMO
+title: Operazione critica — DEMO
+
+Richiesta di avvio
+at: 2026-12-08T22:25:03
+action: execution_requested
+instance_id: card-{2C432022-AB8D-4980-B443-AC41234147B1}
+request_id: richiesta-sintetica-1
+title: Versione Windows — DEMO
+--- Comando effettivo registrato ---
+echo STORICO AVVIATO Ω
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: false
+detail: Nessun processo reale avviato
+
+Avvio accettato dalla shell; completamento/esito NON verificati
+at: 2026-12-08T22:25:03
+action: execution_started
+instance_id: card-{2C432022-AB8D-4980-B443-AC41234147B1}
+request_id: richiesta-sintetica-1
+title: Versione Windows — DEMO
+--- Comando effettivo registrato ---
+echo STORICO AVVIATO Ω
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: false
+detail: Evento sintetico: shell accettata, completamento non verificato
+
+Richiesta di avvio
+at: 2026-12-08T22:25:03
+action: execution_requested
+instance_id: card-{4173007A-1345-4645-A1F2-2D30DD49E195}
+request_id: richiesta-sintetica-2
+title: Ottimizzazione — DEMO
+--- Comando effettivo registrato ---
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: true
+detail: Prova sintetica, nessun UAC reale
+
+Errore di avvio / eventuale rifiuto elevazione (vedere dettaglio)
+at: 2026-12-08T22:25:03
+action: execution_failed
+instance_id: card-{4173007A-1345-4645-A1F2-2D30DD49E195}
+request_id: richiesta-sintetica-2
+title: Ottimizzazione — DEMO
+--- Comando effettivo registrato ---
+ver
+--- fine Comando effettivo registrato ---
+interpreter: cmd.exe (dato sintetico)
+elevation_requested: true
+detail: Annullamento elevazione sintetico: ERROR_CANCELLED 1223
+
+=== MODIFICHE IN MEMORIA NON ANCORA CONSOLIDATE NELLO STORICO ===
+Il testo corrente e le note sopra includono queste modifiche. Nessun timestamp di evento ricostruito.
+
+Descrizione modificata
+action: description_changed
+instance_id:
+
+Note generali modificate
+action: notes_changed
+instance_id:
+
+Comando modificato
+action: command_changed
+instance_id: card-{2C432022-AB8D-4980-B443-AC41234147B1}

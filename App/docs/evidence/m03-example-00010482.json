@@ -1,0 +1,253 @@
+{
+  "schema" : 1,
+  "app" : "Ferrum Machina",
+  "document_type" : "work_order",
+  "number" : "00010482",
+  "device" : "Notebook",
+  "os_family" : "Windows",
+  "os_version" : "11",
+  "created_at" : "2026-12-07T23:10:55",
+  "modified_at" : "2026-12-08T00:11:13",
+  "description" : "Prova sintetica: ritorno al menu — città Ω",
+  "notes" : "Dati di collaudo, nessun cliente reale. Unicode: 日本語, è, Ω.",
+  "history" : [
+    {
+      "at" : "2026-12-07T23:53:54",
+      "action" : "card_imported",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "demo-diagnostic",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-07T23:53:54",
+      "action" : "card_imported",
+      "instance_id" : "card-{EA3E7D91-4313-41DF-8A4E-0FD6436B84A6}",
+      "detail" : "demo-repair",
+      "title" : "Riparazione — DEMO"
+    },
+    {
+      "at" : "2026-12-07T23:53:54",
+      "action" : "card_imported",
+      "instance_id" : "card-{77FC3D5A-6ADB-4658-AEEE-8981BD3B3A89}",
+      "detail" : "demo-optimization",
+      "title" : "Ottimizzazione — DEMO"
+    },
+    {
+      "at" : "2026-12-07T23:53:54",
+      "action" : "card_imported",
+      "instance_id" : "card-{717B8219-3DCF-4837-A127-47EF9E886EDF}",
+      "detail" : "demo-cleanup",
+      "title" : "Pulizia — DEMO"
+    },
+    {
+      "at" : "2026-12-07T23:53:54",
+      "action" : "card_imported",
+      "instance_id" : "card-{7F2A5932-50D8-4717-9709-70DE40530386}",
+      "detail" : "demo-configuration",
+      "title" : "Configurazione — DEMO"
+    },
+    {
+      "at" : "2026-12-07T23:53:54",
+      "action" : "card_imported",
+      "instance_id" : "card-{F4724AD0-DF5C-4C7E-85D2-C18298BFAAF1}",
+      "detail" : "demo-critical",
+      "title" : "Operazione critica — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:05:13",
+      "action" : "card_moved",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "24,624",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:07:41",
+      "action" : "card_moved",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "72,648",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:08:19",
+      "action" : "card_moved",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "24,24",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:10:15",
+      "action" : "card_notes_changed",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:10:25",
+      "action" : "card_notes_changed",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:10:30",
+      "action" : "card_notes_changed",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:10:39",
+      "action" : "status_changed",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "anomaly",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:11:02",
+      "action" : "command_changed",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:11:07",
+      "action" : "command_changed",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "",
+      "title" : "Versione Windows — DEMO"
+    },
+    {
+      "at" : "2026-12-08T00:11:13",
+      "action" : "command_changed",
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "detail" : "",
+      "title" : "Versione Windows — DEMO"
+    }
+  ],
+  "procedures" : [
+    {
+      "id" : "demo-six-categories",
+      "title" : "Procedura DEMO — sei categorie",
+      "imported_at" : "2026-12-07T23:53:54",
+      "instance_ids" : [
+        "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+        "card-{EA3E7D91-4313-41DF-8A4E-0FD6436B84A6}",
+        "card-{77FC3D5A-6ADB-4658-AEEE-8981BD3B3A89}",
+        "card-{717B8219-3DCF-4837-A127-47EF9E886EDF}",
+        "card-{7F2A5932-50D8-4717-9709-70DE40530386}",
+        "card-{F4724AD0-DF5C-4C7E-85D2-C18298BFAAF1}"
+      ]
+    }
+  ],
+  "cards" : [
+    {
+      "instance_id" : "card-{3EF1A948-AD92-4505-AD4C-77791F946D6F}",
+      "command_id" : "demo-diagnostic",
+      "title" : "Versione Windows — DEMO",
+      "description" : "Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.",
+      "category" : "diagnostic",
+      "original_command" : "ver",
+      "current_command" : "echo DEMO città Ω\r\necho DEMO 日本語",
+      "terminal" : "cmd",
+      "requires_admin" : false,
+      "status" : "anomaly",
+      "notes" : "Note individuali: città Ω\r\nSeconda riga 日本語.",
+      "modified_at" : "2026-12-08T00:11:12",
+      "position" : {
+        "x" : 24,
+        "y" : 24
+      }
+    },
+    {
+      "instance_id" : "card-{EA3E7D91-4313-41DF-8A4E-0FD6436B84A6}",
+      "command_id" : "demo-repair",
+      "title" : "Riparazione — DEMO",
+      "description" : "Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.",
+      "category" : "repair",
+      "original_command" : "echo FM DEMO repair",
+      "current_command" : "echo FM DEMO repair",
+      "terminal" : "cmd",
+      "requires_admin" : false,
+      "status" : "pending",
+      "notes" : "",
+      "modified_at" : "2026-12-07T23:53:54",
+      "position" : {
+        "x" : 408,
+        "y" : 24
+      }
+    },
+    {
+      "instance_id" : "card-{77FC3D5A-6ADB-4658-AEEE-8981BD3B3A89}",
+      "command_id" : "demo-optimization",
+      "title" : "Ottimizzazione — DEMO",
+      "description" : "Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.",
+      "category" : "optimization",
+      "original_command" : "echo FM DEMO optimization",
+      "current_command" : "echo FM DEMO optimization",
+      "terminal" : "cmd",
+      "requires_admin" : false,
+      "status" : "pending",
+      "notes" : "",
+      "modified_at" : "2026-12-07T23:53:54",
+      "position" : {
+        "x" : 792,
+        "y" : 24
+      }
+    },
+    {
+      "instance_id" : "card-{717B8219-3DCF-4837-A127-47EF9E886EDF}",
+      "command_id" : "demo-cleanup",
+      "title" : "Pulizia — DEMO",
+      "description" : "Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.",
+      "category" : "cleanup",
+      "original_command" : "echo FM DEMO cleanup",
+      "current_command" : "echo FM DEMO cleanup",
+      "terminal" : "cmd",
+      "requires_admin" : false,
+      "status" : "pending",
+      "notes" : "",
+      "modified_at" : "2026-12-07T23:53:54",
+      "position" : {
+        "x" : 24,
+        "y" : 336
+      }
+    },
+    {
+      "instance_id" : "card-{7F2A5932-50D8-4717-9709-70DE40530386}",
+      "command_id" : "demo-configuration",
+      "title" : "Configurazione — DEMO",
+      "description" : "Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.",
+      "category" : "configuration",
+      "original_command" : "echo FM DEMO configuration",
+      "current_command" : "echo FM DEMO configuration",
+      "terminal" : "cmd",
+      "requires_admin" : false,
+      "status" : "pending",
+      "notes" : "",
+      "modified_at" : "2026-12-07T23:53:54",
+      "position" : {
+        "x" : 408,
+        "y" : 336
+      }
+    },
+    {
+      "instance_id" : "card-{F4724AD0-DF5C-4C7E-85D2-C18298BFAAF1}",
+      "command_id" : "demo-critical",
+      "title" : "Operazione critica — DEMO",
+      "description" : "Dato dimostrativo: prova di aspetto e interazione. Nessuna manutenzione reale; esecuzione non supportata in M03.",
+      "category" : "critical",
+      "original_command" : "echo FM DEMO critical",
+      "current_command" : "echo FM DEMO critical",
+      "terminal" : "cmd",
+      "requires_admin" : false,
+      "status" : "pending",
+      "notes" : "",
+      "modified_at" : "2026-12-07T23:53:54",
+      "position" : {
+        "x" : 792,
+        "y" : 336
+      }
+    }
+  ],
+  "checkpoint" : {}
+}

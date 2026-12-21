@@ -1,0 +1,41 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "gigabyte.controlcenter",
+      "name": "GIGABYTE Control Center / AORUS",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "GIGABYTE Control Center",
+          "AORUS Engine",
+          "GIGABYTE App Center"
+        ],
+        "publishers": [
+          "GIGA-BYTE TECHNOLOGY CO., LTD.",
+          "GIGABYTE",
+          "Gigabyte Technology Co., Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Ventole, illuminazione e aggiornamenti su PC e schede madri GIGABYTE/AORUS.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "format": "ferrum-machina-package",
+  "schema": 1,
+  "name": "Comando informativo singolo",
+  "version": "1.0",
+  "commands": [
+    {
+      "id": "win-ver",
+      "title": "Versione Windows",
+      "description": "Mostra la versione del sistema operativo dal prompt CMD, senza modifiche.",
+      "category": "diagnostic",
+      "command": "ver",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "XP",
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "versione",
+        "legacy",
+        "sistema"
+      ],
+      "symptoms": [
+        "versione sconosciuta"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://www.oreilly.com/library/view/windows-xp-in/0596002491/re326.html",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver"
+      ]
+    }
+  ],
+  "procedures": []
+}

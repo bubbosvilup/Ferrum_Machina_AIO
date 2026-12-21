@@ -1,0 +1,136 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "oem.samsung.account",
+      "name": "Samsung Account / Cloud / Care+ / Analytics",
+      "vendor": "Samsung",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.SamsungAccount",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungCloudPlatformManag",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungPCCleaner",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungSmartSwitch"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.samsung.connectivity",
+      "name": "Samsung Flow / Quick Share / Multi Control / Second Screen / SmartThings",
+      "vendor": "Samsung",
+      "category": "oem",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Quick Share, Multi Control e Flow funzionano solo con il servizio attivo: lasciarlo se il cliente collega telefono o tablet Samsung.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "SAMSUNGELECTRONICSCoLtd.SamsungFlux",
+          "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare",
+          "SAMSUNGELECTRONICSCoLtd.MultiControl",
+          "SAMSUNGELECTRONICSCoLtd.SecondScreen",
+          "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows",
+          "SAMSUNGELECTRONICSCoLtd.SamsungContinuityService",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungFind"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.samsung.galaxybuds",
+      "name": "Galaxy Buds",
+      "vendor": "Samsung",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Superflua senza Galaxy Buds.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.GalaxyBuds"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.samsung.settings",
+      "name": "Samsung Settings / Update",
+      "vendor": "Samsung",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. ATTENZIONE: Samsung Settings gestisce batteria, tasti e display; Samsung Update fornisce driver e BIOS.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.SamsungUpdate"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "samsung.settings-desktop",
+      "name": "Samsung Settings (componenti desktop)",
+      "vendor": "Samsung",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti funzione, protezione della batteria e impostazioni dei portatili Samsung Galaxy Book.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "SAMSUNGELECTRONICSCO.LTD.SamsungSettings1.2",
+          "SAMSUNGELECTRONICSCO.LTD.SamsungSettings1.5"
+        ]
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    }
+  ]
+}

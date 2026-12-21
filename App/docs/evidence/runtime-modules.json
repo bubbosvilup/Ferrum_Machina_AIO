@@ -1,0 +1,30 @@
+[
+    {
+        "ModuleName":  "ferrum_machina_m00.exe",
+        "FileName":  "C:\\Users\\be_fr\\ITHelper\\build\\Prova portable città Ω\\ferrum_machina_m00.exe"
+    },
+    {
+        "ModuleName":  "ntdll.dll",
+        "FileName":  "C:\\WINDOWS\\SYSTEM32\\ntdll.dll"
+    },
+    {
+        "ModuleName":  "wow64.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\wow64.dll"
+    },
+    {
+        "ModuleName":  "wow64base.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\wow64base.dll"
+    },
+    {
+        "ModuleName":  "wow64win.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\wow64win.dll"
+    },
+    {
+        "ModuleName":  "wow64con.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\wow64con.dll"
+    },
+    {
+        "ModuleName":  "wow64cpu.dll",
+        "FileName":  "C:\\WINDOWS\\System32\\wow64cpu.dll"
+    }
+]

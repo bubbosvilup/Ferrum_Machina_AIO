@@ -1,0 +1,778 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "asus.aisuite",
+      "name": "ASUS AI Suite",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "AI Suite"
+        ],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Controllo ventole e overclock su schede madri ASUS: versioni vecchie causano instabilita'.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.armourycrate",
+      "name": "Armoury Crate",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ArmouryCrate"
+        ],
+        "desktop_names": [
+          "ARMOURY CRATE Lite Service",
+          "Armoury Crate Service",
+          "ASUS Framework Service",
+          "ROG Live Service",
+          "AURA lighting effect add-on",
+          "AURA lighting effect add-on x64",
+          "AURA",
+          "AURA Service",
+          "Armoury Crate",
+          "ROG Font Installer"
+        ],
+        "desktop_name_prefixes": [
+          "Armoury Crate"
+        ],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestisce ventole, illuminazione RGB, profili prestazioni e GPU su ROG/TUF. Per una rimozione completa ASUS fornisce 'Armoury Crate Uninstall Tool'.",
+      "sources": [
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software/",
+        "https://www.asus.com/support/faq/1041654/"
+      ]
+    },
+    {
+      "id": "asus.businessmanager",
+      "name": "ASUS Business Manager",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS Business Manager"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.customhotkey",
+      "name": "ROG CustomHotKey",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ROG CustomHotKey"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Tasti personalizzabili sui ROG.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.driverhub",
+      "name": "ASUS DriverHub",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS DriverHub"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Aggiornamento driver per schede madri ASUS (PC desktop).",
+      "warning": "Ha avuto vulnerabilita' note: se tenuto, va aggiornato. Rimuoverlo non toglie i driver installati.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.expertwidget",
+      "name": "ASUS ExpertWidget",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ASUSExpertWidget"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: definisce i tasti F1-F4 sugli ExpertBook.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "asus.gamefirst",
+      "name": "ASUS GameFirst",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "ASUS GameFirst",
+          "GameFirst"
+        ],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Ottimizzatore di rete ASUS, superfluo.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.giftbox",
+      "name": "ASUS GiftBox",
+      "category": "promotion",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ASUSGIFTBOX"
+        ],
+        "desktop_names": [
+          "ASUS GiftBox",
+          "ASUS GIFTBOX Service"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Vetrina di app sponsorizzate ASUS.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.glidex",
+      "name": "ASUS GlideX",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.Glidex"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Condivisione schermo tra telefono e PC.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.gputweak",
+      "name": "ASUS GPU Tweak",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "ASUS GPU Tweak"
+        ],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Overclock/monitoraggio schede video ASUS.",
+      "sources": [
+        "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software/"
+      ]
+    },
+    {
+      "id": "asus.legacypromo",
+      "name": "ASUS Hello / ZenAnywhere / Device Activation / Sync (vecchi)",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS Hello",
+          "ASUS ZenAnywhere",
+          "ASUS Device Activation",
+          "ASUS Sync",
+          "ASUS Install",
+          "Vibe Fun Center"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "App ASUS promozionali o dismesse.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.liveupdate",
+      "name": "ASUS Live Update (vecchio)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS Live Update"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility del produttore preinstallata: aggiornamenti, supporto o personalizzazione. Non indispensabile al funzionamento di Windows.",
+      "warning": "",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.myasus",
+      "name": "MyASUS",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ASUSPCAssistant"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Centro di controllo ASUS: aggiornamenti, batteria, audio, display.",
+      "warning": "ATTENZIONE: su molti modelli gestisce la carica della batteria (limite 60/80%), le modalita' ventola e funzioni di tastiera. Se rimosso resta reinstallabile dal Microsoft Store.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU",
+        "https://www.asus.com/support/faq/1038301/"
+      ]
+    },
+    {
+      "id": "asus.registration",
+      "name": "ASUS Product Registration",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS Product Register Program",
+          "ASUS Product Registration",
+          "ASUS Welcome"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Software promozionale o di registrazione preinstallato dal produttore, senza funzioni per l'hardware.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.screenxpert",
+      "name": "ScreenXpert / ScreenPad Master",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ScreenPadMaster"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Necessario per ScreenPad e doppio schermo sui modelli che li hanno.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.smartgesture",
+      "name": "ASUS Smart Gesture",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS Smart Gesture"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: driver/gesture del touchpad sui portatili ASUS meno recenti.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.sonic",
+      "name": "ASUS Sonic Studio / Sonic Radar",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [],
+        "desktop_name_prefixes": [
+          "Sonic Studio",
+          "Sonic Radar"
+        ],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Effetti audio ROG: rimuoverli puo' peggiorare l'audio.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.splendid",
+      "name": "ASUS Splendid / Tru2Life",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS Splendid Video Enhancement Technology",
+          "ASUS Tru2Life"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Profili colore del display.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.webstorage",
+      "name": "ASUS WebStorage",
+      "category": "promotion",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "ASUS WebStorage"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "ASUSTeK COMPUTER INC.",
+          "ASUS",
+          "ASUSTek Computer Inc"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": true,
+      "reason": "Servizio cloud ASUS dismesso.",
+      "warning": "",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "asus.keyboardhotkeys",
+      "name": "ASUS Keyboard Hotkeys",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ASUSKeyboardHotkeys"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Gestisce i tasti funzione e le scorciatoie della tastiera dei notebook ASUS.",
+      "warning": "Rimuovendola alcuni tasti Fn (es. microfono, schermo) possono smettere di funzionare.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9pk20dg5fb6b",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9PK20DG5FB6B"
+      ]
+    },
+    {
+      "id": "asus.proartcreatorhub",
+      "name": "ProArt Creator Hub",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ProArtCreatorCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Calibrazione colore, monitoraggio e profili di prestazione per i PC ProArt.",
+      "warning": "Su PC ProArt gestisce colore e prestazioni: conservarla se il cliente la usa.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9nm0hh6wdn7q",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NM0HH6WDN7Q"
+      ]
+    },
+    {
+      "id": "asus.splendid-appx",
+      "name": "ASUS Splendid (app Store)",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.Splendid"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Modalità colore dello schermo dei notebook ASUS (versione AppX di Splendid).",
+      "warning": "Rimuovendola si perdono le modalità colore e il filtro luce blu di ASUS.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9nblggh406fq",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NBLGGH406FQ"
+      ]
+    },
+    {
+      "id": "asus.tufauracore",
+      "name": "TUF Aura Core",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.TUFAuraCore"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Illuminazione RGB della tastiera dei notebook ASUS TUF.",
+      "warning": "Senza l'app l'illuminazione della tastiera non è più personalizzabile.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9nnfl39xkxdn",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NNFL39XKXDN"
+      ]
+    },
+    {
+      "id": "asus.rog-gamevisual",
+      "name": "ROG GameVisual",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "B9ECED6F.ROGGameVisual"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Profili colore dello schermo per notebook ASUS ROG.",
+      "warning": "Si perdono i profili colore ROG; lo schermo continua a funzionare.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9phdjr2jnmg0",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9PHDJR2JNMG0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "commands": [
+    {
+      "id": "mac-sw-vers",
+      "title": "Versione macOS",
+      "description": "Mostra nome, versione e build del sistema operativo locale.",
+      "category": "diagnostic",
+      "command": "sw_vers",
+      "terminal": "terminal",
+      "os_family": "Mac",
+      "os_versions": [
+        "Snow Leopard 10.6",
+        "Ventura 13"
+      ],
+      "prerequisites": [
+        "Interprete terminal e utilità native disponibili nel sistema esaminato."
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "versione",
+        "build",
+        "macOS"
+      ],
+      "symptoms": [
+        "versione sconosciuta"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://www.manpagez.com/man/1/sw_vers/",
+        "https://teamdynamix.umich.edu/TDClient/47/LSAPortal/KB/Article/1484/Getting-macOS-version-and-system-details-from-the-command-line"
+      ]
+    },
+    {
+      "id": "mac-kernel",
+      "title": "Nome e release del kernel",
+      "description": "Due righe informative: nome del kernel e release. Nessuna modifica al sistema.",
+      "category": "diagnostic",
+      "command": "uname -s\nuname -r",
+      "terminal": "terminal",
+      "os_family": "Mac",
+      "os_versions": [
+        "Snow Leopard 10.6"
+      ],
+      "prerequisites": [
+        "Interprete terminal e utilità native disponibili nel sistema esaminato."
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "kernel",
+        "release",
+        "multilinea"
+      ],
+      "symptoms": [
+        "identificazione kernel"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://www.manpagez.com/man/1/uname/osx-10.6.php"
+      ]
+    }
+  ]
+}

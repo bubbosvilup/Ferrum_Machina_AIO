@@ -1,0 +1,293 @@
+SetPrimaryConfigPath NewValue="C:\Users\be_fr\ITHelper\build\lazarus-config"
+Hint: (lazbuild) Primary config path: "C:\Users\be_fr\ITHelper\build\lazarus-config"
+InitializeFppkg failed: Could not find a fpc executable in the PATH
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP" "-Pi386" "-Twin32"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas" "-Pi386" "-Twin32", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) Build Project: nothing to do.
+Info: (lazarus) Execute Title="Compile Project, Target: C:\Users\be_fr\ITHelper\dist\i386-win32\FerrumMachina.exe"
+Info: (lazarus) Working Directory="C:\Users\be_fr\ITHelper\src\"
+Info: (lazarus) Executable="C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe"
+Info: (lazarus) Param[0]="-Twin32"
+Info: (lazarus) Param[1]="-Pi386"
+Info: (lazarus) Param[2]="-MObjFPC"
+Info: (lazarus) Param[3]="-Scghi"
+Info: (lazarus) Param[4]="-O1"
+Info: (lazarus) Param[5]="-Xs"
+Info: (lazarus) Param[6]="-WG"
+Info: (lazarus) Param[7]="-l"
+Info: (lazarus) Param[8]="-vewnhibq"
+Info: (lazarus) Param[9]="-FuC:\Users\be_fr\ITHelper\src\"
+Info: (lazarus) Param[10]="-FuC:\Lazarus\lcl\units\i386-win32\win32"
+Info: (lazarus) Param[11]="-FuC:\Lazarus\lcl\units\i386-win32"
+Info: (lazarus) Param[12]="-FuC:\Lazarus\components\freetype\lib\i386-win32"
+Info: (lazarus) Param[13]="-FuC:\Lazarus\components\lazutils\lib\i386-win32"
+Info: (lazarus) Param[14]="-FuC:\Lazarus\packager\units\i386-win32"
+Info: (lazarus) Param[15]="-FUC:\Users\be_fr\ITHelper\build\i386-win32\FerrumMachina\"
+Info: (lazarus) Param[16]="-FEC:\Users\be_fr\ITHelper\dist\i386-win32\"
+Info: (lazarus) Param[17]="-oC:\Users\be_fr\ITHelper\dist\i386-win32\FerrumMachina.exe"
+Info: (lazarus) Param[18]="-dLCL"
+Info: (lazarus) Param[19]="-dLCLwin32"
+Info: (lazarus) Param[20]="-Xs"
+Info: (lazarus) Param[21]="FerrumMachina.lpr"
+Info: (lazarus) Param[22]="-B"
+Hint: (11030) Start of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Hint: (11031) End of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Free Pascal Compiler version 3.2.2 [2026/06/06] for i386
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+(1002) Target OS: Win32 for i386
+(3104) Compiling FerrumMachina.lpr
+(3104) Compiling fm_identity.pas
+(3104) Compiling fm_menu.pas
+C:\Users\be_fr\ITHelper\src\fm_menu.pas(12,24) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_menu.pas(13,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_menu.pas(14,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\FerrumMachina.lpr(6,15) Warning: (5044) Symbol "MainFormOnTaskBar" is not portable
+(9022) Compiling resource C:\Users\be_fr\ITHelper\build\i386-win32\FerrumMachina\FerrumMachina.or
+(9015) Linking C:\Users\be_fr\ITHelper\dist\i386-win32\FerrumMachina.exe
+(1008) 143 lines compiled, 0.6 sec, 1382192 bytes code, 113716 bytes data
+(1021) 1 warning(s) issued
+(1022) 5 hint(s) issued
+Info: (lazarus) [TCompiler.Compile] end
+SetPrimaryConfigPath NewValue="C:\Users\be_fr\ITHelper\build\lazarus-config"
+Hint: (lazbuild) Primary config path: "C:\Users\be_fr\ITHelper\build\lazarus-config"
+InitializeFppkg failed: Could not find a fpc executable in the PATH
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP" "-Pi386" "-Twin32"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas" "-Pi386" "-Twin32", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) Build Project: nothing to do.
+Info: (lazarus) Execute Title="Compile Project, Target: C:\Users\be_fr\ITHelper\dist\i386-win32\ferrum_machina_m00.exe"
+Info: (lazarus) Working Directory="C:\Users\be_fr\ITHelper\src\"
+Info: (lazarus) Executable="C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe"
+Info: (lazarus) Param[0]="-Twin32"
+Info: (lazarus) Param[1]="-Pi386"
+Info: (lazarus) Param[2]="-MObjFPC"
+Info: (lazarus) Param[3]="-Scghi"
+Info: (lazarus) Param[4]="-O1"
+Info: (lazarus) Param[5]="-Xs"
+Info: (lazarus) Param[6]="-WG"
+Info: (lazarus) Param[7]="-l"
+Info: (lazarus) Param[8]="-vewnhibq"
+Info: (lazarus) Param[9]="-FuC:\Users\be_fr\ITHelper\src\"
+Info: (lazarus) Param[10]="-FuC:\Lazarus\lcl\units\i386-win32\win32"
+Info: (lazarus) Param[11]="-FuC:\Lazarus\lcl\units\i386-win32"
+Info: (lazarus) Param[12]="-FuC:\Lazarus\components\freetype\lib\i386-win32"
+Info: (lazarus) Param[13]="-FuC:\Lazarus\components\lazutils\lib\i386-win32"
+Info: (lazarus) Param[14]="-FuC:\Lazarus\packager\units\i386-win32"
+Info: (lazarus) Param[15]="-FUC:\Users\be_fr\ITHelper\build\i386-win32\ferrum_machina_m00\"
+Info: (lazarus) Param[16]="-FEC:\Users\be_fr\ITHelper\dist\i386-win32\"
+Info: (lazarus) Param[17]="-oC:\Users\be_fr\ITHelper\dist\i386-win32\ferrum_machina_m00.exe"
+Info: (lazarus) Param[18]="-dLCL"
+Info: (lazarus) Param[19]="-dLCLwin32"
+Info: (lazarus) Param[20]="-Xs"
+Info: (lazarus) Param[21]="ferrum_machina_m00.lpr"
+Info: (lazarus) Param[22]="-B"
+Hint: (11030) Start of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Hint: (11031) End of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Free Pascal Compiler version 3.2.2 [2026/06/06] for i386
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+(1002) Target OS: Win32 for i386
+(3104) Compiling ferrum_machina_m00.lpr
+(3104) Compiling fm_main.pas
+(3104) Compiling fm_storage.pas
+(3104) Compiling fm_platform.pas
+C:\Users\be_fr\ITHelper\src\fm_main.pas(23,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(24,7) Hint: (5024) Parameter "Shift" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(25,24) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(25,41) Hint: (5024) Parameter "Shift" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(26,23) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(27,7) Hint: (5024) Parameter "Shift" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(27,27) Hint: (5024) Parameter "X" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(27,30) Hint: (5024) Parameter "Y" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(28,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(29,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(30,27) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(31,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(32,29) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(33,23) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\ferrum_machina_m00.lpr(9,15) Warning: (5044) Symbol "MainFormOnTaskBar" is not portable
+(9022) Compiling resource C:\Users\be_fr\ITHelper\build\i386-win32\ferrum_machina_m00\ferrum_machina_m00.or
+(9015) Linking C:\Users\be_fr\ITHelper\dist\i386-win32\ferrum_machina_m00.exe
+(1008) 583 lines compiled, 0.7 sec, 1404448 bytes code, 113812 bytes data
+(1021) 1 warning(s) issued
+(1022) 16 hint(s) issued
+Info: (lazarus) [TCompiler.Compile] end
+SetPrimaryConfigPath NewValue="C:\Users\be_fr\ITHelper\build\lazarus-config"
+Hint: (lazbuild) Primary config path: "C:\Users\be_fr\ITHelper\build\lazarus-config"
+InitializeFppkg failed: Could not find a fpc executable in the PATH
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP" "-Pi386" "-Twin32"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas" "-Pi386" "-Twin32", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) Build Project: nothing to do.
+Info: (lazarus) Execute Title="Compile Project, Target: C:\Users\be_fr\ITHelper\dist\i386-win32\fm_storage_tests.exe"
+Info: (lazarus) Working Directory="C:\Users\be_fr\ITHelper\tests\"
+Info: (lazarus) Executable="C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe"
+Info: (lazarus) Param[0]="-Twin32"
+Info: (lazarus) Param[1]="-Pi386"
+Info: (lazarus) Param[2]="-MObjFPC"
+Info: (lazarus) Param[3]="-Scghi"
+Info: (lazarus) Param[4]="-O1"
+Info: (lazarus) Param[5]="-Xs"
+Info: (lazarus) Param[6]="-l"
+Info: (lazarus) Param[7]="-vewnhibq"
+Info: (lazarus) Param[8]="-FuC:\Users\be_fr\ITHelper\tests\"
+Info: (lazarus) Param[9]="-FuC:\Users\be_fr\ITHelper\src"
+Info: (lazarus) Param[10]="-FuC:\Lazarus\components\lazutils\lib\i386-win32"
+Info: (lazarus) Param[11]="-FuC:\Lazarus\packager\units\i386-win32"
+Info: (lazarus) Param[12]="-FUC:\Users\be_fr\ITHelper\build\i386-win32\fm_storage_tests\"
+Info: (lazarus) Param[13]="-FEC:\Users\be_fr\ITHelper\dist\i386-win32\"
+Info: (lazarus) Param[14]="-oC:\Users\be_fr\ITHelper\dist\i386-win32\fm_storage_tests.exe"
+Info: (lazarus) Param[15]="-Xs"
+Info: (lazarus) Param[16]="fm_storage_tests.lpr"
+Info: (lazarus) Param[17]="-B"
+Hint: (11030) Start of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Hint: (11031) End of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Free Pascal Compiler version 3.2.2 [2026/06/06] for i386
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+(1002) Target OS: Win32 for i386
+(3104) Compiling fm_storage_tests.lpr
+(3104) Compiling C:\Users\be_fr\ITHelper\src\fm_storage.pas
+(9015) Linking C:\Users\be_fr\ITHelper\dist\i386-win32\fm_storage_tests.exe
+(1008) 302 lines compiled, 0.2 sec, 296464 bytes code, 11812 bytes data
+(1022) 2 hint(s) issued
+Info: (lazarus) [TCompiler.Compile] end
+SetPrimaryConfigPath NewValue="C:\Users\be_fr\ITHelper\build\lazarus-config"
+Hint: (lazbuild) Primary config path: "C:\Users\be_fr\ITHelper\build\lazarus-config"
+InitializeFppkg failed: Could not find a fpc executable in the PATH
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP" "-Pi386" "-Twin32"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas" "-Pi386" "-Twin32", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) Build Project: nothing to do.
+Info: (lazarus) Execute Title="Compile Project, Target: C:\Users\be_fr\ITHelper\dist\i386-win32\fm_layout_tests.exe"
+Info: (lazarus) Working Directory="C:\Users\be_fr\ITHelper\tests\"
+Info: (lazarus) Executable="C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe"
+Info: (lazarus) Param[0]="-Twin32"
+Info: (lazarus) Param[1]="-Pi386"
+Info: (lazarus) Param[2]="-MObjFPC"
+Info: (lazarus) Param[3]="-Scghi"
+Info: (lazarus) Param[4]="-O1"
+Info: (lazarus) Param[5]="-Xs"
+Info: (lazarus) Param[6]="-l"
+Info: (lazarus) Param[7]="-vewnhibq"
+Info: (lazarus) Param[8]="-FuC:\Users\be_fr\ITHelper\tests\"
+Info: (lazarus) Param[9]="-FuC:\Users\be_fr\ITHelper\src"
+Info: (lazarus) Param[10]="-FuC:\Lazarus\lcl\units\i386-win32\win32"
+Info: (lazarus) Param[11]="-FuC:\Lazarus\lcl\units\i386-win32"
+Info: (lazarus) Param[12]="-FuC:\Lazarus\components\freetype\lib\i386-win32"
+Info: (lazarus) Param[13]="-FuC:\Lazarus\components\lazutils\lib\i386-win32"
+Info: (lazarus) Param[14]="-FuC:\Lazarus\packager\units\i386-win32"
+Info: (lazarus) Param[15]="-FUC:\Users\be_fr\ITHelper\build\i386-win32\fm_layout_tests\"
+Info: (lazarus) Param[16]="-FEC:\Users\be_fr\ITHelper\dist\i386-win32\"
+Info: (lazarus) Param[17]="-oC:\Users\be_fr\ITHelper\dist\i386-win32\fm_layout_tests.exe"
+Info: (lazarus) Param[18]="-dLCL"
+Info: (lazarus) Param[19]="-dLCLwin32"
+Info: (lazarus) Param[20]="-Xs"
+Info: (lazarus) Param[21]="fm_layout_tests.lpr"
+Info: (lazarus) Param[22]="-B"
+Hint: (11030) Start of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Hint: (11031) End of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Free Pascal Compiler version 3.2.2 [2026/06/06] for i386
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+(1002) Target OS: Win32 for i386
+(3104) Compiling fm_layout_tests.lpr
+(3104) Compiling C:\Users\be_fr\ITHelper\src\fm_main.pas
+(3104) Compiling C:\Users\be_fr\ITHelper\src\fm_storage.pas
+(3104) Compiling C:\Users\be_fr\ITHelper\src\fm_platform.pas
+C:\Users\be_fr\ITHelper\src\fm_main.pas(23,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(24,7) Hint: (5024) Parameter "Shift" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(25,24) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(25,41) Hint: (5024) Parameter "Shift" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(26,23) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(27,7) Hint: (5024) Parameter "Shift" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(27,27) Hint: (5024) Parameter "X" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(27,30) Hint: (5024) Parameter "Y" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(28,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(29,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(30,27) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(31,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(32,29) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_main.pas(33,23) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\tests\fm_layout_tests.lpr(76,15) Warning: (5044) Symbol "MainFormOnTaskBar" is not portable
+(9022) Compiling resource C:\Users\be_fr\ITHelper\build\i386-win32\fm_layout_tests\fm_layout_tests.or
+(9015) Linking C:\Users\be_fr\ITHelper\dist\i386-win32\fm_layout_tests.exe
+(1008) 647 lines compiled, 0.8 sec, 1405952 bytes code, 113812 bytes data
+(1021) 1 warning(s) issued
+(1022) 16 hint(s) issued
+Info: (lazarus) [TCompiler.Compile] end
+SetPrimaryConfigPath NewValue="C:\Users\be_fr\ITHelper\build\lazarus-config"
+Hint: (lazbuild) Primary config path: "C:\Users\be_fr\ITHelper\build\lazarus-config"
+InitializeFppkg failed: Could not find a fpc executable in the PATH
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-iWTOTP" "-Pi386" "-Twin32"
+Hint: (lazarus) [RunTool] "C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe" "-va" "C:\Users\be_fr\ITHelper\build\lazarus-config\compilertest.pas" "-Pi386" "-Twin32", WorkDir="C:\Users\be_fr\ITHelper\build\lazarus-config\"
+Hint: [TPCTargetConfigCache.Update] has changed
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) [TBuildManager.SetBuildTarget] Old=i386-win32--win32 New=i386-win32--win32 Changed: OS/CPU=True LCL=False
+Hint: (lazarus) Build Project: nothing to do.
+Info: (lazarus) Execute Title="Compile Project, Target: C:\Users\be_fr\ITHelper\dist\i386-win32\fm_menu_tests.exe"
+Info: (lazarus) Working Directory="C:\Users\be_fr\ITHelper\tests\"
+Info: (lazarus) Executable="C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.exe"
+Info: (lazarus) Param[0]="-Twin32"
+Info: (lazarus) Param[1]="-Pi386"
+Info: (lazarus) Param[2]="-MObjFPC"
+Info: (lazarus) Param[3]="-Scghi"
+Info: (lazarus) Param[4]="-O1"
+Info: (lazarus) Param[5]="-Xs"
+Info: (lazarus) Param[6]="-l"
+Info: (lazarus) Param[7]="-vewnhibq"
+Info: (lazarus) Param[8]="-FuC:\Users\be_fr\ITHelper\tests\"
+Info: (lazarus) Param[9]="-FuC:\Users\be_fr\ITHelper\src"
+Info: (lazarus) Param[10]="-FuC:\Lazarus\lcl\units\i386-win32\win32"
+Info: (lazarus) Param[11]="-FuC:\Lazarus\lcl\units\i386-win32"
+Info: (lazarus) Param[12]="-FuC:\Lazarus\components\freetype\lib\i386-win32"
+Info: (lazarus) Param[13]="-FuC:\Lazarus\components\lazutils\lib\i386-win32"
+Info: (lazarus) Param[14]="-FuC:\Lazarus\packager\units\i386-win32"
+Info: (lazarus) Param[15]="-FUC:\Users\be_fr\ITHelper\build\i386-win32\fm_menu_tests\"
+Info: (lazarus) Param[16]="-FEC:\Users\be_fr\ITHelper\dist\i386-win32\"
+Info: (lazarus) Param[17]="-oC:\Users\be_fr\ITHelper\dist\i386-win32\fm_menu_tests.exe"
+Info: (lazarus) Param[18]="-dLCL"
+Info: (lazarus) Param[19]="-dLCLwin32"
+Info: (lazarus) Param[20]="-Xs"
+Info: (lazarus) Param[21]="fm_menu_tests.lpr"
+Info: (lazarus) Param[22]="-B"
+Hint: (11030) Start of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Hint: (11031) End of reading config file C:\Lazarus\fpc\3.2.2\bin\i386-win32\fpc.cfg
+Free Pascal Compiler version 3.2.2 [2026/06/06] for i386
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+(1002) Target OS: Win32 for i386
+(3104) Compiling fm_menu_tests.lpr
+(3104) Compiling C:\Users\be_fr\ITHelper\src\fm_menu.pas
+(3104) Compiling C:\Users\be_fr\ITHelper\src\fm_identity.pas
+C:\Users\be_fr\ITHelper\src\fm_menu.pas(12,24) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_menu.pas(13,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\src\fm_menu.pas(14,25) Hint: (5024) Parameter "Sender" not used
+C:\Users\be_fr\ITHelper\tests\fm_menu_tests.lpr(70,15) Warning: (5044) Symbol "MainFormOnTaskBar" is not portable
+(9022) Compiling resource C:\Users\be_fr\ITHelper\build\i386-win32\fm_menu_tests\fm_menu_tests.or
+(9015) Linking C:\Users\be_fr\ITHelper\dist\i386-win32\fm_menu_tests.exe
+(1008) 205 lines compiled, 0.6 sec, 1383616 bytes code, 113716 bytes data
+(1021) 1 warning(s) issued
+(1022) 5 hint(s) issued
+Info: (lazarus) [TCompiler.Compile] end
+Build pronta in dist/i386-win32. I test e la GUI vanno eseguiti separatamente.

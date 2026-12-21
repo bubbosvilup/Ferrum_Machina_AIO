@@ -1,0 +1,25 @@
+Ferrum Machina - distribuzione portable
+
+AVVIO
+- Da una cartella NTFS (disco locale o chiavetta NTFS): avviare FerrumMachina.exe.
+- Da una chiavetta exFAT/FAT32 (per esempio Ventoy): avviare FM_Avvia.cmd.
+  Gli script PowerShell estesi (Debloat, Allestimento, Radiografia...) richiedono NTFS:
+  FM_Avvia.cmd copia FM in C:\FM-Lavoro e lo avvia da li'. Se la chiavetta e' NTFS
+  avvia FM direttamente dalla chiavetta.
+
+FINE LAVORO (solo se si e' usato FM_Avvia.cmd su chiavetta exFAT/FAT32)
+- Chiudere le finestre PowerShell aperte da FM e poi FM.
+- Avviare FM_Chiudi.cmd DALLA CHIAVETTA: riporta sulla chiavetta lavorazioni, catalogo
+  e i report della Radiografia trovati sul Desktop (in Report\<nome PC>), poi cancella
+  C:\FM-Lavoro. Se la copia sulla chiavetta non riesce, C:\FM-Lavoro NON viene cancellata.
+- Con Ventoy: creare un file vuoto .ventoyignore nella cartella di FM per escluderla dal menu.
+
+CATALOGO
+Il catalogo iniziale e' vuoto. Nel menu aprire CATALOGO, scegliere Importa FMP e selezionare
+un pacchetto (per esempio da Pacchetti\Arsenal se presente). Leggere l'anteprima, gestire
+eventuali conflitti e confermare. L'importazione avviene offline e non esegue i comandi.
+Il catalogo resta nella cartella di FM: importarlo una volta sulla chiavetta basta per tutti i PC.
+
+Nel banco trascinare la barra orizzontale per dare piu' spazio alle liste.
+Pacchetti\FMP_FORMAT.md descrive il formato di scambio; Pacchetti\M07_R2.md i limiti
+degli script PowerShell estesi.

@@ -1,0 +1,34 @@
+# File temporanei, log e backup locali
+*.tmp
+*.temp
+*.log
+*.bak
+*.backup
+*.orig
+*.swp
+*~
+tmp/
+temp/
+logs/
+backup/
+backups/
+.DS_Store
+Thumbs.db
+
+# Lavorazioni
+[Ll]avorazioni/
+[Ll]avorazioni-*/
+
+# Credenziali e configurazioni locali
+.env
+.env.*
+credentials/
+secrets/
+*.pem
+*.key
+*.pfx
+*.p12
+.vscode/
+.idea/
+.vs/
+*.code-workspace

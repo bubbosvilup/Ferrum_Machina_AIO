@@ -1,0 +1,380 @@
+# FM Allestimento 1.2 - Windows PowerShell 5.1 - Windows 10/11
+# Installa i programmi di base sui PC nuovi tramite winget (Gestione pacchetti Windows).
+# Solo pacchetti dal catalogo ufficiale con ID esatto: nessuno script remoto viene scaricato o eseguito.
+# Chrome: se winget fallisce (tipico: hash dell'MSI di Google cambiato prima del catalogo), ripiego sull'MSI
+# Enterprise ufficiale di Google, installato solo se la firma Authenticode e' valida e intestata a Google LLC.
+$ErrorActionPreference = 'Stop'
+$FMVersion = '1.2.0'
+
+$FMGroups = [ordered]@{
+    'base'     = 'PREPARAZIONE BASE (preselezionata)'
+    'optional' = 'OPZIONALI'
+}
+
+# Due liste: Base (Presets = 'B', preselezionata) e Opzionali. User = si installa solo per l'utente corrente.
+# Acrobat Reader: solo l'installer offline ufficiale a 64 bit da winget (nessuna offerta aggiuntiva come
+# Photoshop Express o McAfee, presenti invece negli installer web di Adobe).
+$FMApps = @(
+    @{ Key = 'acrobat';     Name = 'Adobe Acrobat Reader (64 bit)';    Id = 'Adobe.Acrobat.Reader.64-bit';       Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = '7zip';        Name = '7-Zip';                            Id = '7zip.7zip';                         Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'chrome';      Name = 'Google Chrome';                    Id = 'Google.Chrome';                     Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'vcredist64';  Name = 'Visual C++ 2015-2022 (64 bit)';    Id = 'Microsoft.VCRedist.2015+.x64';      Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'vcredist86';  Name = 'Visual C++ 2015-2022 (32 bit)';    Id = 'Microsoft.VCRedist.2015+.x86';      Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'vlc';         Name = 'VLC media player';                 Id = 'VideoLAN.VLC';                      Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
+    @{ Key = 'libreoffice'; Name = 'LibreOffice';                      Id = 'TheDocumentFoundation.LibreOffice'; Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'firefox';     Name = 'Mozilla Firefox (italiano)';       Id = 'Mozilla.Firefox.it';                Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'brave';       Name = 'Brave';                            Id = 'Brave.Brave';                       Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'thunderbird'; Name = 'Mozilla Thunderbird (italiano)';   Id = 'Mozilla.Thunderbird.it';            Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'pdf24';       Name = 'PDF24 Creator';                    Id = 'geeksoftwareGmbH.PDF24Creator';     Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'notepadpp';   Name = 'Notepad++';                        Id = 'Notepad++.Notepad++';               Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'paintnet';    Name = 'Paint.NET';                        Id = 'dotPDN.PaintDotNet';                Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'irfanview';   Name = 'IrfanView';                        Id = 'IrfanSkiljan.IrfanView';            Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'teamviewer';  Name = 'TeamViewer';                       Id = 'TeamViewer.TeamViewer';             Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'zoom';        Name = 'Zoom Workplace';                   Id = 'Zoom.Zoom';                         Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'teams';       Name = 'Microsoft Teams';                  Id = 'Microsoft.Teams';                   Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'whatsapp';    Name = 'WhatsApp';                         Id = '9NKSQGP7F2NH';                      Source = 'msstore'; Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'telegram';    Name = 'Telegram Desktop';                 Id = 'Telegram.TelegramDesktop';          Source = 'winget';  Group = 'optional'; Presets = '';  User = $true }
+    @{ Key = 'dotnet8';     Name = '.NET Desktop Runtime 8';           Id = 'Microsoft.DotNet.DesktopRuntime.8'; Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'java';        Name = 'Java 8 (Oracle JRE)';              Id = 'Oracle.JavaRuntimeEnvironment';     Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'steam';       Name = 'Steam';                            Id = 'Valve.Steam';                       Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'epic';        Name = 'Epic Games Launcher';              Id = 'EpicGames.EpicGamesLauncher';       Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'gdrive';      Name = 'Google Drive';                     Id = 'Google.GoogleDrive';                Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'itunes';      Name = 'Apple iTunes';                     Id = 'Apple.iTunes';                      Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+    @{ Key = 'malwarebytes';Name = 'Malwarebytes';                     Id = 'Malwarebytes.Malwarebytes';         Source = 'winget';  Group = 'optional'; Presets = '';  User = $false }
+)
+# Ripiego diretto per i pacchetti che winget non riesce a installare: MSI ufficiale firmato dal produttore.
+$FMDirect = @{
+    'chrome' = @{
+        Url64  = 'https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi'
+        Url32  = 'https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise.msi'
+        Signer = 'Google LLC'
+    }
+}
+$FMAppInstallerFamily = 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe'
+$FMAppInstallerStore = 'ms-windows-store://pdp/?productid=9NBLGGH4NNS1'
+
+# Codici di uscita di winget (AppInstallerErrors.h).
+$FMWingetCodes = @{
+    0           = @('Installato', '')
+    -1978335189 = @('Gia presente', 'nessun aggiornamento applicabile')            # 0x8A15002B
+    -1978335135 = @('Gia presente', '')                                            # 0x8A150061
+    -1978334963 = @('Gia presente', '')                                            # 0x8A15010D
+    -1978334967 = @('Installato', 'riavvio necessario per completare')             # 0x8A150109
+    -1978334966 = @('Errore', 'serve un riavvio prima di installare')              # 0x8A15010A
+    -1978334965 = @('Installato', 'il programma di installazione ha avviato il riavvio') # 0x8A15010B
+    -1978335212 = @('Errore', 'pacchetto non trovato nel catalogo')                # 0x8A150014
+    -1978335216 = @('Errore', 'nessun installer adatto a questo PC')               # 0x8A150010
+    -1978335215 = @('Errore', 'hash dell''installer diverso dal catalogo winget')    # 0x8A150011
+    -1978335224 = @('Errore', 'download non riuscito')                             # 0x8A150008
+    -1978334969 = @('Errore', 'manca la connessione di rete')                      # 0x8A150107
+    -1978334971 = @('Errore', 'disco pieno')                                       # 0x8A150105
+    -1978334975 = @('Errore', 'programma in uso: chiuderlo e riprovare')           # 0x8A150101
+    -1978334974 = @('Errore', 'altra installazione in corso')                      # 0x8A150102
+    -1978334973 = @('Errore', 'file in uso: chiudere il programma e riprovare')    # 0x8A150103
+    -1978334972 = @('Errore', 'dipendenza mancante')                               # 0x8A150104
+    -1978334964 = @('Errore', 'annullato dall''utente')                            # 0x8A15010C
+    -1978334962 = @('Errore', 'presente una versione piu recente')                 # 0x8A15010E
+    -1978334961 = @('Errore', 'bloccato dai criteri del PC')                       # 0x8A15010F
+    -1978334957 = @('Errore', 'sistema non supportato dal programma')              # 0x8A150113
+    -1978335167 = @('Errore', 'condizioni del pacchetto non accettate')            # 0x8A150041
+    -1978335162 = @('Errore', 'condizioni dell''origine non accettate')            # 0x8A150046
+}
+$FMRetryCodes = @(-1978334974, -1978334975)
+
+function Get-FMOutcome([int]$Code) {
+    if ($FMWingetCodes.ContainsKey($Code)) {
+        $o = $FMWingetCodes[$Code]
+        return [pscustomobject]@{ Outcome = $o[0]; Note = $o[1]; Reboot = ($Code -eq -1978334967 -or $Code -eq -1978334965 -or $Code -eq -1978334966) }
+    }
+    if ($Code -eq 3010) { return [pscustomobject]@{ Outcome = 'Installato'; Note = 'riavvio necessario'; Reboot = $true } }
+    if ($Code -eq 1603) { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'errore del programma di installazione (1603)'; Reboot = $false } }
+    $txt = if ($Code -lt 0) { 'codice 0x{0:X8}' -f $Code } else { 'codice {0}' -f $Code }
+    return [pscustomobject]@{ Outcome = 'Errore'; Note = $txt; Reboot = $false }
+}
+
+function Get-FMWingetVersion([string]$Text) {
+    if ($Text -match 'v?(\d+)\.(\d+)(?:\.(\d+))?') {
+        $build = if ($Matches[3]) { [int]$Matches[3] } else { 0 }
+        return New-Object Version ([int]$Matches[1]), ([int]$Matches[2]), $build
+    }
+    return $null
+}
+
+function Get-FMWingetVersionText([string]$Winget) {
+    try { return ([string](& $Winget --version 2>$null | Out-String)).Trim() } catch { return '' }
+}
+
+function Find-FMWinget {
+    $cmd = Get-Command 'winget.exe' -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cmd) { return $cmd.Source }
+    $alias = $env:LOCALAPPDATA + '\Microsoft\WindowsApps\winget.exe'
+    if ($env:LOCALAPPDATA -and (Test-Path -LiteralPath $alias)) { return $alias }
+    $root = $env:ProgramFiles + '\WindowsApps'
+    $found = @(Get-ChildItem -LiteralPath $root -Directory -Filter ($FMAppInstallerFamily.Replace('_8wekyb3d8bbwe', '_*__8wekyb3d8bbwe')) -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path -LiteralPath ($_.FullName + '\winget.exe') } |
+        Sort-Object { $v = Get-FMWingetVersion ($_.Name -split '_')[1]; if ($v) { $v } else { New-Object Version 0, 0 } } -Descending)
+    if ($found.Count) { return $found[0].FullName + '\winget.exe' }
+    return $null
+}
+
+function Get-FMWinget {
+    $path = Find-FMWinget
+    if (-not $path) {
+        Write-Host 'winget non trovato: provo a registrare App Installer (succede spesso al primo avvio di Windows)...' -ForegroundColor Yellow
+        try { Add-AppxPackage -RegisterByFamilyName -MainPackage $FMAppInstallerFamily -ErrorAction Stop } catch { Write-Host ('Registrazione non riuscita: ' + $_.Exception.Message) -ForegroundColor Yellow }
+        $path = Find-FMWinget
+    }
+    return $path
+}
+
+function Test-FMInternet {
+    foreach ($h in @('cdn.winget.microsoft.com', 'www.microsoft.com')) {
+        try { if (@([System.Net.Dns]::GetHostAddresses($h)).Count) { return $true } } catch { $null = $_ }
+    }
+    return $false
+}
+
+function Invoke-FMWinget([string]$Winget, [string[]]$Arguments) {
+    $p = Start-Process -FilePath $Winget -ArgumentList $Arguments -NoNewWindow -PassThru
+    $null = $p.Handle   # PowerShell 5.1: senza handle in cache ExitCode puo' risultare vuoto
+    $p.WaitForExit()
+    if ($null -eq $p.ExitCode) { return -1 }
+    return [int]$p.ExitCode
+}
+
+function Get-FMInstalledIds([string]$Winget, [string[]]$Common) {
+    $ids = @{}
+    $file = Join-Path $env:TEMP ('fm-allestimento-' + [guid]::NewGuid().ToString('N') + '.json')
+    try {
+        $code = Invoke-FMWinget $Winget (@('export', '-o', ('"' + $file + '"'), '--accept-source-agreements') + $Common)
+        if (Test-Path -LiteralPath $file) {
+            $doc = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+            foreach ($src in @($doc.Sources)) {
+                foreach ($pkg in @($src.Packages)) { if ($pkg.PackageIdentifier) { $ids[[string]$pkg.PackageIdentifier] = $true } }
+            }
+        } elseif ($code -ne 0) { Write-Host ('Elenco dei programmi installati non disponibile ({0:X8}).' -f $code) -ForegroundColor Yellow }
+    } catch {
+        Write-Host ('Elenco dei programmi installati non disponibile: ' + $_.Exception.Message) -ForegroundColor Yellow
+    } finally {
+        Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
+    }
+    return $ids
+}
+
+function New-FMItems([hashtable]$Installed) {
+    $items = New-Object 'System.Collections.Generic.List[object]'
+    foreach ($g in $FMGroups.Keys) {
+        foreach ($a in @($FMApps | Where-Object { $_.Group -eq $g })) {
+            $items.Add([pscustomobject]@{
+                Key = $a.Key; Name = $a.Name; Id = $a.Id; Source = $a.Source; Group = $a.Group; Presets = $a.Presets; User = [bool]$a.User
+                Installed = $Installed.ContainsKey($a.Id); Selected = $false
+            })
+        }
+    }
+    return $items.ToArray()
+}
+
+function Set-FMPreset([object[]]$Items, [string]$Preset) {
+    foreach ($i in $Items) { $i.Selected = (-not $i.Installed) -and $i.Presets.Contains($Preset) }
+}
+
+function ConvertFrom-FMSelection([string]$Text, [int]$Max) {
+    $out = New-Object 'System.Collections.Generic.List[int]'
+    foreach ($part in ($Text -split ',')) {
+        $t = $part.Trim()
+        if ($t -match '^(\d+)\s*-\s*(\d+)$') {
+            $a = [int]$Matches[1]; $b = [int]$Matches[2]
+            if ($a -lt 1 -or $b -gt $Max -or $a -gt $b) { return $null }
+            for ($i = $a; $i -le $b; $i++) { $out.Add($i - 1) }
+        } elseif ($t -match '^\d+$') {
+            $i = [int]$t
+            if ($i -lt 1 -or $i -gt $Max) { return $null }
+            $out.Add($i - 1)
+        } else { return $null }
+    }
+    return @($out | Select-Object -Unique)
+}
+
+function Show-FMList([object[]]$Items, [bool]$Upgrade) {
+    $last = ''
+    for ($i = 0; $i -lt $Items.Count; $i++) {
+        $c = $Items[$i]
+        if ($c.Group -ne $last) { $last = $c.Group; Write-Host ''; Write-Host ('== {0} ==' -f $FMGroups[$c.Group]) -ForegroundColor Cyan }
+        $mark = if ($c.Selected) { 'X' } else { ' ' }
+        $notes = @()
+        if ($c.Installed) { $notes += 'gia presente' }
+        if ($c.User) { $notes += 'solo utente corrente' }
+        if ($c.Source -eq 'msstore') { $notes += 'Microsoft Store' }
+        $tail = if ($notes.Count) { '  (' + ($notes -join ', ') + ')' } else { '' }
+        $color = if ($c.Selected) { 'Green' } elseif ($c.Installed) { 'DarkGray' } else { 'Gray' }
+        Write-Host ('{0,3}. [{1}] {2}{3}' -f ($i + 1), $mark, $c.Name, $tail) -ForegroundColor $color
+    }
+    Write-Host ''
+    $sel = @($Items | Where-Object { $_.Selected }).Count
+    $up = if ($Upgrade) { 'SI' } else { 'no' }
+    Write-Host ('Selezionati: {0}   Aggiorna anche i programmi gia presenti: {1}' -f $sel, $up) -ForegroundColor Cyan
+    Write-Host 'Comandi: numeri o intervalli (es. 1,4,7-9) per selezionare/deselezionare' -ForegroundColor DarkCyan
+    Write-Host '         B = torna alla preparazione base   N = nessuno' -ForegroundColor DarkCyan
+    Write-Host '         A = attiva/disattiva aggiornamento dei programmi gia presenti' -ForegroundColor DarkCyan
+    Write-Host '         I = installa   Q = esci senza installare' -ForegroundColor DarkCyan
+}
+
+function Get-FMMsiOutcome([int]$Code) {
+    switch ($Code) {
+        0       { return [pscustomobject]@{ Outcome = 'Installato'; Note = ''; Reboot = $false } }
+        1641    { return [pscustomobject]@{ Outcome = 'Installato'; Note = 'il programma di installazione ha avviato il riavvio'; Reboot = $true } }
+        3010    { return [pscustomobject]@{ Outcome = 'Installato'; Note = 'riavvio necessario'; Reboot = $true } }
+        1638    { return [pscustomobject]@{ Outcome = 'Gia presente'; Note = 'altra versione gia installata'; Reboot = $false } }
+        1618    { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'altra installazione in corso (1618)'; Reboot = $false } }
+        1602    { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'annullato (1602)'; Reboot = $false } }
+        default { return [pscustomobject]@{ Outcome = 'Errore'; Note = ('errore msiexec {0}' -f $Code); Reboot = $false } }
+    }
+}
+
+function Save-FMDownload([string]$Url, [string]$Path) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $old = $ProgressPreference; $ProgressPreference = 'SilentlyContinue'   # PS 5.1: la barra rallenta molto il download
+    try { Invoke-WebRequest -Uri $Url -OutFile $Path -UseBasicParsing } finally { $ProgressPreference = $old }
+}
+
+function Test-FMSigner([string]$Path, [string]$Signer) {
+    $sig = Get-AuthenticodeSignature -LiteralPath $Path
+    if ($sig.Status -ne 'Valid' -or -not $sig.SignerCertificate) { return $false }
+    return ($sig.SignerCertificate.Subject -match ('(^|,\s*)O="?' + [regex]::Escape($Signer) + '"?(,|$)'))
+}
+
+function Invoke-FMMsi([string]$Path) {
+    $p = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + $Path + '"'), '/qn', '/norestart') -PassThru
+    $null = $p.Handle
+    $p.WaitForExit()
+    if ($null -eq $p.ExitCode) { return -1 }
+    return [int]$p.ExitCode
+}
+
+function Install-FMDirect([object]$Item) {
+    $d = $FMDirect[$Item.Key]
+    $url = if ([Environment]::Is64BitOperatingSystem) { $d.Url64 } else { $d.Url32 }
+    $file = Join-Path $env:TEMP ('fm-allestimento-' + $Item.Key + '-' + [guid]::NewGuid().ToString('N') + '.msi')
+    try {
+        try { Save-FMDownload $url $file } catch { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'download MSI non riuscito: ' + $_.Exception.Message; Reboot = $false; Code = $null } }
+        if (-not (Test-FMSigner $file $d.Signer)) { return [pscustomobject]@{ Outcome = 'Errore'; Note = 'MSI scartato: firma non valida o non di ' + $d.Signer; Reboot = $false; Code = $null } }
+        $code = Invoke-FMMsi $file
+        $o = Get-FMMsiOutcome $code
+        return [pscustomobject]@{ Outcome = $o.Outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code }
+    } finally { Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue }
+}
+
+function Install-FMItem([string]$Winget, [object]$Item, [string[]]$Common) {
+    $args1 = @('install', '--id', $Item.Id, '--exact', '--source', $Item.Source, '--silent',
+        '--accept-package-agreements', '--accept-source-agreements') + $Common
+    for ($try = 1; $try -le 2; $try++) {
+        $code = Invoke-FMWinget $Winget $args1
+        if ($try -eq 1 -and $FMRetryCodes -contains $code) {
+            Write-Host '    Installazione occupata: nuovo tentativo tra 30 secondi...' -ForegroundColor Yellow
+            Start-Sleep -Seconds 30
+            continue
+        }
+        break
+    }
+    $o = Get-FMOutcome $code
+    if ($o.Outcome -eq 'Errore' -and $FMDirect.ContainsKey($Item.Key)) {
+        Write-Host ('    winget non riuscito ({0}): provo il pacchetto MSI ufficiale firmato...' -f $o.Note) -ForegroundColor Yellow
+        $r = Install-FMDirect $Item
+        $note = 'MSI ufficiale' + $(if ($r.Note) { ': ' + $r.Note } else { '' }) + ' (winget: ' + $o.Note + ')'
+        return [pscustomobject]@{ Name = $Item.Name; Outcome = $r.Outcome; Note = $note; Reboot = $r.Reboot; Code = $r.Code }
+    }
+    return [pscustomobject]@{ Name = $Item.Name; Outcome = $o.Outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code }
+}
+
+function Test-FMHost {
+    if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { Write-Warning 'Avviare come amministratore.'; return $false }
+    if ($PSVersionTable.PSVersion.Major -lt 5 -or $PSVersionTable.PSEdition -eq 'Core') { Write-Warning 'Serve Windows PowerShell 5.1.'; return $false }
+    return $true
+}
+
+function Invoke-FMAllestimento {
+    Write-Host ('FM ALLESTIMENTO {0} - programmi di base per PC nuovi (winget)' -f $FMVersion) -ForegroundColor Cyan
+    Write-Host ('Utente corrente: ' + [Environment]::UserDomainName + '\' + [Environment]::UserName)
+    if (-not (Test-FMHost)) { return }
+    if (-not (Test-FMInternet)) { Write-Warning 'Nessuna connessione a Internet: collegare il PC e rilanciare.'; return }
+
+    $winget = Get-FMWinget
+    if (-not $winget) {
+        Write-Warning 'winget (App Installer) non disponibile.'
+        Write-Host 'Aprire il Microsoft Store, aggiornare "Programma di installazione app" e rilanciare l''Allestimento.'
+        Write-Host 'Su un PC appena acceso puo bastare attendere qualche minuto che lo Store completi gli aggiornamenti.'
+        if ((Read-Host 'Aprire ora la pagina dello Store? (S/N)') -match '^[sS]') { Start-Process $FMAppInstallerStore }
+        return
+    }
+    $verText = Get-FMWingetVersionText $winget
+    $ver = Get-FMWingetVersion $verText
+    Write-Host ('winget: {0} ({1})' -f $verText, $winget)
+    $common = @()
+    if ($ver -and $ver -ge (New-Object Version 1, 4, 0)) { $common += '--disable-interactivity' }
+    if (-not $ver -or $ver -lt (New-Object Version 1, 6, 0)) {
+        Write-Host 'Versione di winget datata: se le installazioni falliscono, aggiornare "Programma di installazione app" dal Microsoft Store.' -ForegroundColor Yellow
+    }
+
+    Write-Host 'Aggiorno il catalogo e controllo i programmi gia installati...'
+    [void](Invoke-FMWinget $winget (@('source', 'update') + @($common | Where-Object { $_ -ne '--disable-interactivity' })))
+    $items = New-FMItems (Get-FMInstalledIds $winget $common)
+    Set-FMPreset $items 'B'
+    $upgrade = $false
+
+    while ($true) {
+        Show-FMList $items $upgrade
+        $in = ([string](Read-Host 'Scelta')).Trim()
+        $u = $in.ToUpperInvariant()
+        if ($u -eq 'B') { Set-FMPreset $items 'B'; Write-Host 'Preparazione base selezionata.' -ForegroundColor Green; continue }
+        if ($u -eq 'N') { foreach ($i in $items) { $i.Selected = $false }; continue }
+        if ($u -eq 'A') { $upgrade = -not $upgrade; continue }
+        if ($u -eq 'Q') { Write-Host 'Nessuna installazione eseguita.'; return }
+        if ($u -ne 'I') {
+            $idx = if ($in) { ConvertFrom-FMSelection $in $items.Count } else { $null }
+            if ($null -eq $idx) { Write-Host 'Scelta non valida.' -ForegroundColor Red; continue }
+            foreach ($k in $idx) { $items[$k].Selected = -not $items[$k].Selected }
+            continue
+        }
+        $selected = @($items | Where-Object { $_.Selected })
+        if (-not $selected.Count -and -not $upgrade) { Write-Host 'Nessun programma selezionato.' -ForegroundColor Yellow; continue }
+        Write-Host ''
+        foreach ($s in $selected) { Write-Host ('  - ' + $s.Name) }
+        if ($upgrade) { Write-Host '  - aggiornamento dei programmi gia presenti (winget upgrade --all)' }
+        if (@($selected | Where-Object { $_.User }).Count) { Write-Host ('I programmi "solo utente corrente" verranno installati per ' + $env:USERNAME + '.') -ForegroundColor Yellow }
+        if ((Read-Host 'Confermare l''installazione (S/N)') -match '^[sS]') { break }
+    }
+
+    $results = New-Object 'System.Collections.Generic.List[object]'
+    $n = 0
+    foreach ($s in $selected) {
+        $n++
+        Write-Host ("`n[{0}/{1}] {2}" -f $n, $selected.Count, $s.Name) -ForegroundColor Cyan
+        try { $r = Install-FMItem $winget $s $common } catch { $r = [pscustomobject]@{ Name = $s.Name; Outcome = 'Errore'; Note = $_.Exception.Message; Reboot = $false; Code = $null } }
+        $color = if ($r.Outcome -eq 'Installato') { 'Green' } elseif ($r.Outcome -eq 'Errore') { 'Red' } else { 'Yellow' }
+        Write-Host ('    {0} {1}' -f $r.Outcome, $r.Note) -ForegroundColor $color
+        $results.Add($r)
+    }
+    if ($upgrade) {
+        Write-Host "`nAggiornamento dei programmi gia presenti..." -ForegroundColor Cyan
+        $code = Invoke-FMWinget $winget (@('upgrade', '--all', '--silent', '--accept-package-agreements', '--accept-source-agreements') + $common)
+        $o = Get-FMOutcome $code
+        if ($o.Outcome -eq 'Gia presente') { $o = [pscustomobject]@{ Outcome = 'Installato'; Note = 'tutto gia aggiornato'; Reboot = $false } }
+        $outcome = if ($o.Outcome -eq 'Installato') { 'Aggiornato' } else { $o.Outcome }
+        $results.Add([pscustomobject]@{ Name = 'Aggiornamento programmi presenti'; Outcome = $outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code })
+    }
+
+    $script:FMResults = $results.ToArray()
+    Write-Host "`n========== RIEPILOGO ==========" -ForegroundColor Cyan
+    foreach ($r in $results) {
+        $color = if ($r.Outcome -eq 'Installato' -or $r.Outcome -eq 'Aggiornato') { 'Green' } elseif ($r.Outcome -eq 'Errore') { 'Red' } else { 'Yellow' }
+        Write-Host ('{0,-13} {1} {2}' -f $r.Outcome, $r.Name, $r.Note) -ForegroundColor $color
+    }
+    $ok = @($results | Where-Object { $_.Outcome -ne 'Errore' }).Count
+    Write-Host ('Completati {0} su {1}.' -f $ok, $results.Count)
+    $failed = @($results | Where-Object { $_.Outcome -eq 'Errore' })
+    if ($failed.Count) { Write-Host 'Per gli errori: verificare la connessione e rilanciare l''Allestimento; i programmi gia installati vengono saltati.' -ForegroundColor Yellow }
+    if (@($results | Where-Object { $_.Reboot }).Count) { Write-Warning 'Alcune installazioni richiedono il riavvio del PC.' }
+    Write-Host 'Gli esiti non vengono trasferiti automaticamente a FM: riportarli nella lavorazione se necessario.'
+}
+
+Invoke-FMAllestimento

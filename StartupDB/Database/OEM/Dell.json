@@ -1,0 +1,400 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "dell.datasafe",
+      "name": "Dell DataSafe Local Backup / Backup and Recovery",
+      "vendor": "Dell / SoftThinks",
+      "category": "oem",
+      "safe": true,
+      "reason": "Vecchio software di backup Dell con promemoria all'avvio.",
+      "warning": "Se il cliente usa davvero questi backup, lasciarlo.",
+      "match": {
+        "exe_names": [
+          "DataSafeOnline.exe",
+          "DellDataSafeTray.exe",
+          "DBRMTray.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.dell.com/community/Productivity-Software/SOLVED-How-to-disable-Dell-Datasafe-Local-Backup/m-p/4187444",
+        "https://www.dell.com/support/kbdoc/en-us/000122786"
+      ]
+    },
+    {
+      "id": "dell.peripheral-manager",
+      "name": "Dell Peripheral Manager / Display Manager",
+      "vendor": "Dell",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Tasti di mouse e tastiere Dell e disposizione delle finestre sui monitor Dell.",
+      "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
+      "match": {
+        "exe_names": [
+          "DPM.exe",
+          "DDM.exe"
+        ],
+        "path_hints": [
+          "\\Dell\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786"
+      ]
+    },
+    {
+      "id": "dell.quickset",
+      "name": "Dell QuickSet / Feature Enhancement Pack",
+      "vendor": "Dell",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti funzione, luminosita' e retroilluminazione della tastiera Dell.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "QuickSet.exe",
+          "DellFEP.exe",
+          "quickset64.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "QuickSet",
+          "Dell Feature Enhancement Pack"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://dell.com/support/contents/en-us/videos/videoplayer/how-to-improve-system-performance-with-msconfig/6079781017001",
+        "https://www.dell.com/support/kbdoc/en-us/000122786"
+      ]
+    },
+    {
+      "id": "dell.support-center",
+      "name": "Dell Support Center (vecchio)",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Vecchio centro assistenza Dell.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "dsca.exe",
+          "DellSupportCenter.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "DellSupportCenter"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.dell.com/community/Windows-General/Dell-Support-Dell-Support-Center-Startup-Removal/td-p/2785944",
+        "https://www.dell.com/support/kbdoc/en-us/000122786"
+      ]
+    },
+    {
+      "id": "dell.supportassist-desktop",
+      "name": "Dell SupportAssist (icona)",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Icona di notifica di Dell SupportAssist. Le scansioni pianificate sono eseguite dal suo servizio.",
+      "warning": "Gli avvisi di SupportAssist compaiono solo aprendo l'app.",
+      "match": {
+        "exe_names": [
+          "SupportAssistAgent.exe",
+          "DellSupportAssistRemedation.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "oem.dell.alienware",
+      "name": "Alienware Command Center",
+      "vendor": "Dell",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Gestione illuminazione, ventole e profili su Alienware/G-series.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.AlienwareCommandCenter"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.commandupdate",
+      "name": "Dell Command | Update",
+      "vendor": "Dell",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Utile per mantenere aggiornati driver e BIOS: di norma conservarlo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.DellCommandUpdate"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.digitaldelivery",
+      "name": "Dell Digital Delivery",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Se il cliente ha acquistato software insieme al PC (es. Office, antivirus), potrebbe servire per scaricarlo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.DellDigitalDelivery",
+          "DellInc.AlienwareDigitalDelivery"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.helpsupport",
+      "name": "Dell Help & Support / MyDell",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.DellHelpSupport",
+          "DellInc.MyDell"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.mobileconnect",
+      "name": "Dell Mobile Connect",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.DellMobileConnect"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.optimizer",
+      "name": "Dell Optimizer",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce profili di energia adattivi e audio intelligente su alcuni modelli: lasciarlo se il cliente usa queste funzioni.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.DellOptimizer"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.portraitdisplays-color",
+      "name": "PremierColor / CinemaColor for Dell",
+      "vendor": "Dell",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Si perdono le modalità colore Dell; lo schermo continua a funzionare.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "PortraitDisplays.DellPremierColor",
+          "PortraitDisplays.DellCinemaColor"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.powermanager",
+      "name": "Dell Power Manager",
+      "vendor": "Dell",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Gestione profili termici e carica batteria.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.DellPowerManager"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.supportassist",
+      "name": "Dell SupportAssist",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Sulla disinstallazione (BloatDB): Fornisce aggiornamenti driver/BIOS Dell e diagnostica: rimuovere solo se gli aggiornamenti sono gestiti in altro modo. Rimuovere anche i plugin collegati.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "DellInc.DellSupportAssistforPCs",
+          "Dell.SupportAssistforPCs"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.touchpadassistant",
+      "name": "Dell Touchpad Assistant",
+      "vendor": "Dell",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Le impostazioni base del touchpad restano nelle Impostazioni di Windows.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "C1E561A0.DellTouchpadAssistant"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.dell.waves",
+      "name": "Waves MaxxAudio Pro for Dell",
+      "vendor": "Dell",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Gestione audio (equalizzatore, rilevamento cuffie) su molti Dell: rimuoverla puo' peggiorare l'audio.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "WavesAudio.MaxxAudioProforDell2019",
+          "WavesAudio.MaxxAudioProforDell2020"
+        ]
+      },
+      "sources": [
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    }
+  ]
+}

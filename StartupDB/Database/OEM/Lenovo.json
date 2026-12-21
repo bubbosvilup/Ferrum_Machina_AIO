@@ -1,0 +1,430 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "lenovo.hotkeys-desktop",
+      "name": "Lenovo Hotkeys / Energy Management (vecchi modelli)",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti funzione e gestione energia dei vecchi portatili Lenovo.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "EnergyUtility.exe",
+          "LenovoUtility.exe",
+          "shtctky.exe",
+          "tphkload.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LenovoUtility",
+          "EnergyUtility"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://www.minitool.com/news/lenovo-utility.html"
+      ]
+    },
+    {
+      "id": "lenovo.legion-zone",
+      "name": "Lenovo Legion Zone / Legion Space",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Modalita' prestazioni, ventole e illuminazione dei PC Legion.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "LegionZone.exe",
+          "LegionSpace.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E0469640.LegionZone"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "lenovo.now",
+      "name": "Lenovo Now / Lenovo Welcome",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Schermate promozionali e di benvenuto Lenovo.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "LenovoNow.exe",
+          "LenovoWelcome.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Lenovo Now"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "lenovo.onekey",
+      "name": "Lenovo OneKey Optimizer / PC Manager",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "'Ottimizzatore' Lenovo con notifiche e promozioni.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "OneKeyOptimizer.exe",
+          "LenovoPcManager.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "OneKey Optimizer"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://slightfuture.com/review/lenovo-onekey-optimizer/",
+        "https://support.lenovo.com/lc/sk/solutions/ht508689"
+      ]
+    },
+    {
+      "id": "oem.lenovo.camerasettings",
+      "name": "Lenovo Camera Settings",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Impostazioni webcam (su alcuni modelli serve per la privacy shutter).",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E046963F.cameraSettings"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.displaycontrolcenter",
+      "name": "Lenovo Display Control Center",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Superflua senza monitor Lenovo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E046963F.LenovoDisplayControlCenter"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.glance",
+      "name": "Glance by Mirametrix",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "MirametrixInc.GlancebyMirametrix"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.id",
+      "name": "Lenovo ID / Lenovo Settings (vecchie app)",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "LenovoCorporation.LenovoID",
+          "LenovoCorporation.LenovoSettings",
+          "E046963F.LenovoSettingsforEnterprise"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.pensettings",
+      "name": "Lenovo Pen Settings",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Senza l'app si perdono pulsanti e sensibilità personalizzati della penna.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "WacomTechnologyCorp.157535B83C264"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.smartappearance",
+      "name": "Lenovo Smart Appearance",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Effetti per la webcam.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E0469640.SmartAppearance"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.smartcommunication",
+      "name": "Lenovo Smart Communication",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Cancellazione rumore del microfono.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E0469640.LenovoSmartCommunication"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.smartmeetings",
+      "name": "Lenovo Smart Meetings / AI Meeting Manager",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Utility del produttore (assistenza, registrazione, offerte, notifiche). Resta installata e si apre dal menu Start quando serve.",
+      "warning": "Effetti per videochiamate: verificare che il cliente non li usi.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E046963F.AIMeetingManager"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.smartnoise",
+      "name": "Lenovo Smart Noise Cancellation / Fortemedia / Elevoc",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. Sulla disinstallazione (BloatDB): Gestione microfono e cancellazione rumore: rimuoverla puo' peggiorare l'audio in chiamata.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "4505Fortemedia.FMAPOControl2",
+          "ElevocTechnologyCo.Ltd.SmartMicrophoneSettings"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.trackpoint",
+      "name": "TrackPoint Quick Menu",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E0469640.TrackPointQuickMenu"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.utility",
+      "name": "Lenovo Utility / Hotkeys",
+      "vendor": "Lenovo",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Utility del produttore legata all'hardware del PC.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare. ATTENZIONE: gestisce tasti funzione e notifiche OSD su molti Lenovo.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E0469640.LenovoUtility"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "oem.lenovo.vantage",
+      "name": "Lenovo Vantage",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Centro aggiornamenti e impostazioni Lenovo. Le impostazioni scelte (es. carica conservativa) restano attive anche a Vantage chiuso.",
+      "warning": "Gli avvisi di aggiornamento driver e BIOS compaiono solo aprendo Vantage.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "E046963F.LenovoCompanion",
+          "LenovoCompanyLimited.LenovoVantageService"
+        ]
+      },
+      "sources": [
+        "https://support.lenovo.com/lc/sk/solutions/ht508689",
+        "https://windowsreport.com/lenovo-vantage-keeps-popping-up/",
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    }
+  ]
+}

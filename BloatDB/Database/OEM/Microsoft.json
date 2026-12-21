@@ -1,0 +1,38 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "surface.app",
+      "name": "Surface (app)",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "Microsoft.SurfaceApp",
+          "Microsoft.SurfaceHub"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "App Surface per penna, batteria e aggiornamenti.",
+      "warning": "Necessaria per configurare la Surface Pen e le periferiche Surface.",
+      "sources": [
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://apps.microsoft.com/detail/9wzdncrfjb8p",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9WZDNCRFJB8P"
+      ]
+    }
+  ]
+}

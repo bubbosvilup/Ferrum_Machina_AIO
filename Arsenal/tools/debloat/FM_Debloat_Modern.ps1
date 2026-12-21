@@ -1,0 +1,684 @@
+# FM Debloat Modern 3.1 - Windows PowerShell 5.1 - Windows 10/11
+# Mostra solo il software riconosciuto da BloatDB; il tecnico sceglie e conferma.
+# Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
+$ErrorActionPreference = 'Stop'
+$FMVersion = '3.1.1'
+$FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/Ferrum_Machina_AIO/main/BloatDB/database.json'
+$FMDbMaxBytes = 4194304
+$FMEmbeddedDb = '__FM_EMBEDDED_DB__'
+
+$FMCategories = @{
+    'promotion'           = 'Promozionale'
+    'optional_app'        = 'App opzionale'
+    'oem_utility'         = 'Utility produttore'
+    'security_trial'      = 'Antivirus/sicurezza in prova'
+    'windows_integration' = 'Integrazione Windows'
+    'hardware_utility'    = 'Funzioni hardware'
+}
+$FMCategoryOrder = @('promotion','optional_app','oem_utility','security_trial','windows_integration','hardware_utility')
+
+# --- Protezioni locali: prevalgono sempre sul database -------------------------------------
+$FMProtectedAppx = '(?i)^(Microsoft\.(WindowsStore|StorePurchaseApp|DesktopAppInstaller|SecHealthUI|AAD\.BrokerPlugin|AccountsControl|VCLibs.*|NET\.Native.*|UI\.Xaml.*|WindowsAppRuntime.*|Services\.Store.*|Win32WebViewHost|LockApp|WindowsTerminal|MicrosoftEdge.*|Edge|Edge\.Stable|WebMediaExtensions|WebpImageExtension|HEIFImageExtension|HEVCVideoExtension|VP9VideoExtensions|AV1VideoExtension|RawImageExtension|MPEG2VideoExtension|AVCEncoderVideoExtension|DolbyAudioExtensions|XboxIdentityProvider|Xbox\.TCUI|XboxGameCallableUI|GamingServices|WidgetsPlatformRuntime|Advertising\.Xaml|BioEnrollment|CredDialogHost|ECApp|AsyncTextService|Paint|WindowsNotepad|WindowsCalculator|WindowsCamera|ScreenSketch|Windows\.Photos|LanguageExperiencePack.*|ApplicationCompatibilityEnhancements|Winget\.Source|CompanyPortal|OneDriveSync|SecureAssessmentBrowser|Windows\.(ShellExperienceHost|StartMenuExperienceHost|CloudExperienceHost|Search|SecureAssessmentBrowser|OOBE.*|Apprep\.ChxApp|AssignedAccessLockApp|CapturePicker|NarratorQuickStart|ParentalControls|PeopleExperienceHost|PinningConfirmationDialog|XGpuEjectDialog|CallingShellApp|PrintQueueActionCenter|ContentDeliveryManager|SecHealthUI|Cortana|AugLoop\.CBS|StartMenuExperienceHost))|MicrosoftWindows\.(Client\.(CBS|Core|LKG|FileExp|OOBE|AIX|Photon|CoreAI)|UndockedDevKit|LKG\..*)|windows\.immersivecontrolpanel|Windows\.PrintDialog|Windows\.CBSPreview|NcsiUwpApp|InputApp|MicrosoftCorporationII\.WindowsSubsystemForLinux|CanonicalGroupLimited\..*|1527c705-839a-4832-9118-54d4Bd6a0c89|c5e2524a-ea46-4f67-841f-6a9465d9d515|E2A4F912-2574-4A75-9BB0-0D023378592B|F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE)$'
+$FMProtectedDesktop = '(?i)(\bdrivers?\b(?!\s*(booster|support|updater|easy|genius|max|reviver|talent|whiz|tonic|fix|detective))|firmware|\bbios\b|uefi|chipset|redistributable|\bruntime\b|webview|\.net\b|\bdefender\b|security health|update health|windows update|\bKB[0-9]{6,}\b|management engine|rapid storage|serial io|thunderbolt|bluetooth|wireless|wi-?fi|ethernet|precision touchpad|synaptics|sure start|sure click|system control interface|system interface foundation|recovery)'
+$FMOemPublisher = '(?i)^(HP|HP Inc\.?|Hewlett-Packard.*|Dell.*|Lenovo.*|ASUSTeK.*|ASUS|Acer.*|Micro-Star.*|MSI|Samsung.*|LG Electronics.*|TOSHIBA.*|Toshiba.*|Dynabook.*|FUJITSU.*|Fujitsu.*|Huawei.*|HUAWEI.*|McAfee.*|NortonLifeLock.*|Gen Digital.*|WildTangent.*|CyberLink.*|Razer.*|GIGA-BYTE.*|GIGABYTE.*|Gigabyte.*|MEDION.*|Medion.*|Xiaomi.*|Honor Device.*)$'
+$FMOemAppx = '(?i)^(AD2F1837|B9ECED6F|E046963F|E0469640|DellInc|Dell|AcerIncorporated|9426MICRO|SAMSUNGELECTRONICS|LGElectronics|5A894077|RealtekSemiconductorCorp|DolbyLaboratories|WavesAudio|AppUp|LenovoCorporation|LenovoCompanyLimited)\.'
+
+function Test-FMStr([object]$Value, [int]$Min, [int]$Max) {
+    return ($Value -is [string]) -and $Value.Length -ge $Min -and $Value.Length -le $Max
+}
+
+function Test-FMStrArray([object]$Value, [int]$Min) {
+    if ($null -eq $Value) { return $false }
+    $items = @($Value)
+    if ($Value -isnot [array] -and $Value -isnot [System.Collections.IList]) { return $false }
+    if ($items.Count -gt 64) { return $false }
+    $seen = @{}
+    foreach ($s in $items) {
+        if (-not (Test-FMStr $s $Min 256)) { return $false }
+        if ($s -ne $s.Trim() -or $s -match '[\*\?\r\n\t]') { return $false }
+        if ($seen.ContainsKey($s)) { return $false }
+        $seen[$s] = $true
+    }
+    return $true
+}
+
+function Test-FMKeys([object]$Obj, [string[]]$Keys) {
+    if ($null -eq $Obj -or $Obj -isnot [System.Management.Automation.PSCustomObject]) { return $false }
+    $names = @($Obj.PSObject.Properties | ForEach-Object { $_.Name } | Sort-Object)
+    return (($names -join '|') -ceq ((@($Keys) | Sort-Object) -join '|'))
+}
+
+# Restituisce $null se il database e' valido, altrimenti il motivo del rifiuto.
+function Test-FMDatabase([object]$Db) {
+    if (-not (Test-FMKeys $Db @('format','schema','version','entries'))) { return 'radice non valida' }
+    if ($Db.format -cne 'ferrum-machina-bloatdb') { return 'format errato' }
+    if ($Db.schema -isnot [int] -and $Db.schema -isnot [long]) { return 'schema non numerico' }
+    if ($Db.schema -ne 2) { return "schema $($Db.schema) non supportato" }
+    if (-not (Test-FMStr $Db.version 5 40) -or $Db.version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { return 'version non valida' }
+    if ($null -eq $Db.entries -or ($Db.entries -isnot [array] -and $Db.entries.Count -ne 0)) { return 'entries non valido' }
+    $entries = @($Db.entries)
+    if ($entries.Count -gt 5000) { return 'troppe voci' }
+    $ids = @{}
+    $cats = @('promotion','optional_app','oem_utility','security_trial','windows_integration','hardware_utility')
+    foreach ($e in $entries) {
+        if (-not (Test-FMKeys $e @('id','name','category','match','scope','recommended','reason','warning','sources'))) { return 'voce con campi non validi' }
+        if (-not (Test-FMStr $e.id 1 120) -or $e.id -cnotmatch '^[a-z0-9._-]{1,120}$') { return "id non valido: $($e.id)" }
+        if ($ids.ContainsKey($e.id)) { return "id duplicato: $($e.id)" }
+        $ids[$e.id] = $true
+        if (-not (Test-FMStr $e.name 1 256)) { return "$($e.id): name" }
+        if ($cats -cnotcontains $e.category) { return "$($e.id): category" }
+        if ($e.recommended -isnot [bool]) { return "$($e.id): recommended" }
+        if ($e.recommended -and @('promotion','optional_app') -notcontains $e.category) { return "$($e.id): preselezione non ammessa" }
+        if (-not (Test-FMStr $e.reason 1 1024)) { return "$($e.id): reason" }
+        if (-not (Test-FMStr $e.warning 0 1024)) { return "$($e.id): warning" }
+        $m = $e.match
+        if (-not (Test-FMKeys $m @('appx_names','desktop_names','desktop_name_prefixes','publishers'))) { return "$($e.id): match" }
+        if (-not (Test-FMStrArray $m.appx_names 1)) { return "$($e.id): appx_names" }
+        if (-not (Test-FMStrArray $m.desktop_names 1)) { return "$($e.id): desktop_names" }
+        if (-not (Test-FMStrArray $m.desktop_name_prefixes 5)) { return "$($e.id): desktop_name_prefixes" }
+        if (-not (Test-FMStrArray $m.publishers 1)) { return "$($e.id): publishers" }
+        $desk = (@($m.desktop_names).Count + @($m.desktop_name_prefixes).Count) -gt 0
+        if ($desk -and @($m.publishers).Count -eq 0) { return "$($e.id): publisher mancante" }
+        if (-not $desk -and @($m.appx_names).Count -eq 0) { return "$($e.id): nessuna identita'" }
+        $s = $e.scope
+        if (-not (Test-FMKeys $s @('os_versions','manufacturers','families','models'))) { return "$($e.id): scope" }
+        if (-not (Test-FMStrArray $s.os_versions 1) -or @($s.os_versions).Count -eq 0) { return "$($e.id): os_versions" }
+        foreach ($v in @($s.os_versions)) { if (@('10','11') -notcontains $v) { return "$($e.id): os_versions" } }
+        foreach ($k in @('manufacturers','families','models')) { if (-not (Test-FMStrArray $s.$k 1)) { return "$($e.id): $k" } }
+        if ((@($s.families).Count + @($s.models).Count) -gt 0 -and @($s.manufacturers).Count -eq 0) { return "$($e.id): famiglia/modello senza produttore" }
+        $src = @($e.sources)
+        if ($src.Count -lt 1 -or $src.Count -gt 16) { return "$($e.id): sources" }
+        foreach ($u in $src) { if (-not (Test-FMStr $u 9 2048) -or $u -notmatch '^https://\S+$') { return "$($e.id): sources" } }
+    }
+    return $null
+}
+
+function ConvertFrom-FMEmbedded([string]$Data) {
+    $bytes = [Convert]::FromBase64String($Data)
+    $in = New-Object System.IO.MemoryStream(,$bytes)
+    $gz = New-Object System.IO.Compression.GZipStream($in, [System.IO.Compression.CompressionMode]::Decompress)
+    $reader = New-Object System.IO.StreamReader($gz, [System.Text.Encoding]::UTF8)
+    try { return $reader.ReadToEnd() } finally { $reader.Dispose(); $gz.Dispose(); $in.Dispose() }
+}
+
+function Get-FMRemoteText([string]$Url, [int]$MaxBytes, [int]$TimeoutMs) {
+    try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch { }
+    $req = [System.Net.WebRequest]::Create($Url)
+    $req.Timeout = $TimeoutMs
+    $req.ReadWriteTimeout = $TimeoutMs
+    $req.UserAgent = 'FerrumMachina-Debloat'
+    $req.AllowAutoRedirect = $false
+    $resp = $null; $stream = $null; $buffer = $null
+    try {
+        $resp = $req.GetResponse()
+        if ([int]$resp.StatusCode -ne 200) { throw "HTTP $([int]$resp.StatusCode)" }
+        if ($resp.ContentLength -gt $MaxBytes) { throw 'database troppo grande' }
+        $stream = $resp.GetResponseStream()
+        $buffer = New-Object System.IO.MemoryStream
+        $chunk = New-Object byte[] 65536
+        while (($n = $stream.Read($chunk, 0, $chunk.Length)) -gt 0) {
+            $buffer.Write($chunk, 0, $n)
+            if ($buffer.Length -gt $MaxBytes) { throw 'database troppo grande' }
+        }
+        return (New-Object System.Text.UTF8Encoding($false, $true)).GetString($buffer.ToArray()).TrimStart([char]0xFEFF)
+    } finally {
+        if ($buffer) { $buffer.Dispose() }
+        if ($stream) { $stream.Dispose() }
+        if ($resp) { $resp.Close() }
+    }
+}
+
+# Sceglie il database: remoto se valido e non piu' vecchio dell'incorporato, altrimenti incorporato.
+function Get-FMDatabase {
+    $embedded = $null; $notes = New-Object 'System.Collections.Generic.List[string]'
+    try {
+        $embedded = ConvertFrom-FMEmbedded $FMEmbeddedDb | ConvertFrom-Json
+        $err = Test-FMDatabase $embedded
+        if ($err) { $notes.Add("Database incorporato non valido: $err"); $embedded = $null }
+    } catch { $notes.Add("Database incorporato illeggibile: $($_.Exception.Message)"); $embedded = $null }
+    $remote = $null
+    try {
+        $remote = Get-FMRemoteText $FMDbUrl $FMDbMaxBytes 8000 | ConvertFrom-Json
+        $err = Test-FMDatabase $remote
+        if ($err) { $notes.Add("Database online scartato: $err"); $remote = $null }
+    } catch { $notes.Add("Database online non disponibile ($($_.Exception.Message)): uso la copia incorporata."); $remote = $null }
+    if ($remote -and $embedded -and ([version]$remote.version -lt [version]$embedded.version)) {
+        $notes.Add("Database online ($($remote.version)) piu' vecchio dell'incorporato: ignorato.")
+        $remote = $null
+    }
+    if ($remote) { return [pscustomobject]@{ Db = $remote; Source = "online $($remote.version)"; Notes = $notes } }
+    if ($embedded) { return [pscustomobject]@{ Db = $embedded; Source = "incorporato $($embedded.version)"; Notes = $notes } }
+    return [pscustomobject]@{ Db = $null; Source = 'nessuno'; Notes = $notes }
+}
+
+function ConvertTo-FMManufacturer([string]$Raw) {
+    $r = "$Raw".Trim()
+    switch -Regex ($r) {
+        '^(HP|Hewlett[- ]?Packard)' { return 'HP' }
+        '^ASUS' { return 'ASUS' }
+        '^LENOVO' { return 'Lenovo' }
+        '^(Dell|Alienware)' { return 'Dell' }
+        '^Acer' { return 'Acer' }
+        '^(Micro-Star|MSI\b)' { return 'MSI' }
+        '^SAMSUNG' { return 'Samsung' }
+        '^LG Electronics' { return 'LG' }
+        '^Microsoft' { return 'Microsoft' }
+        '^(HUAWEI|HONOR)' { return 'Huawei' }
+        '^(TOSHIBA|Dynabook)' { return 'Toshiba' }
+        '^FUJITSU' { return 'Fujitsu' }
+        '^$|^(System manufacturer|To be filled by O\.?E\.?M\.?|Default string|O\.E\.M\.)$' { return '' }
+        default { return 'Other' }
+    }
+}
+
+function Get-FMSystem {
+    $cs = Get-CimInstance -ClassName Win32_ComputerSystem
+    $csp = $null; try { $csp = Get-CimInstance -ClassName Win32_ComputerSystemProduct } catch { }
+    $os = Get-CimInstance -ClassName Win32_OperatingSystem
+    $build = [int]$os.BuildNumber
+    $osLabel = ''
+    if ($os.Version -like '10.*') { if ($build -ge 22000) { $osLabel = '11' } else { $osLabel = '10' } }
+    $mfr = ConvertTo-FMManufacturer ([string]$cs.Manufacturer)
+    $models = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($v in @([string]$cs.Model, $(if ($csp) { [string]$csp.Version } else { '' }))) {
+        $t = "$v".Trim()
+        if ($t -and $t -notmatch '^(System Product Name|To be filled by O\.?E\.?M\.?|Default string|None)$' -and -not $models.Contains($t)) { $models.Add($t) }
+    }
+    return [pscustomobject]@{
+        Os = $osLabel; Build = $build; Caption = [string]$os.Caption
+        RawManufacturer = [string]$cs.Manufacturer; Manufacturer = $mfr
+        Family = "$([string]$cs.SystemFamily)".Trim(); Models = $models.ToArray()
+    }
+}
+
+function Test-FMScope([object]$Entry, [object]$Sys) {
+    $s = $Entry.scope
+    if (@($s.os_versions) -notcontains $Sys.Os) { return $false }
+    if (@($s.manufacturers).Count -gt 0) {
+        if (-not $Sys.Manufacturer) { return $false }
+        if (-not (@($s.manufacturers) | Where-Object { $_.Trim() -ieq $Sys.Manufacturer })) { return $false }
+    }
+    if (@($s.families).Count -gt 0) {
+        if (-not $Sys.Family) { return $false }
+        if (-not (@($s.families) | Where-Object { $_.Trim() -ieq $Sys.Family })) { return $false }
+    }
+    if (@($s.models).Count -gt 0) {
+        $hit = $false
+        foreach ($m in @($s.models)) { foreach ($x in @($Sys.Models)) { if ($m.Trim() -ieq $x) { $hit = $true } } }
+        if (-not $hit) { return $false }
+    }
+    return $true
+}
+
+# Chiavi di confronto. Nome: senza simboli (R) TM (C), spazi compattati, minuscolo.
+# Publisher: inoltre senza punteggiatura e senza forma societaria finale (Inc, LLC, Ltd, Corp, GmbH...):
+# "McAfee", "McAfee, LLC" e "McAfee, Inc." sono lo stesso publisher.
+function ConvertTo-FMNameKey([string]$Text) {
+    return (($Text -replace '[\u00AE\u2122\u00A9]', '') -replace '[\s\u00A0]+', ' ').Trim().ToLowerInvariant()
+}
+function ConvertTo-FMPublisherKey([string]$Text) {
+    $k = ((ConvertTo-FMNameKey $Text) -replace '[.,"]', ' ' -replace '\s+', ' ').Trim()
+    do {
+        $prev = $k
+        $k = ($k -replace '\s+(inc|incorporated|llc|ltd|limited|corp|corporation|co|company|gmbh|ag|plc|s ?a|s ?r ?l|s ?p ?a|s ?r ?o|b ?v|pte)$', '').Trim()
+    } while ($k -ne $prev -and $k)
+    if (-not $k) { return ((ConvertTo-FMNameKey $Text) -replace '[.,"]', '').Trim() }
+    return $k
+}
+
+# Indici per il confronto (chiavi normalizzate: vedi sopra).
+function New-FMIndex([object[]]$Entries) {
+    $appx = @{}; $desk = @{}; $prefixes = New-Object 'System.Collections.Generic.List[object]'
+    $order = 0
+    foreach ($e in $Entries) {
+        $order++
+        foreach ($a in @($e.match.appx_names)) {
+            $k = $a.Trim().ToLowerInvariant()
+            if (-not $appx.ContainsKey($k)) { $appx[$k] = New-Object 'System.Collections.Generic.List[object]' }
+            $appx[$k].Add([pscustomobject]@{ Entry = $e; Rank = $order * 100 })
+        }
+        $pubs = @($e.match.publishers | ForEach-Object { ConvertTo-FMPublisherKey $_ } | Select-Object -Unique)
+        $i = 0
+        foreach ($n in @($e.match.desktop_names)) {
+            $i++
+            foreach ($p in $pubs) {
+                $k = (ConvertTo-FMNameKey $n) + '|' + $p
+                if (-not $desk.ContainsKey($k)) { $desk[$k] = New-Object 'System.Collections.Generic.List[object]' }
+                if (-not ($desk[$k] | Where-Object { $_.Entry.id -eq $e.id })) { $desk[$k].Add([pscustomobject]@{ Entry = $e; Rank = $order * 100 + $i }) }
+            }
+        }
+        foreach ($x in @($e.match.desktop_name_prefixes)) {
+            $prefixes.Add([pscustomobject]@{ Prefix = (ConvertTo-FMNameKey $x); Publishers = $pubs; Entry = $e; Rank = $order * 100 + 99 })
+        }
+    }
+    return [pscustomobject]@{ Appx = $appx; Desktop = $desk; Prefixes = $prefixes }
+}
+
+function Find-FMDesktopMatches([object]$Index, [string]$Name, [string]$Publisher) {
+    $n = ConvertTo-FMNameKey $Name; $p = ConvertTo-FMPublisherKey $Publisher
+    $found = New-Object 'System.Collections.Generic.List[object]'
+    if (-not $n -or -not $p) { return @() }
+    $k = $n + '|' + $p
+    if ($Index.Desktop.ContainsKey($k)) { foreach ($h in $Index.Desktop[$k]) { $found.Add($h) } }
+    foreach ($x in $Index.Prefixes) {
+        if ($x.Publishers -contains $p -and $n.StartsWith($x.Prefix, [StringComparison]::Ordinal)) {
+            if (-not ($found | Where-Object { $_.Entry.id -eq $x.Entry.id })) { $found.Add($x) }
+        }
+    }
+    return $found.ToArray()
+}
+
+function Get-FMUninstallRoots {
+    $roots = New-Object 'System.Collections.Generic.List[object]'
+    $roots.Add([pscustomobject]@{ Path = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'; Scope = 'Macchina'; Sid = '' })
+    $roots.Add([pscustomobject]@{ Path = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'; Scope = 'Macchina'; Sid = '' })
+    foreach ($h in @(Get-ChildItem -Path 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue)) {
+        $sid = $h.PSChildName
+        if ($sid -notmatch '^S-1-5-21-[0-9-]+$') { continue }
+        foreach ($sub in @('SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall','SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall')) {
+            $roots.Add([pscustomobject]@{ Path = "Registry::HKEY_USERS\$sid\$sub"; Scope = 'Utente'; Sid = $sid })
+        }
+    }
+    return $roots.ToArray()
+}
+
+function Get-FMDesktopInventory([System.Collections.Generic.List[string]]$Warnings) {
+    $list = New-Object 'System.Collections.Generic.List[object]'
+    foreach ($root in Get-FMUninstallRoots) {
+        if (-not (Test-Path -LiteralPath $root.Path)) { continue }
+        $keys = @()
+        try { $keys = @(Get-ChildItem -LiteralPath $root.Path -ErrorAction Stop) } catch { $Warnings.Add("Registro $($root.Path): $($_.Exception.Message)"); continue }
+        foreach ($k in $keys) {
+            try { $a = Get-ItemProperty -LiteralPath $k.PSPath -ErrorAction Stop } catch { continue }
+            $name = "$([string]$a.DisplayName)".Trim()
+            if (-not $name) { continue }
+            if ($a.SystemComponent -eq 1 -or $a.ParentKeyName -or $a.ReleaseType) { continue }
+            $list.Add([pscustomobject]@{
+                Name = $name; Publisher = "$([string]$a.Publisher)".Trim(); Version = [string]$a.DisplayVersion
+                KeyPath = [string]$k.PSPath; KeyName = [string]$k.PSChildName; Scope = $root.Scope; Sid = $root.Sid
+                WindowsInstaller = ($a.WindowsInstaller -eq 1); NoRemove = ($a.NoRemove -eq 1)
+                UninstallString = "$([string]$a.UninstallString)".Trim(); QuietUninstallString = "$([string]$a.QuietUninstallString)".Trim()
+            })
+        }
+    }
+    return $list.ToArray()
+}
+
+function Get-FMAppxInventory([System.Collections.Generic.List[string]]$Warnings) {
+    $groups = @{}
+    try {
+        foreach ($p in @(Get-AppxPackage -AllUsers -PackageTypeFilter Main, Bundle -ErrorAction Stop)) {
+            $n = [string]$p.Name
+            if (-not $groups.ContainsKey($n)) { $groups[$n] = [pscustomobject]@{ Name = $n; Installed = New-Object 'System.Collections.Generic.List[object]'; Provisioned = New-Object 'System.Collections.Generic.List[object]'; System = $false } }
+            if ($p.IsFramework -or $p.IsResourcePackage -or $p.NonRemovable -eq $true -or [string]$p.SignatureKind -eq 'System') { $groups[$n].System = $true }
+            $groups[$n].Installed.Add($p)
+        }
+    } catch { $Warnings.Add("Scansione AppX: $($_.Exception.Message)") }
+    try {
+        foreach ($p in @(Get-AppxProvisionedPackage -Online -ErrorAction Stop)) {
+            $n = [string]$p.DisplayName
+            if (-not $groups.ContainsKey($n)) { $groups[$n] = [pscustomobject]@{ Name = $n; Installed = New-Object 'System.Collections.Generic.List[object]'; Provisioned = New-Object 'System.Collections.Generic.List[object]'; System = $false } }
+            $groups[$n].Provisioned.Add($p)
+        }
+    } catch { $Warnings.Add("Scansione provisioning: $($_.Exception.Message)") }
+    foreach ($g in $groups.Values) {
+        # Se esiste il bundle, si rimuove il bundle e non i singoli pacchetti principali.
+        $bundles = @($g.Installed | Where-Object { $_.IsBundle })
+        $chosen = if ($bundles.Count) { $bundles } else { $g.Installed.ToArray() }
+        $uniq = @{}; $final = New-Object 'System.Collections.Generic.List[object]'
+        foreach ($p in $chosen) { if (-not $uniq.ContainsKey($p.PackageFullName)) { $uniq[$p.PackageFullName] = $true; $final.Add($p) } }
+        $g.Installed = $final
+    }
+    return @($groups.Values | ForEach-Object { $_ })
+}
+
+function New-FMCandidate([string]$Kind, [string]$Identity, [object[]]$Hits, [object]$Data, [string]$Detail) {
+    $entries = @($Hits | Sort-Object Rank | ForEach-Object { $_.Entry })
+    $first = $entries[0]
+    $rec = $true; $warn = New-Object 'System.Collections.Generic.List[string]'; $cat = $first.category
+    foreach ($e in $entries) {
+        if (-not $e.recommended) { $rec = $false }
+        if ($e.warning -and -not $warn.Contains($e.warning)) { $warn.Add($e.warning) }
+        if ($FMCategoryOrder.IndexOf($e.category) -gt $FMCategoryOrder.IndexOf($cat)) { $cat = $e.category }
+    }
+    return [pscustomobject]@{
+        Kind = $Kind; Identity = $Identity; Label = $first.name; Detail = $Detail
+        EntryIds = @($entries | ForEach-Object { $_.id }); Category = $cat
+        Recommended = $rec; Selected = $rec; Reason = $first.reason; Warning = ($warn -join ' ')
+        Sources = @($entries | ForEach-Object { $_.sources } | Select-Object -Unique)
+        Rank = (@($Hits | Sort-Object Rank)[0]).Rank; Data = $Data
+    }
+}
+
+# Abbina l'inventario locale al database. Restituisce candidati, protetti e non riconosciuti.
+function Get-FMCandidates([object[]]$Entries, [object]$Sys, [object[]]$Desktop, [object[]]$Appx) {
+    $applicable = @($Entries | Where-Object { Test-FMScope $_ $Sys })
+    $index = New-FMIndex $applicable
+    $cands = New-Object 'System.Collections.Generic.List[object]'
+    $protected = New-Object 'System.Collections.Generic.List[string]'
+    $unknown = New-Object 'System.Collections.Generic.List[string]'
+    $seenKeys = @{}
+    foreach ($d in $Desktop) {
+        if ($seenKeys.ContainsKey($d.KeyPath)) { continue }
+        $seenKeys[$d.KeyPath] = $true
+        $hits = @(Find-FMDesktopMatches $index $d.Name $d.Publisher)
+        if ($hits.Count -eq 0) {
+            if ($d.Publisher -match $FMOemPublisher -and $d.Name -notmatch $FMProtectedDesktop) { $unknown.Add("Desktop: $($d.Name) | $($d.Publisher)") }
+            continue
+        }
+        if ($d.Name -match $FMProtectedDesktop) { $protected.Add("Desktop protetto: $($d.Name)"); continue }
+        if ($d.NoRemove) { $protected.Add("Desktop non rimovibile (NoRemove): $($d.Name)"); continue }
+        $detail = "$($d.Publisher) $($d.Version)".Trim()
+        if ($d.Scope -eq 'Utente') { $detail += ' [profilo utente]' }
+        $cands.Add((New-FMCandidate 'Desktop' $d.KeyPath $hits $d $detail))
+    }
+    foreach ($g in $Appx) {
+        $k = $g.Name.ToLowerInvariant()
+        $hits = @(); if ($index.Appx.ContainsKey($k)) { $hits = $index.Appx[$k].ToArray() }
+        if ($hits.Count -eq 0) {
+            if ($g.Name -match $FMOemAppx -and -not $g.System -and $g.Name -notmatch $FMProtectedAppx) { $unknown.Add("AppX: $($g.Name)") }
+            continue
+        }
+        if ($g.System -or $g.Name -match $FMProtectedAppx) { $protected.Add("AppX protetta: $($g.Name)"); continue }
+        if ($g.Installed.Count -eq 0 -and $g.Provisioned.Count -eq 0) { continue }
+        $detail = "$($g.Name)"
+        if ($g.Installed.Count -eq 0) { $detail += ' [solo provisioning: verra'' installata ai nuovi utenti]' }
+        $cands.Add((New-FMCandidate 'AppX' $g.Name $hits $g $detail))
+    }
+    $sorted = @($cands | Sort-Object @{ Expression = { $FMCategoryOrder.IndexOf($_.Category) } }, Label, Rank)
+    return [pscustomobject]@{ Candidates = $sorted; Protected = @($protected | Sort-Object -Unique); Unknown = @($unknown | Sort-Object -Unique); Applicable = $applicable.Count }
+}
+
+# Interpreta selezioni del tipo "1,3,5-8".
+function ConvertFrom-FMSelection([string]$Text, [int]$Max) {
+    $out = New-Object 'System.Collections.Generic.List[int]'
+    foreach ($part in ($Text -split ',')) {
+        $t = $part.Trim()
+        if ($t -match '^(\d+)\s*-\s*(\d+)$') {
+            $a = [int]$Matches[1]; $b = [int]$Matches[2]
+            if ($a -lt 1 -or $b -gt $Max -or $a -gt $b) { return $null }
+            for ($i = $a; $i -le $b; $i++) { $out.Add($i - 1) }
+        } elseif ($t -match '^\d+$') {
+            $i = [int]$t
+            if ($i -lt 1 -or $i -gt $Max) { return $null }
+            $out.Add($i - 1)
+        } else { return $null }
+    }
+    return @($out | Select-Object -Unique)
+}
+
+function Show-FMList([object[]]$Items) {
+    $lastCat = ''
+    for ($i = 0; $i -lt $Items.Count; $i++) {
+        $c = $Items[$i]
+        if ($c.Category -ne $lastCat) {
+            $lastCat = $c.Category
+            Write-Host ''
+            Write-Host ("== {0} ==" -f $FMCategories[$c.Category]) -ForegroundColor Cyan
+        }
+        $mark = if ($c.Selected) { 'X' } else { ' ' }
+        $color = if ($c.Selected) { 'Green' } elseif ($c.Warning) { 'Yellow' } else { 'Gray' }
+        $flag = if ($c.Warning) { ' (!)' } else { '' }
+        Write-Host ('{0,3}. [{1}] {2}{3}  - {4}' -f ($i + 1), $mark, $c.Label, $flag, $c.Detail) -ForegroundColor $color
+    }
+}
+
+function Show-FMDetail([object]$C) {
+    Write-Host ''
+    Write-Host $C.Label -ForegroundColor Cyan
+    Write-Host "Tipo: $($C.Kind) - $($C.Detail)"
+    Write-Host "Categoria: $($FMCategories[$C.Category])$(if ($C.Recommended) { ' (consigliata)' } else { ' (scelta manuale)' })"
+    Write-Host "Motivo: $($C.Reason)"
+    if ($C.Warning) { Write-Host "Avvertenza: $($C.Warning)" -ForegroundColor Yellow }
+    Write-Host "Voci BloatDB: $($C.EntryIds -join ', ')"
+    Write-Host "Fonti: $($C.Sources -join ' ; ')"
+}
+
+function Read-FMYesNo([string]$Prompt) {
+    while ($true) {
+        $a = "$(Read-Host $Prompt)".Trim()
+        if ($a -match '^[sS]$') { return $true }
+        if ($a -match '^[nN]$') { return $false }
+        Write-Host 'Rispondere s oppure n.'
+    }
+}
+
+function New-FMRestorePoint {
+    $key = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore'
+    $old = $null; $had = $false
+    try { $v = Get-ItemProperty -LiteralPath $key -Name SystemRestorePointCreationFrequency -ErrorAction Stop; $old = $v.SystemRestorePointCreationFrequency; $had = $true } catch { }
+    try {
+        # Consente un punto di ripristino anche se ne esiste uno nelle ultime 24 ore; il valore viene ripristinato.
+        New-ItemProperty -LiteralPath $key -Name SystemRestorePointCreationFrequency -PropertyType DWord -Value 0 -Force | Out-Null
+        Checkpoint-Computer -Description 'Ferrum Machina - prima del debloat' -RestorePointType APPLICATION_UNINSTALL -ErrorAction Stop
+        return $true
+    } catch {
+        Write-Warning "Punto di ripristino non creato: $($_.Exception.Message) (Protezione sistema disattivata su C:?)"
+        return $false
+    } finally {
+        try {
+            if ($had) { Set-ItemProperty -LiteralPath $key -Name SystemRestorePointCreationFrequency -Value $old }
+            else { Remove-ItemProperty -LiteralPath $key -Name SystemRestorePointCreationFrequency -ErrorAction SilentlyContinue }
+        } catch { }
+    }
+}
+
+function Get-FMMsiCode([object]$D) {
+    $guid = '\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\}'
+    if ($D.WindowsInstaller -and $D.KeyName -match "^$guid$") { return $D.KeyName }
+    if ($D.UninstallString -match "^`"?(?:[A-Za-z]:\\[^`"]*\\)?msiexec(?:\.exe)?`"?\s+/[IiXx]\s*($guid)\s*$") { return $Matches[1] }
+    return $null
+}
+
+# Divide una riga di disinstallazione in eseguibile e argomenti, senza interpretarla tramite shell.
+function Split-FMCommandLine([string]$Line) {
+    $l = [Environment]::ExpandEnvironmentVariables($Line).Trim()
+    if ($l -match '^"([^"\r\n]+?\.exe)"\s*(.*)$') { return @($Matches[1], $Matches[2]) }
+    if ($l -match '^([^"\r\n]+?\.exe)(\s+.*)?$') { return @($Matches[1], "$($Matches[2])".Trim()) }
+    return $null
+}
+
+function Test-FMExePath([string]$Exe, [object]$D) {
+    if ($Exe -notmatch '^[A-Za-z]:\\' -or -not (Test-Path -LiteralPath $Exe -PathType Leaf)) { return 'percorso non locale o inesistente' }
+    $full = [IO.Path]::GetFullPath($Exe)
+    if ([IO.Path]::GetFileName($full) -match '^(cmd|powershell|pwsh|rundll32|regsvr32|mshta|wscript|cscript|msiexec|explorer|installutil|conhost|bitsadmin|certutil)\.exe$') { return 'launcher generico non ammesso' }
+    $roots = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($r in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:ProgramW6432, $env:ProgramData, (Join-Path $env:windir 'Installer'))) { if ($r) { $roots.Add($r.TrimEnd('\') + '\') } }
+    if ($D.Scope -eq 'Utente' -and $D.Sid) {
+        try {
+            $prof = (Get-ItemProperty -LiteralPath "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$($D.Sid)" -ErrorAction Stop).ProfileImagePath
+            if ($prof) { $roots.Add((Join-Path $prof 'AppData').TrimEnd('\') + '\') }
+        } catch { }
+    }
+    foreach ($r in $roots) { if ($full.StartsWith($r, [StringComparison]::OrdinalIgnoreCase)) { return $null } }
+    return 'disinstallatore in una cartella non prevista'
+}
+
+function Test-FMDesktopPresent([object]$D) { return (Test-Path -LiteralPath $D.KeyPath) }
+
+function Invoke-FMMsi([object]$C, [string]$Code) {
+    $msiexec = "$($env:windir.TrimEnd('\'))\System32\msiexec.exe"
+    for ($try = 1; $try -le 3; $try++) {
+        $p = Start-Process -FilePath $msiexec -ArgumentList @('/x', $Code, '/passive', '/norestart') -PassThru
+        $null = $p.Handle   # PowerShell 5.1: senza handle in cache ExitCode puo' risultare vuoto
+        $p.WaitForExit()
+        if ($p.ExitCode -ne 1618) { return $p.ExitCode }
+        Write-Host 'Altra installazione in corso, attendo 20 secondi...'
+        Start-Sleep -Seconds 20
+    }
+    return 1618
+}
+
+function Invoke-FMRemoval([object]$C, [System.Collections.Generic.List[object]]$Results) {
+    $state = [pscustomobject]@{ Name = $C.Label; Kind = $C.Kind; Outcome = ''; Note = ''; Reboot = $false; Stop = $false; Candidate = $C }
+    try {
+        if ($C.Kind -eq 'AppX') {
+            $g = $C.Data; $errs = New-Object 'System.Collections.Generic.List[string]'
+            foreach ($p in $g.Installed) {
+                try { Remove-AppxPackage -Package $p.PackageFullName -AllUsers -ErrorAction Stop }
+                catch {
+                    try { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop } catch { $errs.Add($_.Exception.Message) }
+                }
+            }
+            foreach ($p in $g.Provisioned) {
+                try { Remove-AppxProvisionedPackage -Online -PackageName $p.PackageName -ErrorAction Stop | Out-Null } catch { $errs.Add($_.Exception.Message) }
+            }
+            $left = @(Get-AppxPackage -AllUsers -Name $g.Name -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq $g.Name })
+            $prov = @(Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $g.Name })
+            if ($left.Count -eq 0 -and $prov.Count -eq 0) { $state.Outcome = 'Rimosso' }
+            else { $state.Outcome = 'Ancora presente'; $state.Note = "pacchetti=$($left.Count) provisioning=$($prov.Count) $($errs -join ' | ')".Trim() }
+        } else {
+            $d = $C.Data
+            $now = $null; try { $now = Get-ItemProperty -LiteralPath $d.KeyPath -ErrorAction Stop } catch { }
+            if (-not $now) { $state.Outcome = 'Rimosso'; $state.Note = 'gia'' rimosso (es. insieme a un altro componente)'; $Results.Add($state); return $state }
+            if ("$([string]$now.DisplayName)".Trim() -ne $d.Name -or "$([string]$now.UninstallString)".Trim() -ne $d.UninstallString) { throw 'voce modificata dopo la scansione' }
+            $code = Get-FMMsiCode $d
+            if ($code) {
+                $exit = Invoke-FMMsi $C $code
+                $state.Note = "msiexec codice $exit"
+                if ($exit -in @(3010, 1641)) { $state.Reboot = $true }
+                if ($exit -eq 1641) { $state.Stop = $true }
+            } else {
+                $line = if ($d.QuietUninstallString) { $d.QuietUninstallString } else { $d.UninstallString }
+                if (-not $line) { throw 'nessun disinstallatore registrato: rimuovere da Impostazioni > App' }
+                $parts = Split-FMCommandLine $line
+                if (-not $parts -and $d.QuietUninstallString -and $d.UninstallString) { $line = $d.UninstallString; $parts = Split-FMCommandLine $line }
+                if (-not $parts) { throw "riga di disinstallazione non gestita ($line): rimuovere da Impostazioni > App" }
+                $exe = $parts[0]; $exeArgs = $parts[1]
+                $bad = Test-FMExePath $exe $d
+                if ($bad) { throw "$bad ($exe): rimuovere da Impostazioni > App" }
+                $sig = Get-AuthenticodeSignature -LiteralPath $exe
+                if ($sig.Status -ne 'Valid') {
+                    Write-Warning "Firma del disinstallatore non valida ($($sig.Status)): $exe"
+                    if ((Read-Host 'Avviarlo comunque? [s/N]').Trim() -notmatch '^[sS]$') { $state.Outcome = 'Saltato'; $state.Note = 'firma non valida'; $Results.Add($state); return $state }
+                }
+                if ($line -eq $d.UninstallString -and -not $d.QuietUninstallString) { Write-Host 'Si apre il disinstallatore del produttore: completare la procedura nella sua finestra.' -ForegroundColor Yellow }
+                # Attende solo il disinstallatore, non eventuali processi figli (es. browser con sondaggio).
+                $opts = @{ FilePath = $exe; PassThru = $true }
+                if ($exeArgs) { $opts.ArgumentList = $exeArgs }
+                $p = Start-Process @opts
+                $null = $p.Handle
+                $p.WaitForExit()
+                $state.Note = "codice $($p.ExitCode)"
+                if ($p.ExitCode -in @(3010, 1641)) { $state.Reboot = $true }
+                if ($p.ExitCode -eq 1641) { $state.Stop = $true }
+            }
+            Start-Sleep -Seconds 2
+            if (Test-FMDesktopPresent $d) { $state.Outcome = 'Ancora presente'; $state.Note += ' (puo'' completarsi dopo il riavvio o richiedere la finestra del disinstallatore)' }
+            else { $state.Outcome = 'Rimosso' }
+        }
+    } catch {
+        $state.Outcome = 'Errore'; $state.Note = $_.Exception.Message
+    }
+    $Results.Add($state)
+    return $state
+}
+
+# Verifica amministratore, Windows PowerShell 5.1 e processo a 64 bit (rilancia se necessario).
+function Test-FMHost {
+    if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { Write-Warning 'Avviare come amministratore.'; return $false }
+    if ($PSVersionTable.PSVersion.Major -lt 5 -or $PSVersionTable.PSEdition -eq 'Core') { Write-Warning 'Serve Windows PowerShell 5.1.'; return $false }
+    if ([Environment]::Is64BitOperatingSystem -and -not [Environment]::Is64BitProcess) {
+        $native = Join-Path $env:windir 'Sysnative\WindowsPowerShell\v1.0\powershell.exe'
+        if (-not $PSCommandPath -or -not (Test-Path -LiteralPath $native)) { Write-Warning 'Avviare con Windows PowerShell nativo a 64 bit.'; return $false }
+        & $native -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath
+        return $false
+    }
+    return $true
+}
+
+function Invoke-FMDebloat {
+    if (-not (Test-FMHost)) { return }
+    Start-FMSession
+}
+
+function Start-FMSession {
+    Write-Host "`nFERRUM MACHINA - DEBLOAT MODERN $FMVersion" -ForegroundColor Cyan
+    Write-Host 'Mostra solo software riconosciuto da BloatDB. Nessun dato del PC viene inviato.'
+    $sys = Get-FMSystem
+    if (-not $sys.Os) { Write-Warning "Sistema non supportato: $($sys.Caption). Usare il Debloat per Windows 7."; return }
+    $mfrLabel = if ($sys.Manufacturer) { $sys.Manufacturer } else { 'non identificato' }
+    Write-Host ("PC: {0} ({1}) - famiglia '{2}' - modello '{3}' - Windows {4} build {5}" -f $mfrLabel, $sys.RawManufacturer.Trim(), $sys.Family, ($sys.Models -join ' / '), $sys.Os, $sys.Build)
+    Write-Host 'Caricamento database...'
+    $dbInfo = Get-FMDatabase
+    foreach ($n in $dbInfo.Notes) { Write-Host $n -ForegroundColor DarkYellow }
+    if (-not $dbInfo.Db) { Write-Warning 'Nessun database valido: nessuna rimozione possibile.'; return }
+    Write-Host "Database: $($dbInfo.Source), $(@($dbInfo.Db.entries).Count) voci."
+    $warnings = New-Object 'System.Collections.Generic.List[string]'
+    Write-Host 'Scansione programmi e app...'
+    $desktop = Get-FMDesktopInventory $warnings
+    $appx = Get-FMAppxInventory $warnings
+    foreach ($w in $warnings) { Write-Warning $w }
+    $r = Get-FMCandidates @($dbInfo.Db.entries) $sys $desktop $appx
+    $items = @($r.Candidates)
+    Write-Host ("Programmi: {0}, app: {1}. Voci applicabili a questo PC: {2}. Riconosciuti: {3}. Protetti: {4}." -f $desktop.Count, $appx.Count, $r.Applicable, $items.Count, $r.Protected.Count)
+    if ($items.Count -eq 0) {
+        Write-Host 'Nessun bloatware riconosciuto su questo PC.' -ForegroundColor Green
+        if ($r.Unknown.Count) { Write-Host "`nSoftware del produttore non classificato (solo informativo):"; $r.Unknown | ForEach-Object { Write-Host " - $_" } }
+        return
+    }
+    while ($true) {
+        Show-FMList $items
+        $sel = @($items | Where-Object Selected).Count
+        Write-Host "`nSelezionati: $sel su $($items.Count).  (!) = leggere l'avvertenza con D" -ForegroundColor Cyan
+        Write-Host 'Numeri o intervalli (es. 1,4,7-9) = cambia selezione | P = solo consigliati | T = tutti | N = nessuno'
+        Write-Host 'D numero = dettagli | U = non classificati | V = protetti | A = avanti | Q = esci senza modifiche'
+        $ans = "$(Read-Host 'Scelta')".Trim()
+        if ($ans -match '^[Qq]$') { Write-Host 'Annullato: nessuna modifica.'; return }
+        if ($ans -match '^[Aa]$') { break }
+        if ($ans -match '^[Pp]$') { foreach ($c in $items) { $c.Selected = $c.Recommended }; continue }
+        if ($ans -match '^[Tt]$') { foreach ($c in $items) { $c.Selected = $true }; continue }
+        if ($ans -match '^[Nn]$') { foreach ($c in $items) { $c.Selected = $false }; continue }
+        if ($ans -match '^[Vv]$') { if ($r.Protected.Count) { $r.Protected | ForEach-Object { Write-Host " - $_" } } else { Write-Host 'Nessun elemento protetto riconosciuto.' }; [void](Read-Host 'Invio per continuare'); continue }
+        if ($ans -match '^[Uu]$') { if ($r.Unknown.Count) { Write-Host 'Software del produttore non presente in BloatDB (non rimovibile da qui):'; $r.Unknown | ForEach-Object { Write-Host " - $_" } } else { Write-Host 'Nessuno.' }; [void](Read-Host 'Invio per continuare'); continue }
+        if ($ans -match '^[Dd]\s*(\d+)$') { $i = [int]$Matches[1]; if ($i -ge 1 -and $i -le $items.Count) { Show-FMDetail $items[$i - 1]; [void](Read-Host 'Invio per continuare') } else { Write-Warning 'Numero fuori elenco.' }; continue }
+        $idx = ConvertFrom-FMSelection $ans $items.Count
+        if ($null -eq $idx) { Write-Warning 'Scelta non valida.'; continue }
+        foreach ($i in $idx) { $items[$i].Selected = -not $items[$i].Selected }
+    }
+    $selected = @($items | Where-Object Selected)
+    if ($selected.Count -eq 0) { Write-Host 'Nessuna rimozione selezionata.'; return }
+    Write-Host "`nVERRANNO RIMOSSI:" -ForegroundColor Yellow
+    foreach ($c in $selected) {
+        Write-Host (" - {0} [{1}]" -f $c.Label, $FMCategories[$c.Category])
+        if ($c.Warning) { Write-Host ("     ! {0}" -f $c.Warning) -ForegroundColor Yellow }
+    }
+    Write-Host 'Le app AppX vengono rimosse per tutti gli utenti. Alcuni programmi aprono il proprio disinstallatore.'
+    if (-not (Read-FMYesNo 'Sei sicuro? (s/n)')) { Write-Host 'Annullato: nessuna modifica.'; return }
+    if (Read-FMYesNo 'Crea punto di ripristino? (s/n)') {
+        Write-Host 'Creazione punto di ripristino...'
+        if (New-FMRestorePoint) { Write-Host 'Punto di ripristino creato.' -ForegroundColor Green }
+        elseif ("$(Read-Host 'Continuare senza punto di ripristino? [s/N]')".Trim() -notmatch '^[sS]$') { Write-Host 'Annullato: nessuna modifica.'; return }
+    }
+    $results = New-Object 'System.Collections.Generic.List[object]'
+    $ordered = @($selected | Where-Object { $_.Kind -eq 'AppX' }) + @($selected | Where-Object { $_.Kind -ne 'AppX' } | Sort-Object Rank)
+    $n = 0; $stop = $false
+    foreach ($c in $ordered) {
+        $n++
+        Write-Host ("`n[{0}/{1}] {2}" -f $n, $ordered.Count, $c.Label) -ForegroundColor Cyan
+        $s = Invoke-FMRemoval $c $results
+        $color = if ($s.Outcome -eq 'Rimosso') { 'Green' } elseif ($s.Outcome -eq 'Errore') { 'Red' } else { 'Yellow' }
+        Write-Host ("    {0} {1}" -f $s.Outcome, $s.Note) -ForegroundColor $color
+        if ($s.Stop) { Write-Warning 'Il disinstallatore ha avviato il riavvio: interrompo. Rilanciare dopo il riavvio.'; $stop = $true; break }
+    }
+    $pending = @($results | Where-Object { $_.Outcome -eq 'Ancora presente' -and $_.Kind -eq 'Desktop' })
+    if ($pending.Count -and -not $stop) {
+        Write-Host "`n$($pending.Count) programmi risultano ancora presenti: alcuni disinstallatori continuano in una finestra separata." -ForegroundColor Yellow
+        [void](Read-Host 'Completare eventuali finestre di disinstallazione aperte, poi premere Invio per ricontrollare')
+        foreach ($s in $pending) {
+            if (-not (Test-FMDesktopPresent $s.Candidate.Data)) { $s.Outcome = 'Rimosso'; $s.Note = 'completato dopo il ricontrollo' }
+        }
+    }
+    Write-Host "`n========== RIEPILOGO ==========" -ForegroundColor Cyan
+    foreach ($s in $results) {
+        $color = if ($s.Outcome -eq 'Rimosso') { 'Green' } elseif ($s.Outcome -eq 'Errore') { 'Red' } else { 'Yellow' }
+        Write-Host ("{0,-16} {1} {2}" -f $s.Outcome, $s.Name, $s.Note) -ForegroundColor $color
+    }
+    $ok = @($results | Where-Object { $_.Outcome -eq 'Rimosso' }).Count
+    Write-Host ("Rimossi {0} su {1}." -f $ok, $results.Count)
+    if ($stop -or @($results | Where-Object { $_.Reboot -or $_.Outcome -eq 'Ancora presente' }).Count) { Write-Warning 'Riavviare il PC e, se restano voci, rilanciare il Debloat.' }
+    Write-Host 'Per i programmi rimasti che partono con Windows usare FM Controllo avvio (Ottimizzazione).'
+    Write-Host 'Gli esiti non vengono trasferiti automaticamente a FM: riportarli nella lavorazione se necessario.'
+}
+
+Invoke-FMDebloat

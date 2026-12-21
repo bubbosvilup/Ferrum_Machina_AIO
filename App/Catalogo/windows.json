@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "commands": [
+    {
+      "id": "win-ver",
+      "title": "Versione Windows",
+      "description": "Mostra la versione del sistema operativo dal prompt CMD, senza modifiche.",
+      "category": "diagnostic",
+      "command": "ver",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "XP",
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "versione",
+        "legacy",
+        "sistema"
+      ],
+      "symptoms": [
+        "versione sconosciuta"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://www.oreilly.com/library/view/windows-xp-in/0596002491/re326.html",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver"
+      ]
+    },
+    {
+      "id": "win-whoami",
+      "title": "Utente corrente Windows",
+      "description": "Mostra dominio e nome dell'account corrente, senza modificare utenti o privilegi.",
+      "category": "diagnostic",
+      "command": "whoami",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter",
+        "file:{{system_dir}}\\whoami.exe"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "utente",
+        "identità",
+        "account"
+      ],
+      "symptoms": [
+        "utente sconosciuto",
+        "permessi"
+      ],
+      "parameters": [],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami"
+      ]
+    },
+    {
+      "id": "win-cmd-multiline",
+      "title": "CMD multilinea informativo",
+      "description": "Prova informativa M05, nessuna modifica al sistema. Richiesta esplicita dal pulsante Esegui.",
+      "category": "diagnostic",
+      "command": "ver\necho FERRUM MACHINA MULTILINEA",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "collaudo",
+        "M05",
+        "cmd"
+      ],
+      "symptoms": [],
+      "parameters": [],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/echo",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver"
+      ]
+    },
+    {
+      "id": "win-paths",
+      "title": "Percorsi macchina corrente",
+      "description": "Prova informativa M05, nessuna modifica al sistema. Richiesta esplicita dal pulsante Esegui.",
+      "category": "diagnostic",
+      "command": "echo {{system_drive}}\necho {{windows_dir}}\necho {{system_dir}}\necho {{temp_dir}}\necho {{app_dir}}",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "collaudo",
+        "M05",
+        "cmd"
+      ],
+      "symptoms": [],
+      "parameters": [
+        {
+          "name": "system_drive",
+          "description": "Directory rilevata sulla macchina corrente: system_drive",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "windows_dir",
+          "description": "Directory rilevata sulla macchina corrente: windows_dir",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "system_dir",
+          "description": "Directory rilevata sulla macchina corrente: system_dir",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "temp_dir",
+          "description": "Directory rilevata sulla macchina corrente: temp_dir",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "app_dir",
+          "description": "Directory rilevata sulla macchina corrente: app_dir",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/echo",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver"
+      ]
+    },
+    {
+      "id": "win-ps-info",
+      "title": "PowerShell Unicode e percorso",
+      "description": "Prova informativa M05, nessuna modifica al sistema. Richiesta esplicita dal pulsante Esegui.",
+      "category": "diagnostic",
+      "command": "Write-Output 'FERRUM MACHINA POWERSHELL Ω'\nWrite-Output {{app_dir}}",
+      "terminal": "powershell",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "collaudo",
+        "M05",
+        "powershell"
+      ],
+      "symptoms": [],
+      "parameters": [
+        {
+          "name": "app_dir",
+          "description": "Directory di distribuzione FM corrente",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-output?view=powershell-5.1"
+      ]
+    },
+    {
+      "id": "win-required",
+      "title": "Parametri da confermare",
+      "description": "Prova informativa M05, nessuna modifica al sistema. Richiesta esplicita dal pulsante Esegui.",
+      "category": "diagnostic",
+      "command": "Write-Output {{user_profile}}\nWrite-Output {{label}}",
+      "terminal": "powershell",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": false,
+      "requires_internet": false,
+      "risk": false,
+      "keywords": [
+        "collaudo",
+        "M05",
+        "powershell"
+      ],
+      "symptoms": [],
+      "parameters": [
+        {
+          "name": "user_profile",
+          "description": "Profilo da utilizzare: non presumere che quello corrente sia del cliente",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "label",
+          "description": "Testo informativo obbligatorio da inserire manualmente",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-output?view=powershell-5.1"
+      ]
+    },
+    {
+      "id": "win-admin-info",
+      "title": "Prova elevazione informativa",
+      "description": "Prova informativa M05, nessuna modifica al sistema. Richiesta esplicita dal pulsante Esegui.",
+      "category": "diagnostic",
+      "command": "ver",
+      "terminal": "cmd",
+      "os_family": "Windows",
+      "os_versions": [
+        "10",
+        "11"
+      ],
+      "prerequisites": [
+        "interpreter"
+      ],
+      "requires_admin": true,
+      "requires_internet": false,
+      "risk": true,
+      "keywords": [
+        "collaudo",
+        "M05",
+        "cmd"
+      ],
+      "symptoms": [],
+      "parameters": [],
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/echo"
+      ]
+    }
+  ]
+}

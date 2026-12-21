@@ -1,0 +1,68 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "huawei.pcmanager",
+      "name": "HUAWEI PC Manager",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "PC Manager",
+          "HUAWEI PC Manager"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Huawei Device Co., Ltd.",
+          "HUAWEI Technologies Co., Ltd."
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Gestisce driver, Huawei Share e funzioni Multi-screen: rimuoverlo disattiva queste integrazioni.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "huawei.histen",
+      "name": "Huawei Histen",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "HuaweiPC.Huawei-Histen"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Effetti audio Huawei Histen per i notebook MateBook.",
+      "warning": "Rimuovendola cambia la resa audio degli altoparlanti.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9nt4gxmcr355",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NT4GXMCR355"
+      ]
+    }
+  ]
+}

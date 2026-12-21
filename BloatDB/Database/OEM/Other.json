@@ -1,0 +1,305 @@
+{
+  "format": "ferrum-machina-bloatdb",
+  "schema": 2,
+  "version": "0.5.0",
+  "entries": [
+    {
+      "id": "dirac.audio",
+      "name": "Dirac Audio Manager",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "DrivewintechTechnologyCo.DiracAudoManager"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Effetti audio su alcuni Vivobook: rimuoverlo puo' peggiorare l'audio.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "dolby.access",
+      "name": "Dolby Access / Dolby Audio",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "DolbyLaboratories.DolbyAccess",
+          "DolbyLaboratories.DolbyAudio",
+          "DolbyLaboratories.DolbyAudioPremiumOEM",
+          "DolbyLaboratories.DolbyDigitalPlusDecoderOEM"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Su molti portatili il profilo Dolby migliora molto l'audio; Dolby Access serve anche per Dolby Atmos.",
+      "sources": [
+        "https://github.com/Sycnex/Windows10Debloater",
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "intel.connectivity",
+      "name": "Intel Connectivity Performance Suite",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [],
+        "desktop_names": [
+          "Intel Connectivity Performance Suite",
+          "Intel® Connectivity Performance Suite"
+        ],
+        "desktop_name_prefixes": [],
+        "publishers": [
+          "Intel Corporation",
+          "Intel"
+        ]
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "intel.graphicscommand",
+      "name": "Intel Graphics Command Center / Arc Control",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AppUp.IntelGraphicsExperience",
+          "AppUp.IntelArcSoftware",
+          "AppUp.IntelGraphicsCommandCenterBeta"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Pannello di controllo grafico Intel: rimuoverlo non disinstalla il driver ma toglie le impostazioni avanzate.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
+        "https://apps.microsoft.com/detail/9nmr79ztjftc",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NMR79ZTJFTC"
+      ]
+    },
+    {
+      "id": "intel.mestatus",
+      "name": "Intel Management and Security Status (app)",
+      "category": "oem_utility",
+      "match": {
+        "appx_names": [
+          "AppUp.IntelManagementandSecurityStatus"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Pannello informativo di Intel ME/AMT; il driver resta installato.",
+      "warning": "",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "intel.optane",
+      "name": "Intel Optane Memory and Storage Management",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "AppUp.IntelOptaneMemoryandStorageManagement"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "ATTENZIONE: non rimuovere se il PC usa memoria Optane o RAID Intel RST.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "intelligo.ai",
+      "name": "Intelligo AI Noise Cancellation / Meeting",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "IntelligoTechnologyInc.541271065CCE8"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Cancellazione rumore microfono su ExpertBook.",
+      "sources": [
+        "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
+      ]
+    },
+    {
+      "id": "realtek.audioconsole",
+      "name": "Realtek Audio Console",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "RealtekSemiconductorCorp.RealtekAudioControl"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Utility collegata a funzioni hardware (tasti, audio, energia, ventole, display, penna).",
+      "warning": "Pannello audio Realtek: rimuoverlo toglie il rilevamento jack e gli effetti, non il driver.",
+      "sources": [
+        "https://github.com/arcadesdude/BRU"
+      ]
+    },
+    {
+      "id": "intel.killer",
+      "name": "Killer Intelligence Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "RivetNetworks.KillerControlCenter"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Gestione delle schede di rete Intel Killer (priorità del traffico, statistiche).",
+      "warning": "Senza l'app la scheda funziona con il driver standard ma si perdono le funzioni Killer.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9pcwjks4jsn1",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9PCWJKS4JSN1",
+        "https://www.intel.com/content/www/us/en/support/articles/000094848/wireless.html"
+      ]
+    },
+    {
+      "id": "medion.erazer-controlcenter",
+      "name": "MEDION Erazer PC Control Center",
+      "category": "hardware_utility",
+      "match": {
+        "appx_names": [
+          "MEDION.ErazerPCControlCenter",
+          "MEDION.ErazerPCControlCenterB860"
+        ],
+        "desktop_names": [],
+        "desktop_name_prefixes": [],
+        "publishers": []
+      },
+      "scope": {
+        "os_versions": [
+          "10",
+          "11"
+        ],
+        "manufacturers": [],
+        "families": [],
+        "models": []
+      },
+      "recommended": false,
+      "reason": "Controllo di ventole, profili e illuminazione dei PC MEDION Erazer.",
+      "warning": "Sui PC Erazer gestisce ventole e illuminazione: conservarlo se usato.",
+      "sources": [
+        "https://apps.microsoft.com/detail/9nll2s5nctzr",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9NLL2S5NCTZR",
+        "https://apps.microsoft.com/detail/9n5z6rwr5fng",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9N5Z6RWR5FNG"
+      ]
+    }
+  ]
+}
