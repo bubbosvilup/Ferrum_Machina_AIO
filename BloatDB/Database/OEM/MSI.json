@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "entries": [
     {
       "id": "msi.appplayer",
@@ -34,7 +34,7 @@
       },
       "recommended": true,
       "reason": "Emulatore Android promozionale preinstallato.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/arcadesdude/BRU"
       ]

@@ -1,4 +1,4 @@
-# FM Debloat Modern 3.1.1 — sorgenti
+# FM Debloat Modern 3.2.0 — sorgenti
 
 `Windows/Pulizia/FM_Debloat_OEM.fmp` è **generato**: non modificarlo a mano.
 
@@ -27,7 +27,24 @@ Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il mot
 3. Scarica `database.json` (HTTPS, 8 s, massimo 4 MiB, senza inviare dati) e lo valida integralmente. Usa la copia incorporata se manca la rete, se il file non è valido o se è più vecchio.
 4. Fa l'inventario dei programmi (HKLM 64/32 bit e profili utente caricati) e delle app AppX (installate e di provisioning).
 5. Abbina i programmi a BloatDB con nomi senza ® ™ © e publisher senza punteggiatura né forma societaria (`McAfee`, `McAfee, LLC` e `McAfee, Inc.` coincidono). Mostra **solo** il software riconosciuto, raggruppato per categoria, con preselezione dei soli elementi sicuri. Protezioni locali per driver, runtime, Store, framework e pacchetti di sistema.
-6. Comandi: numeri e intervalli, `P` consigliati, `T` tutti, `N` nessuno, `D n` dettagli e fonti, `U` software del produttore non classificato (per migliorare BloatDB), `V` protetti, `A` avanti, `Q` esci.
-7. Conferma `Sei sicuro? (s/n)`, poi `Crea punto di ripristino? (s/n)`.
-8. Rimozione: prima le AppX (per tutti gli utenti, con fallback per l'utente corrente e deprovisioning), poi MSI (`msiexec /x {GUID} /passive /norestart`, con nuovi tentativi se è in corso un'altra installazione) ed EXE. Per gli EXE usa la `QuietUninstallString` registrata dal produttore, altrimenti il disinstallatore interattivo. L'eseguibile deve essere locale, in Program Files, ProgramData o nell'AppData dell'utente, non un launcher generico, e con firma valida (se non è valida chiede conferma).
-9. Verifica finale, ricontrollo dei disinstallatori rimasti aperti e riepilogo. Il riavvio non viene mai avviato dallo script.
+6. Mostra cosa toglierebbe e fa **una sola domanda**, a tasto singolo. `1` e `2` partono subito e non chiedono altro.
+
+| Tasto | Uso | Cosa toglie |
+|---|---|---|
+| `1` | PC nuovi, ricondizionati, formattati | Tutte le voci consigliate di BloatDB |
+| `2` | PC dei clienti | Solo le voci consigliate **senza avvertenza** |
+| `3` | Scelgo io | Quelle selezionate a mano, come nella 3.1 |
+
+## Modo automatico (1 e 2)
+
+- Prova sempre a creare il punto di ripristino. Se la Protezione sistema è spenta prosegue e lo scrive nel report.
+- Rimuove le AppX per tutti gli utenti, poi gli MSI (`msiexec /x {GUID} /qn /norestart`), poi gli EXE.
+- EXE: solo senza finestre, con la `QuietUninstallString` del produttore o con l'opzione silenziosa di Inno Setup (`unins000.exe` con il suo `.dat`) e NSIS (firma `NullsoftInst` nel file). Tutto il resto, comprese le firme non valide, finisce in "Da togliere a mano".
+- Un disinstallatore fermo da 10 minuti non viene chiuso: si passa oltre e il report lo segnala.
+- Antivirus, utility del produttore, funzioni hardware e integrazioni di Windows non vengono mai toccati: sono elencati in "Lasciati: da valutare".
+- Report `FM_Debloat_<PC>_<data>.html` sul Desktop pubblico, riscritto dopo ogni rimozione. `FM_Chiudi.cmd` lo copia sulla chiavetta.
+- Il riavvio non viene mai avviato dallo script; se serve, è indicato.
+
+## Modo manuale (3)
+
+Numeri e intervalli, `P` consigliati, `T` tutti, `N` nessuno, `D n` dettagli e fonti, `U` software del produttore non classificato, `V` protetti, `A` avanti, `Q` esci. Poi conferma e punto di ripristino facoltativo, a tasto singolo. Gli EXE senza riga silenziosa aprono il disinstallatore del produttore; una firma non valida chiede conferma. Alla fine ricontrollo dei disinstallatori rimasti aperti e riepilogo.

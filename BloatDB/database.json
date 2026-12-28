@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "entries": [
     {
       "id": "acer.carecenter",
@@ -245,7 +245,7 @@
       },
       "recommended": true,
       "reason": "Servizi cloud Acer dismessi.",
-      "warning": "",
+      "warning": "Se il cliente vi salva foto o file, verificarne la copia.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
@@ -1193,7 +1193,7 @@
       },
       "recommended": true,
       "reason": "Servizio cloud ASUS dismesso.",
-      "warning": "",
+      "warning": "Se il cliente vi salva file, verificare che siano sincronizzati.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/arcadesdude/BRU"
@@ -5201,7 +5201,7 @@
       },
       "recommended": true,
       "reason": "Editor video promozionale preinstallato; reinstallabile dallo Store.",
-      "warning": "",
+      "warning": "I progetti video non esportati potrebbero andare persi.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -5875,7 +5875,7 @@
       },
       "recommended": true,
       "reason": "App di scansione dismessa.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -6113,7 +6113,7 @@
       },
       "recommended": true,
       "reason": "Utility di 'ottimizzazione' promossa da Microsoft, non necessaria.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -6172,7 +6172,7 @@
       },
       "recommended": true,
       "reason": "Strumento di automazione aziendale raramente usato su PC consumer.",
-      "warning": "",
+      "warning": "Se il cliente ha creato automazioni, smetterebbero di funzionare.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -6201,7 +6201,7 @@
       },
       "recommended": true,
       "reason": "App aziendale raramente necessaria su PC consumer.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -6438,7 +6438,7 @@
       },
       "recommended": true,
       "reason": "Gioco con pubblicita' preinstallato; reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -6673,7 +6673,7 @@
       },
       "recommended": true,
       "reason": "Teams consumer integrato in Windows 11 22H2, dismesso.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -7081,7 +7081,7 @@
       },
       "recommended": true,
       "reason": "Lettore video Store dismesso; Lettore multimediale e altri lettori lo sostituiscono.",
-      "warning": "",
+      "warning": "Se il cliente ha acquistato film nello Store Microsoft, serve per guardarli.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -7118,7 +7118,7 @@
       },
       "recommended": true,
       "reason": "Emulatore Android promozionale preinstallato.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/arcadesdude/BRU"
       ]
@@ -7295,7 +7295,7 @@
       },
       "recommended": true,
       "reason": "Software promozionale o in prova preinstallato dal produttore.",
-      "warning": "",
+      "warning": "Se il cliente ha un abbonamento Adobe, conservarlo.",
       "sources": [
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
       ]
@@ -7515,7 +7515,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -7547,7 +7547,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -7577,7 +7577,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -7607,7 +7607,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -7674,7 +7674,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -7804,7 +7804,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente usa Dropbox, verificare che i file siano sincronizzati.",
       "sources": [
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
       ]
@@ -7836,7 +7836,7 @@
       },
       "recommended": true,
       "reason": "Software promozionale o in prova preinstallato dal produttore.",
-      "warning": "",
+      "warning": "Se il cliente usa Dropbox, verificare che i file siano sincronizzati.",
       "sources": [
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",
         "https://help.dropbox.com/installs/uninstall-dropbox"
@@ -7865,7 +7865,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -7895,7 +7895,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -7925,7 +7925,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
       ]
@@ -8080,7 +8080,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8140,7 +8140,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8205,7 +8205,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8235,7 +8235,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/arcadesdude/BRU"
@@ -8264,7 +8264,7 @@
       },
       "recommended": true,
       "reason": "App di streaming sponsorizzata.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
       ]
@@ -8292,7 +8292,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8414,7 +8414,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8511,7 +8511,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
       ]
@@ -8635,7 +8635,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8665,7 +8665,7 @@
       },
       "recommended": true,
       "reason": "App calendario di terze parti distribuita come app promozionale.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://apps.microsoft.com/detail/9wzdncrdr0sf",
         "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9WZDNCRDR0SF",
@@ -8696,7 +8696,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8726,7 +8726,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Verificare che il cliente non vi abbia salvato password.",
       "sources": [
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"
       ]
@@ -8754,7 +8754,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8784,7 +8784,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8814,7 +8814,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8874,7 +8874,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8935,7 +8935,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -8995,7 +8995,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "I disegni salvati solo nell'app andrebbero persi.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -9025,7 +9025,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -9150,7 +9150,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -9213,7 +9213,7 @@
       },
       "recommended": true,
       "reason": "Software promozionale o in prova preinstallato dal produttore.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://support.wildtangent.com/",
         "https://github.com/arcadesdude/BRU"
@@ -9242,7 +9242,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -9302,7 +9302,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -9332,7 +9332,7 @@
       },
       "recommended": true,
       "reason": "App di terze parti preinstallata o installata automaticamente da Windows (contenuti sponsorizzati); reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/Sycnex/Windows10Debloater",
@@ -9474,8 +9474,8 @@
         "models": []
       },
       "recommended": true,
-      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
-      "warning": "Non sono driver: sono programmi che propongono aggiornamenti a pagamento. I driver installati restano.",
+      "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale. Non sono driver: sono programmi che propongono aggiornamenti a pagamento. I driver installati restano.",
+      "warning": "",
       "sources": [
         "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
         "https://learn.microsoft.com/en-us/defender-xdr/criteria"
@@ -9512,7 +9512,7 @@
       },
       "recommended": true,
       "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
-      "warning": "",
+      "warning": "Se il cliente ha acquistato la licenza, chiedere prima di rimuoverlo.",
       "sources": [
         "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
         "https://learn.microsoft.com/en-us/defender-xdr/criteria"
@@ -9751,7 +9751,7 @@
       },
       "recommended": true,
       "reason": "Software potenzialmente indesiderato (PUP): tipicamente installato in bundle, con pubblicita' o avvisi allarmistici, senza beneficio reale.",
-      "warning": "",
+      "warning": "Verificare che il cliente non lo usi come browser (segnalibri, password).",
       "sources": [
         "https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus",
         "https://learn.microsoft.com/en-us/defender-xdr/criteria"
@@ -10073,7 +10073,7 @@
       },
       "recommended": true,
       "reason": "Assistente vocale Samsung, ridondante su PC.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"

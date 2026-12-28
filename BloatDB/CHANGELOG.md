@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — avvertenze per i PC dei clienti
+
+- 49 voci consigliate hanno ora un'avvertenza: giochi con progressi, app che il cliente potrebbe usare, programmi con file o licenze. Restano consigliate sui PC nuovi; il debloat automatico di Debloat Modern 3.2 non le tocca sui PC dei clienti.
+- Driver Support / Driver Easy: la nota sui driver passa dall'avvertenza al motivo, perché non è un rischio della rimozione.
+
 ## 0.5.0 — McAfee riconosciuto in tutte le varianti
 
 - McAfee: i nomi dei prodotti diventano prefissi, così vengono riconosciute anche le varianti con edizione, anno o simboli (`McAfee® Total Protection`, `McAfee LiveSafe 2025`…). Aggiunti Multi Access, Smart AV, `McAfee Web Advisor` e Web Boost, l'AppX `McAfeeWPSSparsePackage` e il publisher `McAfee`.

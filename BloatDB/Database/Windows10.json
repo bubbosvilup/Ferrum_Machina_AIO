@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "entries": [
     {
       "id": "ms.3dbuilder",
@@ -694,7 +694,7 @@
       },
       "recommended": true,
       "reason": "App di scansione dismessa.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -839,7 +839,7 @@
       },
       "recommended": true,
       "reason": "App aziendale raramente necessaria su PC consumer.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -984,7 +984,7 @@
       },
       "recommended": true,
       "reason": "Gioco con pubblicita' preinstallato; reinstallabile dal Microsoft Store.",
-      "warning": "",
+      "warning": "Se il cliente ci gioca, può perdere i progressi.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -1361,7 +1361,7 @@
       },
       "recommended": true,
       "reason": "Lettore video Store dismesso; Lettore multimediale e altri lettori lo sostituiscono.",
-      "warning": "",
+      "warning": "Se il cliente ha acquistato film nello Store Microsoft, serve per guardarli.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"

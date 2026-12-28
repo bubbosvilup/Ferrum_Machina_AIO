@@ -177,5 +177,19 @@ try { $rt = Get-FMRemoteText $FMDbUrl $FMDbMaxBytes 8000 | ConvertFrom-Json; $re
 $info = Get-FMDatabase
 Assert ($null -ne $info.Db) 'Get-FMDatabase restituisce sempre un DB valido (online o incorporato)'
 Write-Host "Info: $remoteNote -> usato $($info.Source)"
+# Modo automatico: scelta delle voci e riconoscimento dei disinstallatori
+$mk = { param($cat, $rec, $w) [pscustomobject]@{ Category = $cat; Recommended = $rec; Warning = $w } }
+$mix = @((& $mk 'promotion' $true ''), (& $mk 'optional_app' $true 'x'), (& $mk 'optional_app' $false ''), (& $mk 'security_trial' $true ''), (& $mk 'hardware_utility' $false ''))
+Assert (@(Select-FMAuto $mix 1).Count -eq 2) 'PC nuovo: solo consigliate promozionali o opzionali'
+Assert (@(Select-FMAuto $mix 2).Count -eq 1) 'PC del cliente: esclude quelle con avvertenza'
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N')); [void](New-Item -ItemType Directory -Path $tmp)
+try {
+    [IO.File]::WriteAllText((Join-Path $tmp 'unins000.exe'), 'MZ'); Assert ((Get-FMInstallerKind (Join-Path $tmp 'unins000.exe')) -eq '') 'unins000 senza .dat: sconosciuto'
+    [IO.File]::WriteAllText((Join-Path $tmp 'unins000.dat'), 'x'); Assert ((Get-FMInstallerKind (Join-Path $tmp 'unins000.exe')) -eq 'Inno') 'Inno Setup'
+    [IO.File]::WriteAllText((Join-Path $tmp 'u.exe'), ('MZ' + ('x' * 100000) + 'NullsoftInst')); Assert ((Get-FMInstallerKind (Join-Path $tmp 'u.exe')) -eq 'NSIS') 'NSIS'
+    [IO.File]::WriteAllText((Join-Path $tmp 'altro.exe'), 'MZ'); Assert ((Get-FMInstallerKind (Join-Path $tmp 'altro.exe')) -eq '') 'altro: sconosciuto'
+    Assert ((Get-FMInstallerKind (Join-Path $tmp 'manca.exe')) -eq '') 'file assente: sconosciuto'
+} finally { Remove-Item -LiteralPath $tmp -Recurse -Force }
+
 Write-Host ("Test superati: {0}, falliti: {1}" -f $script:pass, $script:fail)
 if ($script:fail) { exit 1 }

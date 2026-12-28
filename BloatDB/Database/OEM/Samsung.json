@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "entries": [
     {
       "id": "samsung.account",
@@ -89,7 +89,7 @@
       },
       "recommended": true,
       "reason": "Assistente vocale Samsung, ridondante su PC.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1"

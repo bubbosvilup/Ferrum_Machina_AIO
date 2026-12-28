@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "entries": [
     {
       "id": "asus.aisuite",
@@ -623,7 +623,7 @@
       },
       "recommended": true,
       "reason": "Servizio cloud ASUS dismesso.",
-      "warning": "",
+      "warning": "Se il cliente vi salva file, verificare che siano sincronizzati.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/arcadesdude/BRU"

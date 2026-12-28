@@ -16,7 +16,7 @@ ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Tagliando.ps1"
 OUT = ROOT / "Windows" / "Ottimizzazione" / "FM_Tagliando_PC.fmp"
 VERSION = "1.0.0"
-PROC_VERSION = "1.1.0"
+PROC_VERSION = "1.2.0"
 INCLUDED = [
     ("radiografia", ROOT / "Windows" / "Diagnostica" / "FM_Radiografia.fmp", "fm-win-health-xray"),
     ("debloat", ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp", "fm-win-oem-debloat"),
@@ -85,7 +85,7 @@ def main():
         "name": "Tagliando PC",
         "description": (
             "Lavorazione standard per i PC lenti o da revisionare: 1) Radiografia controlla la salute (sola lettura); "
-            "2) Debloat Modern rimuove il software promozionale; 3) Controllo avvio spegne i programmi superflui "
+            "2) Debloat Modern, tasto 2, toglie da solo il software promozionale; 3) Controllo avvio spegne i programmi superflui "
             "all'accensione; 4) Update Manager, modo PC del cliente, installa gli aggiornamenti e segnala i driver, riavvii "
             "compresi; 5) Tagliando pulisce, ripara e ottimizza Windows e crea il report prima/dopo. Ogni passo va "
             "avviato dal tecnico e si può saltare: aspettare la fine di Update Manager prima del Tagliando."

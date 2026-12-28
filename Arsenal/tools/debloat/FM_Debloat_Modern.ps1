@@ -1,10 +1,11 @@
-# FM Debloat Modern 3.1 - Windows PowerShell 5.1 - Windows 10/11
-# Mostra solo il software riconosciuto da BloatDB; il tecnico sceglie e conferma.
+# FM Debloat Modern 3.2 - Windows PowerShell 5.1 - Windows 10/11
+# Mostra solo il software riconosciuto da BloatDB. Un tasto avvia la rimozione automatica delle voci sicure; in alternativa sceglie il tecnico.
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '3.1.1'
+$FMVersion = '3.2.0'
 $FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/Ferrum_Machina_AIO/main/BloatDB/database.json'
 $FMDbMaxBytes = 4194304
+$FMAutoMinutes = 10
 $FMEmbeddedDb = '__FM_EMBEDDED_DB__'
 
 $FMCategories = @{
@@ -434,12 +435,19 @@ function Show-FMDetail([object]$C) {
     Write-Host "Fonti: $($C.Sources -join ' ; ')"
 }
 
+# Scarta i tasti rimasti in coda, per esempio un Invio di troppo o la coda di un incolla.
+function Clear-FMKeys { try { $Host.UI.RawUI.FlushInputBuffer() } catch { $null = $_ } }
+function Read-FMKey { return [string]$Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown').Character }
+
+# Una sola domanda: basta premere S o N, gli altri tasti vengono ignorati senza ripeterla.
 function Read-FMYesNo([string]$Prompt) {
+    Clear-FMKeys
+    Write-Host "$Prompt " -NoNewline
     while ($true) {
-        $a = "$(Read-Host $Prompt)".Trim()
-        if ($a -match '^[sS]$') { return $true }
-        if ($a -match '^[nN]$') { return $false }
-        Write-Host 'Rispondere s oppure n.'
+        # Dove il tasto singolo non e' disponibile (per esempio ISE) si risponde con Invio.
+        try { $a = Read-FMKey } catch { $a = "$(Read-Host)".Trim() }
+        if ($a -match '^[sS]$') { Write-Host 's'; return $true }
+        if ($a -match '^[nN]$') { Write-Host 'n'; return $false }
     }
 }
 
@@ -496,12 +504,20 @@ function Test-FMExePath([string]$Exe, [object]$D) {
 
 function Test-FMDesktopPresent([object]$D) { return (Test-Path -LiteralPath $D.KeyPath) }
 
-function Invoke-FMMsi([object]$C, [string]$Code) {
+# Attende la fine di un processo. In automatico non oltre il limite: il processo non viene interrotto.
+function Wait-FMProcess([object]$Process, [bool]$Auto) {
+    if (-not $Auto) { $Process.WaitForExit(); return $true }
+    return [bool]$Process.WaitForExit($FMAutoMinutes * 60000)
+}
+
+function Invoke-FMMsi([object]$C, [string]$Code, [bool]$Auto) {
     $msiexec = "$($env:windir.TrimEnd('\'))\System32\msiexec.exe"
-    for ($try = 1; $try -le 3; $try++) {
-        $p = Start-Process -FilePath $msiexec -ArgumentList @('/x', $Code, '/passive', '/norestart') -PassThru
+    $ui = if ($Auto) { '/qn' } else { '/passive' }
+    $max = if ($Auto) { 15 } else { 3 }
+    for ($try = 1; $try -le $max; $try++) {
+        $p = Start-Process -FilePath $msiexec -ArgumentList @('/x', $Code, $ui, '/norestart') -PassThru
         $null = $p.Handle   # PowerShell 5.1: senza handle in cache ExitCode puo' risultare vuoto
-        $p.WaitForExit()
+        if (-not (Wait-FMProcess $p $Auto)) { throw "disinstallazione ancora in corso dopo $FMAutoMinutes minuti: controllare a mano" }
         if ($p.ExitCode -ne 1618) { return $p.ExitCode }
         Write-Host 'Altra installazione in corso, attendo 20 secondi...'
         Start-Sleep -Seconds 20
@@ -509,7 +525,44 @@ function Invoke-FMMsi([object]$C, [string]$Code) {
     return 1618
 }
 
-function Invoke-FMRemoval([object]$C, [System.Collections.Generic.List[object]]$Results) {
+# Tipo di disinstallatore riconoscibile con certezza: solo per questi si conosce l'opzione silenziosa.
+function Get-FMInstallerKind([string]$Exe) {
+    if ([IO.Path]::GetFileName($Exe) -match '^unins\d{3}\.exe$' -and (Test-Path -LiteralPath ([IO.Path]::ChangeExtension($Exe, '.dat')) -PathType Leaf)) { return 'Inno' }
+    $stream = $null
+    try {
+        $stream = New-Object IO.FileStream($Exe, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+        $buf = New-Object byte[] ([int][math]::Min(4MB, $stream.Length)); $n = 0
+        while ($n -lt $buf.Length) { $k = $stream.Read($buf, $n, $buf.Length - $n); if ($k -le 0) { break }; $n += $k }
+        if ([Text.Encoding]::ASCII.GetString($buf, 0, $n).Contains('NullsoftInst')) { return 'NSIS' }
+    } catch { $null = $_ } finally { if ($stream) { $stream.Dispose() } }
+    return ''
+}
+
+# Comando senza finestre: la riga silenziosa del produttore, oppure l'opzione standard di Inno Setup e NSIS.
+function Get-FMSilentCommand([object]$D) {
+    $quiet = [bool]$D.QuietUninstallString
+    $parts = Split-FMCommandLine $(if ($quiet) { $D.QuietUninstallString } else { $D.UninstallString })
+    if (-not $parts -and $quiet) { $quiet = $false; $parts = Split-FMCommandLine $D.UninstallString }
+    if (-not $parts) { throw 'disinstallatore non utilizzabile in automatico' }
+    $exe = $parts[0]; $a = "$($parts[1])"
+    $bad = Test-FMExePath $exe $D
+    if ($bad) { throw $bad }
+    $sig = Get-AuthenticodeSignature -LiteralPath $exe
+    if ($sig.Status -ne 'Valid') { throw "firma del disinstallatore non valida ($($sig.Status))" }
+    $kind = Get-FMInstallerKind $exe
+    if ($kind -eq 'Inno') { $a = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' }
+    elseif (-not $quiet -and $kind -eq 'NSIS') { $a = "$a /S".Trim() }
+    elseif (-not $quiet) { throw 'il disinstallatore richiede la sua finestra' }
+    return [pscustomobject]@{ Exe = $exe; Arguments = $a }
+}
+
+# Alcuni disinstallatori finiscono in un processo separato: attende fino a un minuto che la voce sparisca.
+function Wait-FMDesktopGone([object]$D) {
+    for ($i = 0; $i -lt 30; $i++) { if (-not (Test-FMDesktopPresent $D)) { return $true }; Start-Sleep -Seconds 2 }
+    return (-not (Test-FMDesktopPresent $D))
+}
+
+function Invoke-FMRemoval([object]$C, [System.Collections.Generic.List[object]]$Results, [bool]$Auto = $false) {
     $state = [pscustomobject]@{ Name = $C.Label; Kind = $C.Kind; Outcome = ''; Note = ''; Reboot = $false; Stop = $false; Candidate = $C }
     try {
         if ($C.Kind -eq 'AppX') {
@@ -534,10 +587,20 @@ function Invoke-FMRemoval([object]$C, [System.Collections.Generic.List[object]]$
             if ("$([string]$now.DisplayName)".Trim() -ne $d.Name -or "$([string]$now.UninstallString)".Trim() -ne $d.UninstallString) { throw 'voce modificata dopo la scansione' }
             $code = Get-FMMsiCode $d
             if ($code) {
-                $exit = Invoke-FMMsi $C $code
+                $exit = Invoke-FMMsi $C $code $Auto
                 $state.Note = "msiexec codice $exit"
                 if ($exit -in @(3010, 1641)) { $state.Reboot = $true }
                 if ($exit -eq 1641) { $state.Stop = $true }
+            } elseif ($Auto) {
+                $cmd = Get-FMSilentCommand $d
+                $opts = @{ FilePath = $cmd.Exe; PassThru = $true }
+                if ($cmd.Arguments) { $opts.ArgumentList = $cmd.Arguments }
+                $p = Start-Process @opts
+                $null = $p.Handle
+                if (-not (Wait-FMProcess $p $true)) { throw "disinstallatore ancora aperto dopo $FMAutoMinutes minuti: completarlo a mano" }
+                $state.Note = "codice $($p.ExitCode)"
+                if ($p.ExitCode -in @(3010, 1641)) { $state.Reboot = $true }
+                if ($p.ExitCode -eq 1641) { $state.Stop = $true }
             } else {
                 $line = if ($d.QuietUninstallString) { $d.QuietUninstallString } else { $d.UninstallString }
                 if (-not $line) { throw 'nessun disinstallatore registrato: rimuovere da Impostazioni > App' }
@@ -550,7 +613,7 @@ function Invoke-FMRemoval([object]$C, [System.Collections.Generic.List[object]]$
                 $sig = Get-AuthenticodeSignature -LiteralPath $exe
                 if ($sig.Status -ne 'Valid') {
                     Write-Warning "Firma del disinstallatore non valida ($($sig.Status)): $exe"
-                    if ((Read-Host 'Avviarlo comunque? [s/N]').Trim() -notmatch '^[sS]$') { $state.Outcome = 'Saltato'; $state.Note = 'firma non valida'; $Results.Add($state); return $state }
+                    if (-not (Read-FMYesNo 'Avviarlo comunque? Premi S o N:')) { $state.Outcome = 'Saltato'; $state.Note = 'firma non valida'; $Results.Add($state); return $state }
                 }
                 if ($line -eq $d.UninstallString -and -not $d.QuietUninstallString) { Write-Host 'Si apre il disinstallatore del produttore: completare la procedura nella sua finestra.' -ForegroundColor Yellow }
                 # Attende solo il disinstallatore, non eventuali processi figli (es. browser con sondaggio).
@@ -563,7 +626,7 @@ function Invoke-FMRemoval([object]$C, [System.Collections.Generic.List[object]]$
                 if ($p.ExitCode -in @(3010, 1641)) { $state.Reboot = $true }
                 if ($p.ExitCode -eq 1641) { $state.Stop = $true }
             }
-            Start-Sleep -Seconds 2
+            if ($Auto) { [void](Wait-FMDesktopGone $d) } else { Start-Sleep -Seconds 2 }
             if (Test-FMDesktopPresent $d) { $state.Outcome = 'Ancora presente'; $state.Note += ' (puo'' completarsi dopo il riavvio o richiedere la finestra del disinstallatore)' }
             else { $state.Outcome = 'Rimosso' }
         }
@@ -585,6 +648,142 @@ function Test-FMHost {
         return $false
     }
     return $true
+}
+
+# --- Modo automatico ---------------------------------------------------------------------------------
+$FMModes = @{ 1 = 'PC nuovo'; 2 = 'PC del cliente' }
+
+# PC nuovo: tutte le voci consigliate. PC del cliente: solo quelle consigliate e senza avvertenze.
+function Select-FMAuto([object[]]$Items, [int]$Mode) {
+    return @($Items | Where-Object { $_.Recommended -and @('promotion', 'optional_app') -contains $_.Category -and ($Mode -eq 1 -or -not $_.Warning) })
+}
+
+function Get-FMItemName([object]$C) {
+    if ($C.Kind -eq 'Desktop' -and $C.Data.Name) { return [string]$C.Data.Name }
+    return [string]$C.Label
+}
+
+function Set-FMAwake {
+    try {
+        if (-not ('FMDebloat.Power' -as [type])) { Add-Type -Namespace FMDebloat -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);' }
+        [void][FMDebloat.Power]::SetThreadExecutionState([uint32]2147483649)
+    } catch { $null = $_ }
+}
+function Clear-FMAwake { try { [void][FMDebloat.Power]::SetThreadExecutionState([uint32]2147483648) } catch { $null = $_ } }
+
+function Get-FMReportHtml([object]$Run) {
+    $e = { param($t) [System.Net.WebUtility]::HtmlEncode([string]$t) }
+    $ok = @($Run.Results | Where-Object { $_.Outcome -eq 'Rimosso' })
+    $ko = @($Run.Results | Where-Object { $_.Outcome -ne 'Rimosso' })
+    $sb = New-Object Text.StringBuilder
+    $add = { param($t) [void]$sb.Append($t) }
+    $table = { param($title, $h1, $h2, $rows)
+        if (@($rows).Count) {
+            & $add "<h2>$title</h2><table><tr><th>$h1</th><th>$h2</th></tr>"
+            foreach ($x in @($rows)) { & $add ('<tr><td>' + (& $e $x[0]) + '</td><td>' + (& $e $x[1]) + '</td></tr>') }
+            & $add '</table>'
+        }
+    }
+    & $add ('<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Debloat ' + (& $e $Run.Computer) + '</title><style>')
+    & $add 'body{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#1d2329;background:#eef1f3;margin:0}main{max-width:820px;margin:24px auto;background:#fff;padding:32px 40px}h1{margin:0;font-size:28px}h2{font-size:19px;margin:30px 0 8px}.sub{color:#56616b;margin:4px 0 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid #dde2e6;vertical-align:top;overflow-wrap:anywhere}th{color:#56616b;font-weight:600}.b{font-weight:600}.ok{color:#17703a}.warn{color:#935800}.fail{color:#b3261e}li{margin:6px 0}footer{margin-top:30px;color:#56616b;font-size:13px}@media(max-width:600px){main{margin:0;padding:20px 16px}}@media print{body{background:#fff}main{margin:0;padding:0;max-width:none}tr,li{break-inside:avoid}}'
+    & $add ('</style></head><body><main><h1>Rimozione dei programmi superflui</h1><p class="sub">' + (& $e "$($Run.Computer) - $($Run.Model) - Windows $($Run.Os)") + '<br>' + (& $e $Run.Started.ToString('dd/MM/yyyy HH:mm')) + '</p>')
+    if ($Run.Status -eq 'incorso') { & $add '<p class="b fail">Rimozione non terminata: rilanciare il Debloat.</p>' }
+    elseif ($Run.Status -eq 'riavvio') { & $add '<p class="b fail">Interrotto da un riavvio richiesto da un disinstallatore: rilanciare il Debloat.</p>' }
+    elseif ($ko.Count) { & $add '<p class="b warn">Completato, ma alcuni programmi sono da togliere a mano.</p>' }
+    else { & $add '<p class="b ok">Completato.</p>' }
+    & $add ('<table><tr><td>Rimossi</td><td class="b">' + $ok.Count + ' su ' + $Run.Planned + '</td></tr><tr><td>Modo</td><td>' + (& $e $FMModes[$Run.Mode]) + '</td></tr><tr><td>Punto di ripristino</td><td>' + $(if ($Run.Restore) { 'Creato' } else { 'Non creato' }) + '</td></tr><tr><td>Riavvio</td><td>' + $(if ($Run.Reboot) { 'Necessario' } else { 'Non richiesto' }) + '</td></tr></table>')
+    & $table 'Da togliere a mano' 'Programma' 'Motivo' @($ko | ForEach-Object { , @($_.Name, $(if ($_.Note) { $_.Note } else { $_.Outcome })) })
+    & $table 'Lasciati: da valutare' 'Programma' 'Motivo' @($Run.Left | ForEach-Object { , @((Get-FMItemName $_), $(if ($_.Warning) { $_.Warning } else { "$($FMCategories[$_.Category]): decide il tecnico." })) })
+    & $table 'Rimossi' 'Programma' 'Tipo' @($ok | ForEach-Object { , @($_.Name, $(if ($_.Kind -eq 'AppX') { 'App' } else { 'Programma' })) })
+    if (@($Run.Unknown).Count) {
+        & $add '<h2>Software del produttore non classificato</h2><ul>'
+        foreach ($x in $Run.Unknown) { & $add ('<li>' + (& $e $x) + '</li>') }
+        & $add '</ul>'
+    }
+    & $add ('<footer>Ferrum Machina, Debloat Modern ' + $FMVersion + ', BloatDB ' + (& $e $Run.Database) + '</footer></main></body></html>')
+    return $sb.ToString()
+}
+
+# Desktop pubblico: visibile a tutti gli utenti del PC. Riscritto dopo ogni rimozione, cosi' resta anche se il lavoro si interrompe.
+function Save-FMReport([object]$Run) {
+    try {
+        $name = 'FM_Debloat_{0}_{1}.html' -f ($Run.Computer -replace '[^A-Za-z0-9_-]', '_'), $Run.Started.ToString('yyyyMMdd_HHmmss')
+        $file = Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) $name
+        [IO.File]::WriteAllText($file, (Get-FMReportHtml $Run), (New-Object Text.UTF8Encoding($true)))
+        return $file
+    } catch { Write-Warning "Report non salvato: $($_.Exception.Message)"; return '' }
+}
+
+function Show-FMPlan([object[]]$Items) {
+    $new = @(Select-FMAuto $Items 1)
+    if ($new.Count) {
+        Write-Host "`nSI TOLGONO DA SOLI:" -ForegroundColor Cyan
+        foreach ($c in $new) {
+            if ($c.Warning) { Write-Host (' ? {0}' -f (Get-FMItemName $c)) -ForegroundColor Yellow } else { Write-Host (' - {0}' -f (Get-FMItemName $c)) -ForegroundColor Green }
+        }
+        if (@($new | Where-Object Warning).Count) { Write-Host ' ? = potrebbe servire al cliente: si toglie solo sui PC nuovi' -ForegroundColor Yellow }
+    }
+    $rest = $Items.Count - $new.Count
+    if ($rest) { Write-Host "`nAltri $rest programmi riconosciuti restano: finiscono nel report." }
+}
+
+# Una sola domanda, a tasto singolo: 1 o 2 fanno partire subito la rimozione.
+function Read-FMMode([object[]]$Items) {
+    Write-Host ''
+    Write-Host ('1 = PC NUOVO        toglie {0}' -f @(Select-FMAuto $Items 1).Count) -ForegroundColor Green
+    Write-Host ('2 = PC DEL CLIENTE  toglie {0}' -f @(Select-FMAuto $Items 2).Count) -ForegroundColor Green
+    Write-Host '3 = Scelgo io       elenco completo'
+    Write-Host 'Q = Esci senza modifiche'
+    Clear-FMKeys
+    Write-Host 'Premi 1, 2, 3 o Q (1 e 2 partono subito): ' -NoNewline
+    while ($true) {
+        try { $a = Read-FMKey } catch { $a = "$(Read-Host)".Trim() }
+        if ($a -match '^[123qQ]$') { Write-Host $a; return $a.ToUpperInvariant() }
+    }
+}
+
+function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found, [string]$Database) {
+    $plan = @(Select-FMAuto $Items $Mode)
+    $plan = @($plan | Where-Object { $_.Kind -eq 'AppX' }) + @($plan | Where-Object { $_.Kind -ne 'AppX' } | Sort-Object Rank)
+    $results = New-Object 'System.Collections.Generic.List[object]'
+    $run = [pscustomobject]@{
+        Computer = [string]$env:COMPUTERNAME; Model = "$($Sys.RawManufacturer) $(@($Sys.Models)[0])".Trim(); Os = "$($Sys.Os) build $($Sys.Build)"
+        Started = (Get-Date); Mode = $Mode; Status = 'incorso'; Restore = $false; Reboot = $false; Planned = $plan.Count
+        Results = $results; Left = @($Items | Where-Object { $plan -notcontains $_ }); Unknown = @($Found.Unknown); Database = $Database
+    }
+    if ($plan.Count) {
+        Write-Host "`nLavoro da solo: si puo' lasciare il PC." -ForegroundColor Green
+        Set-FMAwake
+        try {
+            Write-Host 'Creazione punto di ripristino...'
+            $run.Restore = [bool](New-FMRestorePoint)
+            $n = 0
+            foreach ($c in $plan) {
+                $n++
+                Write-Host ('[{0}/{1}] {2}' -f $n, $plan.Count, (Get-FMItemName $c)) -ForegroundColor Cyan
+                $s = Invoke-FMRemoval $c $results $true
+                $s.Name = Get-FMItemName $c
+                if ($s.Outcome -ne 'Rimosso') { Write-Host "    $($s.Outcome): $($s.Note)" -ForegroundColor Yellow }
+                if ($s.Reboot) { $run.Reboot = $true }
+                [void](Save-FMReport $run)
+                if ($s.Stop) { $run.Status = 'riavvio'; break }
+            }
+            # Ultimo controllo: qualche disinstallatore finisce in ritardo.
+            foreach ($s in @($results | Where-Object { $_.Outcome -ne 'Rimosso' -and $_.Kind -eq 'Desktop' })) {
+                if (-not (Test-FMDesktopPresent $s.Candidate.Data)) { $s.Outcome = 'Rimosso'; $s.Note = '' }
+            }
+        } finally { Clear-FMAwake }
+    }
+    if ($run.Status -eq 'incorso') { $run.Status = 'finito' }
+    $file = Save-FMReport $run
+    $ko = @($results | Where-Object { $_.Outcome -ne 'Rimosso' })
+    Write-Host "`n========== FINITO ==========" -ForegroundColor Cyan
+    Write-Host ('Rimossi: {0} su {1}' -f ($results.Count - $ko.Count), $plan.Count) -ForegroundColor Green
+    if ($ko.Count) { Write-Host 'Da togliere a mano:' -ForegroundColor Yellow; foreach ($s in $ko) { Write-Host " - $($s.Name): $($s.Note)" -ForegroundColor Yellow } }
+    if ($run.Left.Count) { Write-Host "Lasciati, da valutare: $($run.Left.Count) (vedi report)" }
+    if ($run.Status -eq 'riavvio') { Write-Warning 'Un disinstallatore riavvia il PC: poi rilanciare il Debloat.' }
+    elseif ($run.Reboot) { Write-Warning 'Serve un riavvio per completare.' }
+    if ($file) { Write-Host "Report: $file" }
 }
 
 function Invoke-FMDebloat {
@@ -617,12 +816,17 @@ function Start-FMSession {
         if ($r.Unknown.Count) { Write-Host "`nSoftware del produttore non classificato (solo informativo):"; $r.Unknown | ForEach-Object { Write-Host " - $_" } }
         return
     }
+    Show-FMPlan $items
+    $mode = Read-FMMode $items
+    if ($mode -eq 'Q') { Write-Host 'Annullato: nessuna modifica.'; return }
+    if ($mode -ne '3') { Start-FMAuto $items ([int]$mode) $sys $r ([string]$dbInfo.Db.version); return }
     while ($true) {
         Show-FMList $items
         $sel = @($items | Where-Object Selected).Count
         Write-Host "`nSelezionati: $sel su $($items.Count).  (!) = leggere l'avvertenza con D" -ForegroundColor Cyan
         Write-Host 'Numeri o intervalli (es. 1,4,7-9) = cambia selezione | P = solo consigliati | T = tutti | N = nessuno'
         Write-Host 'D numero = dettagli | U = non classificati | V = protetti | A = avanti | Q = esci senza modifiche'
+        Clear-FMKeys
         $ans = "$(Read-Host 'Scelta')".Trim()
         if ($ans -match '^[Qq]$') { Write-Host 'Annullato: nessuna modifica.'; return }
         if ($ans -match '^[Aa]$') { break }
@@ -644,11 +848,11 @@ function Start-FMSession {
         if ($c.Warning) { Write-Host ("     ! {0}" -f $c.Warning) -ForegroundColor Yellow }
     }
     Write-Host 'Le app AppX vengono rimosse per tutti gli utenti. Alcuni programmi aprono il proprio disinstallatore.'
-    if (-not (Read-FMYesNo 'Sei sicuro? (s/n)')) { Write-Host 'Annullato: nessuna modifica.'; return }
-    if (Read-FMYesNo 'Crea punto di ripristino? (s/n)') {
+    if (-not (Read-FMYesNo 'Sei sicuro? Premi S o N:')) { Write-Host 'Annullato: nessuna modifica.'; return }
+    if (Read-FMYesNo 'Crea punto di ripristino? Premi S o N:') {
         Write-Host 'Creazione punto di ripristino...'
         if (New-FMRestorePoint) { Write-Host 'Punto di ripristino creato.' -ForegroundColor Green }
-        elseif ("$(Read-Host 'Continuare senza punto di ripristino? [s/N]')".Trim() -notmatch '^[sS]$') { Write-Host 'Annullato: nessuna modifica.'; return }
+        elseif (-not (Read-FMYesNo 'Continuare senza punto di ripristino? Premi S o N:')) { Write-Host 'Annullato: nessuna modifica.'; return }
     }
     $results = New-Object 'System.Collections.Generic.List[object]'
     $ordered = @($selected | Where-Object { $_.Kind -eq 'AppX' }) + @($selected | Where-Object { $_.Kind -ne 'AppX' } | Sort-Object Rank)

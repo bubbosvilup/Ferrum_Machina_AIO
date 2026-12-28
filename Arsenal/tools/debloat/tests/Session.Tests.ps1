@@ -51,18 +51,28 @@ function Test-Path { param($LiteralPath, $PathType) if ($script:present.Contains
 function New-ItemProperty { $script:log.Add('New-ItemProperty') }
 function Set-ItemProperty { $script:log.Add('Set-ItemProperty') }
 function Remove-ItemProperty { $script:log.Add('Remove-ItemProperty') }
-function Checkpoint-Computer { $script:log.Add('Checkpoint-Computer') }
+$script:noRestore = $false
+function Checkpoint-Computer { $script:log.Add('Checkpoint-Computer'); if ($script:noRestore) { throw 'disattivato' } }
 function Start-Sleep { }
 function Test-FMExePath { return $null }
-function Get-AuthenticodeSignature { [pscustomobject]@{ Status = 'Valid' } }
+function Clear-FMKeys { }
+function Read-FMKey { return (Read-Host 'tasto') }
+function Set-FMAwake { }
+function Clear-FMAwake { }
+$script:hang = $false; $script:kinds = @{}; $script:signature = 'Valid'
+function Get-FMInstallerKind([string]$Exe) { foreach ($k in $script:kinds.Keys) { if ($Exe -like "*$k*") { return $script:kinds[$k] } }; return '' }
+$script:html = ''
+function Save-FMReport([object]$Run) { $script:run = $Run; $script:html = Get-FMReportHtml $Run; $script:log.Add('Report'); return 'C:\Users\Public\Desktop\r.html' }
+function Get-AuthenticodeSignature { [pscustomobject]@{ Status = $script:signature } }
 function Start-Process {
     param($FilePath, $ArgumentList, [switch]$PassThru, [switch]$Wait)
     $script:log.Add("Start-Process $FilePath | $($ArgumentList -join ' ')")
     if ("$ArgumentList" -like '*11111111*') { $script:present['K1'] = $false }
     if ($FilePath -like '*WebAdvisor*' -and "$ArgumentList" -eq '/s') { $script:present['K2'] = $false }
+    if ($FilePath -like '*WildTangent*' -and "$ArgumentList" -eq '/S') { $script:present['K4'] = $false }
     if ($FilePath -like '*mcuihost*') { $script:present['K3'] = $false }
     $o = [pscustomobject]@{ ExitCode = 0 }
-    $o | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value { }
+    $o | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value { param($Ms) return (-not $script:hang) }
     return $o
 }
 $script:answers = New-Object 'System.Collections.Generic.Queue[string]'
@@ -71,7 +81,7 @@ function Write-Host { param([Parameter(ValueFromRemainingArguments)]$Rest) if ($
 
 # --- Scenario 1: preselezione consigliata + punto di ripristino
 New-World
-foreach ($a in @('D 1', '', 'U', '', 'V', '', 'P', 'A', 's', 'S', '')) { $script:answers.Enqueue($a) }
+foreach ($a in @('3', 'D 1', '', 'U', '', 'V', '', 'P', 'A', 's', 'S', '')) { $script:answers.Enqueue($a) }
 Start-FMSession
 $L = ($script:log | Where-Object { $_ -notlike 'H: *' }) -join "`n"; if ($env:FM_TEST_VERBOSE) { [Console]::WriteLine($L) }
 Assert ($L -match 'Checkpoint-Computer') 'punto di ripristino creato'
@@ -87,7 +97,7 @@ Assert (-not $script:present['K1'] -and -not $script:present['K2'] -and $script:
 
 # --- Scenario 2: annullamento alla conferma -> nessuna modifica
 New-World
-foreach ($a in @('T', 'A', 'forse', 'n')) { $script:answers.Enqueue($a) }
+foreach ($a in @('x', '3', 'T', 'A', 'forse', 'n')) { $script:answers.Enqueue($a) }
 Start-FMSession
 Assert (-not ($script:log -match '^(Remove-|Start-Process|Checkpoint)')) 'risposta n: nessuna operazione'
 
@@ -106,7 +116,7 @@ $items = @($r.Candidates)
 $n = 0; for ($i = 0; $i -lt $items.Count; $i++) { if ($items[$i].Label -like 'McAfee (suite*') { $n = $i + 1 } }
 $w = 0; for ($i = 0; $i -lt $items.Count; $i++) { if ($items[$i].Label -like 'WildTangent*') { $w = $i + 1 } }
 Assert ($n -gt 0 -and $w -gt 0) 'McAfee e WildTangent in elenco'
-foreach ($a in @('N', "$n,$w", 'A', 's', 'n', '')) { $script:answers.Enqueue($a) }
+foreach ($a in @('3', 'N', "$n,$w", 'A', 's', 'n', '')) { $script:answers.Enqueue($a) }
 Start-FMSession
 $L = ($script:log | Where-Object { $_ -notlike 'H: *' }) -join "`n"; if ($env:FM_TEST_VERBOSE) { [Console]::WriteLine($L) }
 Assert ($L -notmatch 'Checkpoint-Computer') 'punto di ripristino saltato su richiesta'
@@ -115,6 +125,46 @@ Assert ($L -match 'WildTangent Games\\App\\Uninstall.exe') 'WildTangent avviato'
 Assert ($L -match 'Q: Completare eventuali finestre') 'ricontrollo finale richiesto per programma ancora presente'
 Assert ($L -notmatch 'BingNews') 'deselezionati non toccati'
 Assert ($script:answers.Count -eq 0) 'tutte le risposte consumate (scenario 4)'
+
+# --- Scenario 5: automatico, PC nuovo -> un tasto solo, poi nessuna domanda
+function Get-Log { return (($script:log | Where-Object { $_ -notlike 'H: *' }) -join "`n") }
+New-World; $script:kinds = @{ 'WildTangent' = 'NSIS' }
+$script:answers.Enqueue('1'); Start-FMSession; $L = Get-Log
+Assert (@($script:log -match '^Q: ').Count -eq 1) 'automatico: una sola domanda'
+Assert ($L.IndexOf('Checkpoint-Computer') -ge 0 -and $L.IndexOf('Checkpoint-Computer') -lt $L.IndexOf('Remove-Appx')) 'punto di ripristino prima delle rimozioni'
+Assert ($L -match 'Remove-AppxPackage king.com' -and $L -match 'Remove-AppxPackage Microsoft.BingNews') 'PC nuovo: app consigliate tolte, anche con avvertenza'
+Assert ($L -match 'msiexec.exe \| /x \{11111111-2222-3333-4444-555555555555\} /qn /norestart') 'MSI senza finestre'
+Assert ($L -match 'WildTangent Games\\App\\Uninstall.exe \| /S') 'NSIS silenzioso'
+Assert ($L -notmatch 'mcuihost|WebExperience|WindowsStore') 'antivirus, Widget e Store non toccati'
+Assert ($script:run.Status -eq 'finito' -and $script:run.Restore -and @($script:run.Results | Where-Object Outcome -ne 'Rimosso').Count -eq 0) 'PC nuovo: tutto rimosso'
+Assert ($script:html -match 'McAfee LiveSafe' -and $script:html -match 'Lasciati: da valutare' -and $script:html -notmatch 'Da togliere a mano') 'report: antivirus tra i lasciati'
+Assert (@($script:log -match '^Report').Count -eq $script:run.Results.Count + 1) 'report aggiornato dopo ogni rimozione'
+
+# --- Scenario 6: automatico, PC del cliente -> voci con avvertenza lasciate, anche senza punto di ripristino
+New-World; $script:noRestore = $true
+$script:answers.Enqueue('2'); Start-FMSession 3>$null; $L = Get-Log; $script:noRestore = $false
+Assert (@($script:log -match '^Q: ').Count -eq 1) 'cliente: una sola domanda'
+Assert ($L -match 'Remove-AppxPackage Microsoft.BingNews' -and $L -match 'WebAdvisor') 'cliente: voci sicure tolte'
+Assert ($L -notmatch 'king.com|WildTangent|mcuihost') 'cliente: giochi e antivirus lasciati'
+Assert (-not $script:run.Restore -and $script:html -match 'Non creato' -and $script:html -match 'perdere i progressi') 'report cliente: ripristino e motivi'
+
+# --- Scenario 7: disinstallatore che vuole la finestra, bloccato o con firma non valida -> segnalato, mai avviato o chiuso
+New-World; $script:kinds = @{}
+$script:answers.Enqueue('1'); Start-FMSession; $L = Get-Log
+Assert ($L -notmatch 'Start-Process .*WildTangent' -and $script:html -match 'Da togliere a mano' -and $script:html -match 'richiede la sua finestra') 'finestra del produttore: non avviata'
+New-World; $script:signature = 'NotSigned'
+$script:answers.Enqueue('1'); Start-FMSession; $L = Get-Log; $script:signature = 'Valid'
+Assert ($L -notmatch 'Start-Process .*WebAdvisor' -and $script:html -match 'firma del disinstallatore non valida') 'firma non valida: non avviato e nessuna domanda'
+New-World; $script:hang = $true
+foreach ($d in $script:desktop) { if ($d.KeyPath -eq 'K2') { $d.QuietUninstallString = '"C:\Program Files\McAfee\WebAdvisor\Uninstaller.exe" /lento' } }
+$script:answers.Enqueue('1'); Start-FMSession; $script:hang = $false
+$k2 = @($script:run.Results | Where-Object { $_.Name -eq 'McAfee WebAdvisor' })[0]
+Assert ($k2.Outcome -eq 'Errore' -and $k2.Note -match 'ancora aperto' -and $script:run.Status -eq 'finito') 'disinstallatore bloccato: si va avanti'
+
+# --- Scenario 8: tasto Q nel menu iniziale; tasti sbagliati ignorati
+New-World; foreach ($a in @('', '9', 'q')) { $script:answers.Enqueue($a) }
+Start-FMSession
+Assert (-not ($script:log -match '^(Remove-|Start-Process|Checkpoint|Report)') -and $script:answers.Count -eq 0) 'q: nessuna operazione'
 
 Write-Host -ForegroundColor Cyan ''
 [Console]::WriteLine(("Test sessione superati: {0}, falliti: {1}" -f $script:pass, $script:fail))
