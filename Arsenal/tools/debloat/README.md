@@ -1,4 +1,4 @@
-# FM Debloat Modern 3.2.0 — sorgenti
+# FM Debloat Modern 3.3.0 — sorgenti
 
 `Windows/Pulizia/FM_Debloat_OEM.fmp` è **generato**: non modificarlo a mano.
 
@@ -31,8 +31,8 @@ Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il mot
 
 | Tasto | Uso | Cosa toglie |
 |---|---|---|
-| `1` | PC nuovi, ricondizionati, formattati | Tutte le voci consigliate di BloatDB |
-| `2` | PC dei clienti | Solo le voci consigliate **senza avvertenza** |
+| `1` | PC nuovi, ricondizionati, formattati | Tutte le voci consigliate di BloatDB e gli antivirus in prova |
+| `2` | PC dei clienti | Solo le voci consigliate **senza avvertenza** e McAfee |
 | `3` | Scelgo io | Quelle selezionate a mano, come nella 3.1 |
 
 ## Modo automatico (1 e 2)
@@ -41,7 +41,14 @@ Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il mot
 - Rimuove le AppX per tutti gli utenti, poi gli MSI (`msiexec /x {GUID} /qn /norestart`), poi gli EXE.
 - EXE: solo senza finestre, con la `QuietUninstallString` del produttore o con l'opzione silenziosa di Inno Setup (`unins000.exe` con il suo `.dat`) e NSIS (firma `NullsoftInst` nel file). Tutto il resto, comprese le firme non valide, finisce in "Da togliere a mano".
 - Un disinstallatore fermo da 10 minuti non viene chiuso: si passa oltre e il report lo segnala.
-- Antivirus, utility del produttore, funzioni hardware e integrazioni di Windows non vengono mai toccati: sono elencati in "Lasciati: da valutare".
+- **McAfee**: sempre rimosso, per primo.
+  - La suite usa lo strumento ufficiale MCPR, scaricato da mcafee.com e controllato nella firma. Chiede un codice a video e rifiuta l'uso silenzioso, quindi il tecnico resta davanti al PC circa un minuto; la pulizia prosegue da sola. Senza rete si apre il disinstallatore di McAfee.
+  - I servizi e i driver della suite non vengono eliminati a mano: si rischia un PC senza rete o che non parte.
+  - WebAdvisor va via con `/s`. I residui (servizio, processi, cartella, estensioni imposte a Chrome ed Edge) vengono eliminati, al riavvio se in uso.
+- **Norton, Avast/AVG, Avira, TotalAV**: rimossi solo sui PC nuovi, subito dopo McAfee; se serve si apre la loro finestra. Sui PC dei clienti sono solo segnalati, perché possono essere pagati.
+- L'elenco degli antivirus rimovibili è nel motore (`$FMAutoAv`), non nel database online.
+- Dopo la rimozione di un antivirus il report dice se Microsoft Defender è attivo.
+- HP Wolf Security, utility del produttore, funzioni hardware e integrazioni di Windows non vengono mai toccati: sono elencati in "Lasciati: da valutare".
 - Report `FM_Debloat_<PC>_<data>.html` sul Desktop pubblico, riscritto dopo ogni rimozione. `FM_Chiudi.cmd` lo copia sulla chiavetta.
 - Il riavvio non viene mai avviato dallo script; se serve, è indicato.
 

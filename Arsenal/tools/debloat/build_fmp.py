@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Debloat_Modern.ps1"
 OUT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
-PACKAGE_VERSION = "3.2.0"
+PACKAGE_VERSION = "3.3.0"
 DEFAULT_DB = ROOT.parent / "BloatDB" / "database.json"
 MARKER = "__FM_EMBEDDED_DB__"
 
@@ -45,14 +45,15 @@ def main():
         sys.exit("comando oltre 1 MiB")
     command = {
         "id": "fm-win-oem-debloat",
-        "title": "Debloat Modern 3.2 - automatico, solo bloatware riconosciuto (BloatDB)",
+        "title": "Debloat Modern 3.3 - automatico, solo bloatware riconosciuto (BloatDB)",
         "description": (
             "Riconosce produttore e modello, confronta programmi e app installati con BloatDB "
             f"(copia incorporata {db['version']}, aggiornata online se disponibile, nessun dato inviato) "
             "e mostra solo il software riconosciuto. Un tasto e poi lavora da solo: 1 = PC nuovo, toglie tutte le voci "
             "consigliate; 2 = PC del cliente, lascia quelle che potrebbero servirgli; 3 = sceglie il tecnico. In "
             "automatico crea il punto di ripristino, usa solo disinstallazioni senza finestre e salva sul Desktop il "
-            "report di rimossi, lasciati e da togliere a mano. Utility hardware, antivirus e integrazioni Windows "
+            "report di rimossi, lasciati e da togliere a mano. McAfee va via sempre, per primo, con lo strumento ufficiale (un "
+            "codice da copiare); gli altri antivirus in prova solo sui PC nuovi. Utility hardware e integrazioni Windows "
             "restano a scelta del tecnico; componenti di sistema e driver sono protetti. Windows PowerShell 5.1."
         ),
         "category": "cleanup",
@@ -73,6 +74,7 @@ def main():
             "https://github.com/bubbosvilup/Ferrum_Machina_AIO/tree/main/BloatDB",
             "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
             "https://learn.microsoft.com/en-us/powershell/module/dism/remove-appxprovisionedpackage",
+            "https://download.mcafee.com/molbin/iss-loc/SupportTools/MCPR/MCPR.exe",
             "https://learn.microsoft.com/windows/win32/msi/uninstall-registry-key",
             "https://learn.microsoft.com/windows/win32/msi/standard-installer-command-line-options",
             "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/checkpoint-computer",

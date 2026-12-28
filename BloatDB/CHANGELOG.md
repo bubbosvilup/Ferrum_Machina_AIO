@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — WebAdvisor sotto falso nome, giochi e cloud
+
+- McAfee WebAdvisor: riconosciuto anche come `WebAdvisor by McAfee` e `McAfee SiteAdvisor`.
+- Giochi promozionali, Solitaire e Clipchamp: tolta l'avvertenza, si rimuovono anche sui PC dei clienti.
+- Dropbox, ASUS WebStorage, Acer Portal, Microsoft 365 (hub) e Companions: non più consigliati per la rimozione, si conservano.
+
 ## 0.6.0 — avvertenze per i PC dei clienti
 
 - 49 voci consigliate hanno ora un'avvertenza: giochi con progressi, app che il cliente potrebbe usare, programmi con file o licenze. Restano consigliate sui PC nuovi; il debloat automatico di Debloat Modern 3.2 non le tocca sui PC dei clienti.

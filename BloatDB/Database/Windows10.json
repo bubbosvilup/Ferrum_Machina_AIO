@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "entries": [
     {
       "id": "ms.3dbuilder",
@@ -663,9 +663,9 @@
         "families": [],
         "models": []
       },
-      "recommended": true,
+      "recommended": false,
       "reason": "Launcher promozionale di Microsoft 365; non contiene Word/Excel e non e' necessario per usarli.",
-      "warning": "",
+      "warning": "Serve a chi usa Microsoft 365: di norma conservarla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -984,7 +984,7 @@
       },
       "recommended": true,
       "reason": "Gioco con pubblicita' preinstallato; reinstallabile dal Microsoft Store.",
-      "warning": "Se il cliente ci gioca, può perdere i progressi.",
+      "warning": "",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"

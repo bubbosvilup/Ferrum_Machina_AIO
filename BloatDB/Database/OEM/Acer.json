@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "entries": [
     {
       "id": "acer.carecenter",
@@ -243,7 +243,7 @@
         "families": [],
         "models": []
       },
-      "recommended": true,
+      "recommended": false,
       "reason": "Servizi cloud Acer dismessi.",
       "warning": "Se il cliente vi salva foto o file, verificarne la copia.",
       "sources": [

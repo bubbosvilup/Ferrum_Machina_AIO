@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "entries": [
     {
       "id": "asus.aisuite",
@@ -621,7 +621,7 @@
         "families": [],
         "models": []
       },
-      "recommended": true,
+      "recommended": false,
       "reason": "Servizio cloud ASUS dismesso.",
       "warning": "Se il cliente vi salva file, verificare che siano sincronizzati.",
       "sources": [
