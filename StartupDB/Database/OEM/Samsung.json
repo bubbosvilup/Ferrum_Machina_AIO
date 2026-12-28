@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "oem.samsung.account",
@@ -130,6 +130,55 @@
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "samsung.desktop-tools",
+      "name": "Samsung - aggiornamento, colori e ripristino",
+      "vendor": "Samsung",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Aggiornamenti, profilo colori e copia di ripristino dei portatili Samsung.",
+      "warning": "Driver non aggiornati, colori di base e punti di ripristino mancanti.",
+      "match": {
+        "exe_names": [
+          "SUUserModeWorker.exe",
+          "BulletUserModeWorker.exe",
+          "ColorEngine.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "BulletUserModeWorker",
+          "ColorEngine"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/211633-windows-11-popup-pc-infiziert-7-viren-etc.html"
+      ]
+    },
+    {
+      "id": "samsung.stylish-ui",
+      "name": "Samsung Stylish UI Pack",
+      "vendor": "Samsung",
+      "category": "oem",
+      "safe": true,
+      "reason": "Interfaccia touch dei vecchi portatili Samsung. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "La barra di avvio rapido Samsung.",
+      "match": {
+        "exe_names": [
+          "TouchBasedUI.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "STUISpeedLauncher"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/207030-sicherheit-beim-abbestellen-unerwuenschten-newsletters-etwas-eingefangen.html"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "hp.audioswitch",
@@ -68,10 +68,14 @@
           "HotKeyServiceUWP.exe",
           "HPHotkeyNotification.exe",
           "HPMSGSVC.exe",
-          "HPSystemEventUtilityHost.exe"
+          "HPSystemEventUtilityHost.exe",
+          "QLBController.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "HPMessageService",
+          "Start QLBController Process"
+        ],
         "entry_prefixes": [],
         "appx_names": [
           "AD2F1837.HPSystemEventUtility"
@@ -81,7 +85,10 @@
         "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.dell.com/support/kbdoc/en-us/000122786",
-        "https://learn.microsoft.com/en-us/answers/a/7923812"
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://www.trojaner-board.de/206263-fastcaptcha-top-avira-meldungen.html",
+        "https://www.trojaner-board.de/215282-endpoint-protection-service-f-secure-versteckt-macht-randale-keine-chance-please-help.html",
+        "https://www.trojaner-board.de/206487-malware-blockiert-connection-zwischen-r-rstudio-spam-mail-link-ursache.html"
       ]
     },
     {
@@ -95,11 +102,14 @@
       "match": {
         "exe_names": [
           "HPJumpStartLaunch.exe",
-          "HPWelcome.exe"
+          "HPWelcome.exe",
+          "HPJumpStartProvider.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "HP JumpStart Launch"
+          "HP JumpStart Launch",
+          "HPJumpStartProvider",
+          "HPJumpStartLaunch"
         ],
         "entry_prefixes": [],
         "appx_names": []
@@ -108,7 +118,9 @@
         "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.dell.com/support/kbdoc/en-us/000122786",
-        "https://learn.microsoft.com/en-us/answers/a/7923812"
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://www.trojaner-board.de/206135-win-10-anhang-geoeffnet-telekom-rechnung-pdf-htm-teil-1-farbar-untersuchungsergebnis.html",
+        "https://www.trojaner-board.de/215282-endpoint-protection-service-f-secure-versteckt-macht-randale-keine-chance-please-help.html"
       ]
     },
     {
@@ -146,13 +158,25 @@
         "exe_names": [
           "HPSA_Service.exe",
           "HPSupportAssistant.exe",
-          "HPSF.exe"
+          "HPSF.exe",
+          "HPSFReport.exe",
+          "HPWarrantyChecker.exe",
+          "BingPopup.exe",
+          "HPSSFUpdater.exe",
+          "ActiveHealth.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "HP Support Assistant"
+          "HP Support Assistant",
+          "HP Support Solutions Framework Report",
+          "HP Support Assistant Update Notice",
+          "HP Support Assistant Quick Start"
         ],
-        "entry_prefixes": [],
+        "entry_prefixes": [
+          "WarrantyChecker",
+          "HP Support Solutions Framework Updater",
+          "HP Active Health"
+        ],
         "appx_names": []
       },
       "sources": [
@@ -160,7 +184,11 @@
         "https://learn.microsoft.com/en-us/answers/questions/4226126/which-hp-applications-would-be-safe-to-remove-from",
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.dell.com/support/kbdoc/en-us/000122786",
-        "https://learn.microsoft.com/en-us/answers/a/7923812"
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://www.trojaner-board.de/222199-verdacht-malware-trotz-unauffaelliger-scans-google-sicherheitswarnung-firefox-probleme.html",
+        "https://www.trojaner-board.de/206972-spam-meldungen-edge-benachrichtigung.html",
+        "https://www.trojaner-board.de/218168-virus-trojanerwarnung-firefox.html",
+        "https://www.trojaner-board.de/215101-dateien-verschluesselt-desktop-bitcoin-symbol-louisblanc-mailum-com-louisblanc-firemail-de.html"
       ]
     },
     {
@@ -708,6 +736,181 @@
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://learn.microsoft.com/en-us/answers/a/7923812",
         "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "hp.telemetry",
+      "name": "HP - offerte, statistiche e notifiche",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Raccolta di statistiche, messaggi e offerte HP.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "HPCEE.exe",
+          "HPNotifications.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HPNotifications"
+        ],
+        "entry_prefixes": [
+          "HPCeeScheduleFor"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206487-malware-blockiert-connection-zwischen-r-rstudio-spam-mail-link-ursache.html",
+        "https://www.trojaner-board.de/222199-verdacht-malware-trotz-unauffaelliger-scans-google-sicherheitswarnung-firefox-probleme.html"
+      ]
+    },
+    {
+      "id": "hp.omen-helpers",
+      "name": "HP OMEN - tastiera, overlay e ottimizzazione",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti rimappati e funzioni dei PC OMEN.",
+      "warning": "Tasti personalizzati e funzioni OMEN non attivi.",
+      "match": {
+        "exe_names": [
+          "OmenKeyboardRemapLauncher.exe",
+          "OmenInstallMonitor.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "KeyboardRemap",
+          "OmenOverlay",
+          "OmenInstallMonitor"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/216746-riskware-pop-up-fenstern-weiterleitung-stonifient-com.html"
+      ]
+    },
+    {
+      "id": "hp.omen-helpers-extra",
+      "name": "HP OMEN - tastiera, overlay e ottimizzazione",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti rimappati e funzioni dei PC OMEN.",
+      "warning": "Tasti personalizzati e funzioni OMEN non attivi.",
+      "match": {
+        "exe_names": [
+          "OverlayHelper.exe",
+          "SystemOptimizer.exe"
+        ],
+        "path_hints": [
+          "\\HP\\Overlay\\",
+          "\\HP\\SystemOptimizer\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/216746-riskware-pop-up-fenstern-weiterleitung-stonifient-com.html"
+      ]
+    },
+    {
+      "id": "hp.clientsecurity",
+      "name": "HP Client Security Manager",
+      "vendor": "HP",
+      "category": "security",
+      "safe": false,
+      "reason": "Accesso con impronta, smart card e password sui PC aziendali HP.",
+      "warning": "L'accesso con impronta o smart card potrebbe non funzionare.",
+      "match": {
+        "exe_names": [
+          "HP.ClientSecurityManager.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222199-verdacht-malware-trotz-unauffaelliger-scans-google-sicherheitswarnung-firefox-probleme.html"
+      ]
+    },
+    {
+      "id": "hp.preload-leftovers",
+      "name": "HP - residui dell'installazione di fabbrica",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Attivita' preparate in fabbrica per la prima accensione (cartella System.sav).",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "HPSEUHostLauncher.exe",
+          "OMENCC_InstallationBooster.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HPSEU_Host_Launcher",
+          "OMENCC_InstallationBooster"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/216746-riskware-pop-up-fenstern-weiterleitung-stonifient-com.html"
+      ]
+    },
+    {
+      "id": "hp.eprint",
+      "name": "HP ePrint",
+      "vendor": "HP",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Stampa via Internet sulle stampanti HP.",
+      "warning": "La stampa tramite HP ePrint potrebbe non funzionare.",
+      "match": {
+        "exe_names": [
+          "HPePrint.exe",
+          "HP.DeliveryAndStatus.Desktop.App.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HPEA3JOBS",
+          "HPDAS"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/215282-endpoint-protection-service-f-secure-versteckt-macht-randale-keine-chance-please-help.html",
+        "https://www.trojaner-board.de/206972-spam-meldungen-edge-benachrichtigung.html"
+      ]
+    },
+    {
+      "id": "hp.velocity",
+      "name": "HP Velocity",
+      "vendor": "HP",
+      "category": "oem",
+      "safe": true,
+      "reason": "Vecchio acceleratore di rete per PC aziendali HP.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "systray.exe"
+        ],
+        "path_hints": [
+          "\\HP Velocity\\"
+        ],
+        "entry_names": [
+          "HP Velocity"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206487-malware-blockiert-connection-zwischen-r-rstudio-spam-mail-link-ursache.html"
       ]
     }
   ]

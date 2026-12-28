@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "hw.alps",
@@ -39,20 +39,31 @@
       "match": {
         "exe_names": [
           "RadeonSoftware.exe",
-          "AMDRSSrcExt.exe"
+          "AMDRSSrcExt.exe",
+          "RSServCmd.exe",
+          "cncmd.exe",
+          "DVRcmd.exe",
+          "LauncherRSXRuntime.exe"
         ],
         "path_hints": [],
         "entry_names": [
           "AMD Radeon Software",
           "StartCN",
-          "StartCCC"
+          "StartCCC",
+          "StartDVR",
+          "StartCNBM",
+          "StartRSX"
         ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://community.amd.com/t5/ai-discussions/how-avoid-amd-adrenaline-from-starting-when-i-turn-on-my-pc/td-p/711684",
-        "https://learn.microsoft.com/en-us/answers/a/4746458"
+        "https://learn.microsoft.com/en-us/answers/a/4746458",
+        "https://www.trojaner-board.de/222519-verdaechtige-weiterleitung-legitime-webseite.html",
+        "https://www.trojaner-board.de/217934-adwcleaner-datei-download-ordner-nie-geladen-wurde-sichtbar.html",
+        "https://www.trojaner-board.de/200976-windows-10-trojan-script-woreflint-a-cl-windows-defender-erkannt-immer-aktiv-gekennzeichnet.html",
+        "https://www.trojaner-board.de/217990-fund-verdaechtiges-verhalten-exploit-c-windows-system32-cmd-exe.html"
       ]
     },
     {
@@ -92,17 +103,44 @@
           "BTTray.exe",
           "TosBtMng.exe",
           "ibtsiva.exe",
-          "BTPlayerCtrl.exe"
+          "BTPlayerCtrl.exe",
+          "CsrHCRPServer.exe",
+          "CsrAudioGuiCtrl.exe",
+          "CsrSyncMLServer.exe",
+          "HarmonyUserStartup.exe",
+          "vksts.exe",
+          "TrayApplication.exe",
+          "BtServer.exe",
+          "BtvStack.exe",
+          "BLEServicesCtrl.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "BTMTrayAgent",
+          "CsrHCRPServer",
+          "CsrAudioguiCtrl",
+          "CsrSyncMLServer",
+          "HarmonyUserStartup",
+          "vksts",
+          "TrayApplication",
+          "BtServer",
+          "BtvStack",
+          "BLEServicesCtrl"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/202594-laptop-meiner-schwester-irgendwie-langsam.html",
+        "https://www.trojaner-board.de/214438-mehrere-datenpannen-vorgekommen.html",
+        "https://www.trojaner-board.de/204833-fakewebsite-geoeffnet-firefox.html",
+        "https://www.trojaner-board.de/196545-ploetzlich-sehr-langsamer-laptop-kein-arbeitsspeicher-mehr.html",
+        "https://www.trojaner-board.de/198435-browser-meldung-windows-aktuell-cloudfront-net-security-alert.html",
+        "https://www.trojaner-board.de/200387-virenbefall-wahrhinweis-beim-versuch-herunterladens-frst-email-konto-gehackt.html",
+        "https://www.trojaner-board.de/207445-pc-internet-wurde-gehackt.html"
       ]
     },
     {
@@ -118,11 +156,17 @@
           "SmartAudio.exe",
           "SACpl.exe",
           "CxUtilSvc.exe",
-          "CxMonSvc.exe"
+          "CxMonSvc.exe",
+          "cAudioFilterAgent64.exe",
+          "MicTray64.exe",
+          "fmapp.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "SmartAudio"
+          "SmartAudio",
+          "cAudioFilterAgent",
+          "MicTray",
+          "ForteConfig"
         ],
         "entry_prefixes": [],
         "appx_names": []
@@ -130,7 +174,10 @@
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/211610-ungewoltes-fenster-plobt-imme3r.html",
+        "https://www.trojaner-board.de/202148-windows-10-craccoon-firefox-chronik.html",
+        "https://www.trojaner-board.de/204105-preinstalled-lenovoimcontroller-laesst-entfernen.html"
       ]
     },
     {
@@ -149,13 +196,17 @@
         "path_hints": [],
         "entry_names": [
           "Corsair iCUE5 Software",
-          "Corsair iCUE4 Software"
+          "Corsair iCUE4 Software",
+          "CORSAIR iCUE Software",
+          "Corsair Headset Software"
         ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
-        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE",
+        "https://www.trojaner-board.de/212886-opera-oeffnet-immer-beim-start-permant-regelmaessig-danach-youtube-tab.html",
+        "https://www.trojaner-board.de/197386-nervige-werbung.html"
       ]
     },
     {
@@ -169,17 +220,23 @@
       "match": {
         "exe_names": [
           "DolbyDAX2TrayIcon.exe",
-          "DAX3API.exe"
+          "DAX3API.exe",
+          "pcee4.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "DolbySelectorTask",
+          "Dolby Advanced Audio v2"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/208793-unbekannter-ordner-pc-seit-kurzem-langsamer-boost_interprocess.html",
+        "https://www.trojaner-board.de/199397-emsisoft-schickt-alle-worddokumente-quarantaene.html"
       ]
     },
     {
@@ -193,17 +250,23 @@
       "match": {
         "exe_names": [
           "DTSAudioService64.exe",
-          "DTSU2PAuSrv64.exe"
+          "DTSU2PAuSrv64.exe",
+          "dts_apo_task.exe",
+          "Apo3GUI.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "dts_apo_service_task",
+          "DTS Custom"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/218348-pishingemail.html"
       ]
     },
     {
@@ -242,11 +305,18 @@
       "match": {
         "exe_names": [
           "StreamDeck.exe",
-          "Camera Hub.exe"
+          "Camera Hub.exe",
+          "WaveLink.exe",
+          "WaveLinkSE.exe",
+          "ElgatoAudioControlServerWatcher.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "Elgato Stream Deck"
+          "Elgato Stream Deck",
+          "Wave Link",
+          "WaveLinkSE",
+          "Stream Deck",
+          "Volume Controller SD plugin"
         ],
         "entry_prefixes": [],
         "appx_names": []
@@ -254,7 +324,9 @@
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/207184-trojaner-trojan-multi-brosubsc-gen.html",
+        "https://www.trojaner-board.de/217923-accounts-gehackt.html"
       ]
     },
     {
@@ -267,10 +339,13 @@
       "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
       "match": {
         "exe_names": [
-          "NGenuity2Helper.exe"
+          "NGenuity2Helper.exe",
+          "NGenuity.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "NGenuity"
+        ],
         "entry_prefixes": [],
         "appx_names": [
           "HyperX.NGENUITY"
@@ -279,7 +354,8 @@
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/204180-win-10-pro-moegliche-false-positive-idp-generic-nachfolge-erkennung.html"
       ]
     },
     {
@@ -293,11 +369,13 @@
       "match": {
         "exe_names": [
           "sttray64.exe",
-          "IDTSysTrayApp.exe"
+          "IDTSysTrayApp.exe",
+          "Beats64.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "SysTrayApp"
+          "SysTrayApp",
+          "BeatsOSDApp"
         ],
         "entry_prefixes": [],
         "appx_names": []
@@ -305,7 +383,8 @@
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/197386-nervige-werbung.html"
       ]
     },
     {
@@ -371,11 +450,13 @@
       "warning": "Su PC con dischi in RAID gli avvisi di disco guasto compaiono solo aprendo il programma.",
       "match": {
         "exe_names": [
-          "IAStorIcon.exe"
+          "IAStorIcon.exe",
+          "IAAnotif.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "IAStorIcon"
+          "IAStorIcon",
+          "IAAnotif"
         ],
         "entry_prefixes": [],
         "appx_names": []
@@ -383,7 +464,8 @@
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/200666-windows-10-trojan-script-wacatac-b-ml-trojandownloader-o97m-emotet-csk-mtb.html"
       ]
     },
     {
@@ -451,8 +533,7 @@
         ],
         "path_hints": [],
         "entry_names": [
-          "LogiOptionsPlus",
-          "Logitech Download Assistant"
+          "LogiOptionsPlus"
         ],
         "entry_prefixes": [],
         "appx_names": []
@@ -473,7 +554,8 @@
       "warning": "Applica profili, tasti personalizzati, DPI, macro o illuminazione delle periferiche: senza di esso tornano alle impostazioni di base.",
       "match": {
         "exe_names": [
-          "SetPoint.exe"
+          "SetPoint.exe",
+          "KHALMNPR.exe"
         ],
         "path_hints": [],
         "entry_names": [
@@ -486,7 +568,8 @@
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.file.net/process/khalmnpr.exe.html"
       ]
     },
     {
@@ -525,19 +608,26 @@
       "warning": "Se nelle app di chiamata e' scelto il microfono NVIDIA Broadcast, senza di esso non si sente nulla.",
       "match": {
         "exe_names": [
-          "NVIDIA Broadcast.exe"
+          "NVIDIA Broadcast.exe",
+          "NVIDIA Broadcast UI.exe",
+          "NVIDIA RTX Voice.exe"
         ],
         "path_hints": [],
         "entry_names": [
           "NVIDIA Broadcast"
         ],
-        "entry_prefixes": [],
+        "entry_prefixes": [
+          "NvBroadcast_",
+          "RTXVoice_"
+        ],
         "appx_names": []
       },
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable",
-        "https://www.computerhope.com/issues/ch001641.htm"
+        "https://www.computerhope.com/issues/ch001641.htm",
+        "https://www.trojaner-board.de/209552-windows-11-verdaechtige-unbekannte-datei-benutzerordner.html",
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html"
       ]
     },
     {
@@ -581,17 +671,29 @@
           "Razer Synapse 3.exe",
           "Razer Synapse.exe",
           "RazerCentral.exe",
-          "RazerAppEngine.exe"
+          "RazerAppEngine.exe",
+          "razerhid.exe",
+          "ManOWarHelper.exe",
+          "THXHelper22AD.exe",
+          "THXHelper0520.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "Razer Synapse"
+          "Razer Synapse",
+          "Synapse3",
+          "ManOWarHelper",
+          "THX22adHelper",
+          "THX0520Helper"
         ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
-        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE",
+        "https://www.trojaner-board.de/205541-verdacht-manipulation-rechners.html",
+        "https://www.trojaner-board.de/214506-abwaegung-moeglichen-infektion-heur-trojan-win32-generic-malware-swollenfile-1-e38a-classic.html",
+        "https://www.trojaner-board.de/220675-angst-trojaner-nutzung-op-autoclicker.html",
+        "https://www.trojaner-board.de/198661-f-txt-unaufgeforderter-download.html"
       ]
     },
     {
@@ -632,12 +734,15 @@
           "RAVCpl64.exe",
           "RAVBg64.exe",
           "RtHDVCpl.exe",
-          "RtHDVBg.exe"
+          "RtHDVBg.exe",
+          "RtkNGUI64.exe"
         ],
         "path_hints": [],
         "entry_names": [
           "RTHDVCPL",
-          "RtHDVBg"
+          "RtHDVBg",
+          "RTKCPL",
+          "RTHDVBG_DOLBY"
         ],
         "entry_prefixes": [],
         "appx_names": []
@@ -645,7 +750,10 @@
       "sources": [
         "https://windowsreport.com/rtkauduservice64-exe/",
         "https://blog.gridinsoft.com/rtkauduservice64-exe/",
-        "https://www.sevenforums.com/threads/can-i-safely-remove-syntpenh-exe-ravcpl64-exe-s-from-startup.146658/post-1257422"
+        "https://www.sevenforums.com/threads/can-i-safely-remove-syntpenh-exe-ravcpl64-exe-s-from-startup.146658/post-1257422",
+        "https://www.trojaner-board.de/218348-pishingemail.html",
+        "https://www.trojaner-board.de/215282-endpoint-protection-service-f-secure-versteckt-macht-randale-keine-chance-please-help.html",
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html"
       ]
     },
     {
@@ -659,17 +767,20 @@
       "match": {
         "exe_names": [
           "SteelSeriesGG.exe",
-          "SteelSeriesEngine.exe"
+          "SteelSeriesEngine.exe",
+          "SteelSeriesEngine3.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "SteelSeriesGG"
+          "SteelSeriesGG",
+          "SteelSeries Engine 3"
         ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
-        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE"
+        "https://help.corsair.com/hc/en-us/articles/360055923332-How-to-fix-unwanted-RGB-lighting-changes-in-iCUE",
+        "https://www.trojaner-board.de/201707-trojan-downloadprotect-wirklich-geloescht.html"
       ]
     },
     {
@@ -683,18 +794,21 @@
       "match": {
         "exe_names": [
           "SynTPEnh.exe",
-          "SynTPHelper.exe"
+          "SynTPHelper.exe",
+          "SynLenovoHelper.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "SynTPEnh"
+          "SynTPEnh",
+          "SynLenovoHelper"
         ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://blog.gridinsoft.com/syntpenh-exe/",
-        "https://windowsreport.com/syntpenh-exe/"
+        "https://windowsreport.com/syntpenh-exe/",
+        "https://www.trojaner-board.de/197588-eigenartiges-suchergebnis-google.html"
       ]
     },
     {
@@ -945,6 +1059,1635 @@
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://learn.microsoft.com/en-us/answers/a/7923812",
         "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "game.nvidia-telemetry",
+      "name": "Telemetria NVIDIA",
+      "vendor": "NVIDIA",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Invia a NVIDIA statistiche e rapporti sugli errori. Il driver video non ne ha bisogno.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "NvTmRep.exe",
+          "NvTmMon.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "NvTmRep_",
+          "NvTmRepOnLogon_",
+          "NvTmMon_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/221751-notebook-braeuchte-mal-check.html"
+      ]
+    },
+    {
+      "id": "game.nvidia-helpers",
+      "name": "Componenti di GeForce Experience",
+      "vendor": "NVIDIA",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Profili dei giochi, ShadowPlay e avvisi di GeForce Experience. Driver e pannello di controllo NVIDIA restano attivi.",
+      "warning": "Registrazione e overlay NVIDIA partono solo aprendo GeForce Experience o NVIDIA App.",
+      "match": {
+        "exe_names": [
+          "NvBackend.exe",
+          "NvNodeJSLauncher.exe",
+          "NvProfileUpdater64.exe",
+          "NvNotifier.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "NvBackend",
+          "ShadowPlay"
+        ],
+        "entry_prefixes": [
+          "NvNodeLauncher_",
+          "NvProfileUpdater",
+          "NvNotifier_",
+          "Nvbackend_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/221751-notebook-braeuchte-mal-check.html",
+        "https://www.trojaner-board.de/216767-gmx-kleinanzeigen-wahrscheinlich-mehrfach-fremdzugriff.html",
+        "https://www.trojaner-board.de/202343-rechner-immer-langsamer-reagiert-mehr.html",
+        "https://www.trojaner-board.de/214340-beim-aufrufen-internetseiten-firefox-meldungen-forbidden-you-don-t-have-permission-notebook-verhalten-komisch.html",
+        "https://www.trojaner-board.de/207181-windows-10-system-ueberprueft-weil-twitter-account-gehackt-wurde.html"
+      ]
+    },
+    {
+      "id": "game.nvidia-driver-check",
+      "name": "Aggiornamento driver e batteria NVIDIA",
+      "vendor": "NVIDIA",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Controlla gli aggiornamenti dei driver e il risparmio energetico (Battery Boost) sui portatili.",
+      "warning": "Nessun avviso di nuovi driver; Battery Boost potrebbe non attivarsi.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "NvDriverUpdateCheckDaily_",
+          "NvBatteryBoostCheckOnLogon_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/221751-notebook-braeuchte-mal-check.html",
+        "https://www.trojaner-board.de/211610-ungewoltes-fenster-plobt-imme3r.html"
+      ]
+    },
+    {
+      "id": "game.nvidia-nview",
+      "name": "NVIDIA nView",
+      "vendor": "NVIDIA",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Vecchia gestione dei desktop multipli NVIDIA: Windows 10 e 11 la includono gia'.",
+      "warning": "Le disposizioni delle finestre salvate con nView.",
+      "match": {
+        "exe_names": [
+          "nwiz.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "nWizard_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222199-verdacht-malware-trotz-unauffaelliger-scans-google-sicherheitswarnung-firefox-probleme.html"
+      ]
+    },
+    {
+      "id": "hw.logitech-download-assistant",
+      "name": "Logitech Download Assistant",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Finestra che propone di scaricare i programmi Logitech. Mouse e tastiera funzionano senza.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "logi_download_assistant.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Logitech Download Assistant",
+          "Logi Download Assistant"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222199-verdacht-malware-trotz-unauffaelliger-scans-google-sicherheitswarnung-firefox-probleme.html",
+        "https://www.trojaner-board.de/222452-gehacktes-mail-konto-passwoerter.html"
+      ]
+    },
+    {
+      "id": "hw.logitech-messenger",
+      "name": "Logitech Desktop Messenger",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Vecchio programma di messaggi promozionali Logitech.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "BackWeb-8876480.exe",
+          "LDMConf.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LDM",
+          "Logitech Desktop Messenger"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/205570-leider-phishing-mail-angeklickt.html"
+      ]
+    },
+    {
+      "id": "hw.logitech-bolt",
+      "name": "Logi Bolt",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Associa mouse e tastiere al ricevitore Logi Bolt.",
+      "warning": "Associazione e stato della batteria dei dispositivi Bolt.",
+      "match": {
+        "exe_names": [
+          "LogiBolt.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LogiBolt"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/218348-pishingemail.html",
+        "https://www.file.net/process/logibolt.exe.html"
+      ]
+    },
+    {
+      "id": "hw.logitech-webcam",
+      "name": "Logitech Webcam Software",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Pannello delle webcam Logitech: la webcam funziona senza. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Effetti e zoom Logitech si usano aprendo il programma.",
+      "match": {
+        "exe_names": [
+          "LWS.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LWS"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/217923-accounts-gehackt.html",
+        "https://www.file.net/process/lws.exe.html"
+      ]
+    },
+    {
+      "id": "hw.logitech-gaming",
+      "name": "Logitech Gaming Software",
+      "vendor": "Logitech",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili, macro e luci di mouse e tastiere da gioco Logitech.",
+      "warning": "Profili, macro e luci tornano a quelli di base.",
+      "match": {
+        "exe_names": [
+          "LCore.exe",
+          "LGDCore.exe",
+          "LgDevAgt.exe",
+          "LCDMon.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Launch LCore",
+          "Launch LGDCore",
+          "Launch LgDeviceAgent",
+          "Launch LCDMon"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/214506-abwaegung-moeglichen-infektion-heur-trojan-win32-generic-malware-swollenfile-1-e38a-classic.html",
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html",
+        "https://www.file.net/process/lcore.exe.html"
+      ]
+    },
+    {
+      "id": "hw.razer-axon",
+      "name": "Razer Axon",
+      "vendor": "Razer",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Sfondi animati Razer: mouse e tastiera non dipendono da lui. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Lo sfondo animato non parte da solo.",
+      "match": {
+        "exe_names": [
+          "RazerAxon.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "RazerAxon"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220675-angst-trojaner-nutzung-op-autoclicker.html"
+      ]
+    },
+    {
+      "id": "hw.roccat",
+      "name": "ROCCAT (Swarm, Talk, driver dei mouse)",
+      "vendor": "ROCCAT",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili, macro e luci delle periferiche ROCCAT.",
+      "warning": "Profili, macro e luci tornano a quelli di base.",
+      "match": {
+        "exe_names": [
+          "ROCCAT_Swarm_Monitor.exe",
+          "ROCCAT Talk.exe",
+          "ROCCAT_DEV_SERVICE.exe",
+          "KonePureMonitor.exe",
+          "KoneXTDMonitor.exe",
+          "IskuMonitor.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ROCCAT Swarm Monitor",
+          "Roccat Talk",
+          "ROCCAT DEVICE SERVICE",
+          "RoccatIsku"
+        ],
+        "entry_prefixes": [
+          "RoccatKone"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/217923-accounts-gehackt.html",
+        "https://www.trojaner-board.de/205171-pup-optional-startfenster-entfernen-vlc-de.html",
+        "https://www.trojaner-board.de/205249-mehrere-programme-ploetzlich-ohne-funktion-windows-10-a.html",
+        "https://www.trojaner-board.de/201255-windows10-moegliche-infektion-gootkit.html"
+      ]
+    },
+    {
+      "id": "hw.elgato-capture",
+      "name": "Elgato Sound Capture",
+      "vendor": "Elgato",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Cattura dell'audio per le dirette. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Va aperto prima di registrare.",
+      "match": {
+        "exe_names": [
+          "SoundCapture.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Elgato Sound Capture"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208640-windows-11-moeglicherweise-keylogger-eingefangen.html"
+      ]
+    },
+    {
+      "id": "hw.mice-misc",
+      "name": "Mouse e tastiere di altre marche (Bloody, Sharkoon, Titanwolf, CSL, Cherry, Evoluent, Cooler Master...)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili, macro e luci di mouse e tastiere.",
+      "warning": "Tasti programmati, DPI e luci tornano a quelli di base.",
+      "match": {
+        "exe_names": [
+          "Bloody7.exe",
+          "Bloody6.exe",
+          "ttfmon.exe",
+          "CSLMon.exe",
+          "EvoMouseListener.exe",
+          "evomouseexec.exe",
+          "CK550_CK552 HID.exe",
+          "ZELOTES(C-12).exe",
+          "SKLFundKB.exe",
+          "Calliope_Keyboard.exe",
+          "LCmon.exe",
+          "ProfilerU.exe",
+          "SaiMfd.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ttwgmmouse-Run",
+          "CSLgmmouseRun",
+          "CherryKeyMan",
+          "Evoluent Mouse Listener",
+          "Evoluent Mouse Manager",
+          "SKILLER SGK5",
+          "CK550_CK552",
+          "Lenovo Fundamental USB Keyboard",
+          "Calliope_Keyboard",
+          "ZELOTES C-12",
+          "LCgmmouseRun",
+          "SKILLER SGK4",
+          "Skiller PRO",
+          "ProfilerU",
+          "SaiMfd",
+          "GamingMouse"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/207131-falsche-pay-pal-e-mail-angeklicht-pc-unglaublich-lahm-seitdem.html",
+        "https://www.trojaner-board.de/205094-probleme-gmx-konto-outlook-thunderbird.html",
+        "https://www.trojaner-board.de/206643-hilfe-habe-unbedacht-phishing-mail-adobe-geoeffnet.html",
+        "https://www.trojaner-board.de/201817-infektion-unbekanntem-ursprung-malwarebytes-false-positive.html",
+        "https://www.trojaner-board.de/201573-defender-erkennt-trojaner-meinem-papierkorb-dabei-leer.html",
+        "https://www.trojaner-board.de/197329-windows-10-setup-admin-kontext-ausgefuehrt-keine-gui-pua-vorhanden.html",
+        "https://www.trojaner-board.de/199647-pua-win32-creprote-laesst-enfernen.html",
+        "https://www.trojaner-board.de/202258-windows-10-updatepush-com-desktop-gefunden.html",
+        "https://www.trojaner-board.de/200135-tr-ad-firehooker-bu-avira-gefunden.html"
+      ]
+    },
+    {
+      "id": "hw.mice-misc-extra",
+      "name": "Mouse e tastiere di altre marche (Bloody, Sharkoon, Titanwolf, CSL, Cherry, Evoluent, Cooler Master...)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Profili, macro e luci di mouse e tastiere.",
+      "warning": "Tasti programmati, DPI e luci tornano a quelli di base.",
+      "match": {
+        "exe_names": [
+          "KeyMan.exe"
+        ],
+        "path_hints": [
+          "\\Cherry\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206643-hilfe-habe-unbedacht-phishing-mail-adobe-geoeffnet.html"
+      ]
+    },
+    {
+      "id": "hw.headsets",
+      "name": "Cuffie (Jabra, Poly, EPOS, Lioncast)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Tasti di risposta, aggiornamenti ed effetti delle cuffie.",
+      "warning": "Rispondere dal tasto della cuffia e gli effetti audio potrebbero non funzionare.",
+      "match": {
+        "exe_names": [
+          "jabra-direct.exe",
+          "Poly Lens.exe",
+          "EPOSGamingSuite.exe",
+          "Lioncast_LX60_Headset.exe",
+          "FaceLift_x64.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "EPOS Gaming Suite",
+          "Lioncast_LX60_Headset",
+          "Cm108BSound"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208276-windows-10-verdacht-crypto-miner.html",
+        "https://www.trojaner-board.de/201817-infektion-unbekanntem-ursprung-malwarebytes-false-positive.html",
+        "https://www.file.net/process/jabra-direct.exe.html",
+        "https://www.file.net/process/poly%20lens.exe.html",
+        "https://www.trojaner-board.de/198190-pc-langsamer-windows-10-a.html"
+      ]
+    },
+    {
+      "id": "hw.creative",
+      "name": "Creative Sound Blaster",
+      "vendor": "Creative",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Effetti, equalizzatore e uscite delle schede audio Creative.",
+      "warning": "Effetti e scelta dell'uscita tornano a quelli di base.",
+      "match": {
+        "exe_names": [
+          "Creative.App.exe",
+          "BXAE.exe",
+          "SBXFIMB5.exe",
+          "CTHELPER.EXE",
+          "CTAudSvc.exe",
+          "SBZ.exe",
+          "SBRnPCIe.exe",
+          "SBCinema.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Creative.Creative App",
+          "BlasterX Acoustic Engine",
+          "Sound Blaster X-Fi MB5",
+          "Sound Blaster Z-Series Control Panel",
+          "Sound Blaster Recon3D PCIe SBX Control Panel",
+          "Sound Blaster Cinema",
+          "AsioReg"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208640-windows-11-moeglicherweise-keylogger-eingefangen.html",
+        "https://www.trojaner-board.de/204180-win-10-pro-moegliche-false-positive-idp-generic-nachfolge-erkennung.html",
+        "https://www.trojaner-board.de/201151-trojandropper-win64-tnega-msr.html",
+        "https://www.file.net/process/creative.app.exe.html",
+        "https://www.file.net/process/cthelper.exe.html",
+        "https://www.trojaner-board.de/197912-windows-10pro-19041-84-2004-js-adware-lnkr-a-festgestellt-bitdefener-is.html",
+        "https://www.trojaner-board.de/196981-adware-2conv-com.html",
+        "https://www.trojaner-board.de/198324-e-mail-phishing-trojaner-anhang.html",
+        "https://www.trojaner-board.de/196763-adware-malware-firefox-pup-optional-startfenster-adware-keenvalue.html"
+      ]
+    },
+    {
+      "id": "hw.audio-interfaces",
+      "name": "Schede audio professionali (Focusrite, Ableton, Native Instruments, GoXLR, Universal Audio, SSL, FiiO...)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Pannello e driver di schede audio e controller musicali.",
+      "warning": "Canali, livelli o collegamento dell'interfaccia potrebbero non funzionare.",
+      "match": {
+        "exe_names": [
+          "Focusrite Notifier.exe",
+          "NIHardwareAccessibilityHelper.exe",
+          "NTKDaemon.exe",
+          "GoXLR App.exe",
+          "UA Connect.exe",
+          "WavesLocalServer.exe",
+          "Reference 4 Systemwide.exe",
+          "HDJSeries2TrayBar.exe",
+          "EmuUsbAudioCP.exe",
+          "AbletonAudioCpl.exe",
+          "AbletonPushCpl.exe",
+          "SslUsbAudioCpl.exe",
+          "SoundcraftUsbCpl.exe",
+          "FiiOCplApp.exe",
+          "GoXLRAudioCplApp.exe",
+          "NativeInstrumentsUsbAudioCpl.exe",
+          "DenonUsbAudioCplApp.exe",
+          "UMCAudioCplApp.exe",
+          "FasUsbAudioCplApp.exe",
+          "MMERefresh.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Focusrite Notifier",
+          "NIHardwareAccessibilityHelper.exe",
+          "NTKDaemon",
+          "GoXLR App",
+          "electron.app.UA Connect",
+          "WavesLocalServer",
+          "Reference 4 Systemwide.exe",
+          "FiiO Control Panel Autostart",
+          "Ableton USB Audio Control Panel Autostart",
+          "Ableton Push Control Panel Autostart",
+          "Denon USB Audio Control Panel Autostart",
+          "UMC Control Panel Autostart",
+          "DigidesignMMERefresh"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/209552-windows-11-verdaechtige-unbekannte-datei-benutzerordner.html",
+        "https://www.trojaner-board.de/222199-verdacht-malware-trotz-unauffaelliger-scans-google-sicherheitswarnung-firefox-probleme.html",
+        "https://www.trojaner-board.de/215361-wuerde-jemand-mal-bitte-ansehen-frst-log-neuling.html",
+        "https://www.trojaner-board.de/202310-eset-zeigt-trojanerfund.html",
+        "https://www.trojaner-board.de/201837-zugriff-websites-moeglich-firefox.html",
+        "https://www.trojaner-board.de/202176-windows-10-pro-adware-generickd-46353946-quarantaene-g-data-besteht-dennoch-grund-sorge.html",
+        "https://www.trojaner-board.de/198468-driver-updater-computer-langsamer.html",
+        "https://www.trojaner-board.de/200378-windows-10-frst-scan-achtung-ergebnissen.html",
+        "https://www.trojaner-board.de/200878-internetanbieter-popup-hinweis-uberwachung.html"
+      ]
+    },
+    {
+      "id": "hw.musehub",
+      "name": "Muse Hub",
+      "vendor": "MuseCY",
+      "category": "media",
+      "safe": true,
+      "reason": "Negozio e aggiornamento di suoni ed effetti per musicisti. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "I nuovi suoni si scaricano aprendo il programma.",
+      "match": {
+        "exe_names": [
+          "MuseHub.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "MuseHub"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/218104-pix_c-exe-systemfehler.html"
+      ]
+    },
+    {
+      "id": "hw.asus-sonic",
+      "name": "ASUS Sonic Studio / Sonic Suite",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Effetti e microfono delle schede audio ASUS.",
+      "warning": "Effetti audio e riduzione del rumore smettono di funzionare.",
+      "match": {
+        "exe_names": [
+          "SS2UILauncher.exe",
+          "ss2svc32.exe",
+          "ss2svc64.exe",
+          "SS3svc32.exe",
+          "SS3svc64.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SS2UILauncher",
+          "Sonic Studio 3",
+          "SS2svc32Run",
+          "SS2svc64Run",
+          "SS3Svc32Run",
+          "SS3Svc64Run",
+          "SS2UILauncherRun"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/207131-falsche-pay-pal-e-mail-angeklicht-pc-unglaublich-lahm-seitdem.html",
+        "https://www.trojaner-board.de/200923-vlc-de-trojaner-adware-installiert-fehler-bemerkt-deinstalliert-erbitte-safety-check.html",
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html"
+      ]
+    },
+    {
+      "id": "hw.dolby-extra",
+      "name": "Dolby (servizio utente)",
+      "vendor": "Dolby Laboratories",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Effetti audio Dolby dei portatili.",
+      "warning": "Gestisce funzioni dell'hardware (tasti, audio, energia, ventole o display): spegnendolo possono smettere di funzionare.",
+      "match": {
+        "exe_names": [
+          "ddp.exe"
+        ],
+        "path_hints": [
+          "\\Dolby Digital Plus\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208793-unbekannter-ordner-pc-seit-kurzem-langsamer-boost_interprocess.html"
+      ]
+    },
+    {
+      "id": "hw.tablets",
+      "name": "Tavolette grafiche (Huion, XP-Pen, Gaomon, Ugee)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Pressione e tasti della penna.",
+      "warning": "La penna perde pressione, tasti e area di lavoro.",
+      "match": {
+        "exe_names": [
+          "TabletDriverCore.exe",
+          "Huion Tablet.exe",
+          "PenTablet.exe",
+          "GaomonTablet.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "TabletDriver",
+          "Huion Tablet",
+          "PenTablet",
+          "GaomonTablet"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/201261-verseuchten-mailanhang-doc-geoeffnet-noch-keine-merkbaren-auswirkungen.html",
+        "https://www.trojaner-board.de/206511-windows-11-edge-oeffnet-neue-seite-peedeef-com-laeuft-manchmal-unruhig.html",
+        "https://www.trojaner-board.de/206871-windows-10-webseite-ilovepdf-com-besucht-reparieren-benutzt.html"
+      ]
+    },
+    {
+      "id": "hw.monitor-calibration",
+      "name": "Calibrazione e gestione dei monitor (X-Rite, Datacolor, Dell Display Manager, ClickMonitorDDC)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Carica i colori calibrati o regola il monitor.",
+      "warning": "I colori tornano a quelli non calibrati.",
+      "match": {
+        "exe_names": [
+          "i1ProfilerTray.exe",
+          "SpyderUtility.exe",
+          "xrgamma.exe",
+          "ClickMonitorDDC_7_2.exe",
+          "HueyTray.exe",
+          "NCProTray.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "i1Profiler Tray",
+          "SpyderUtility",
+          "XRGamma",
+          "ClickMonitorDDC",
+          "hueyTray",
+          "NCProTray",
+          "dispcalGUI Profile Loader"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/203437-avast-entdeckt-script-snh-gen-trj.html",
+        "https://www.trojaner-board.de/207489-poweliks-generickd-entdeckt.html",
+        "https://www.trojaner-board.de/207030-sicherheit-beim-abbestellen-unerwuenschten-newsletters-etwas-eingefangen.html",
+        "https://www.trojaner-board.de/200045-win10-explorerfenster-chinesische-versteckte-daten-zuletzt-verwendeten-dateien.html",
+        "https://www.trojaner-board.de/196768-rechner-reagiert-manchmal-sehr-langsam-friert-windows-updates-lassen-installieren.html"
+      ]
+    },
+    {
+      "id": "hw.displaylink",
+      "name": "DisplayLink",
+      "vendor": "DisplayLink",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Monitor collegati tramite USB o docking station.",
+      "warning": "I monitor sulla docking potrebbero restare spenti.",
+      "match": {
+        "exe_names": [
+          "DisplayLinkTrayApp.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "DisplayLinkTrayApp"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/205050-wondows-10-pro-pdf-datei-verdaechtigen-namen-laesst-loeschen-bluescreen-nvlddmkm-sys.html"
+      ]
+    },
+    {
+      "id": "hw.touch-screens",
+      "name": "Touch screen e touchpad (eGalax, Sentelic, G-Touch)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Calibrazione del tocco e gesti.",
+      "warning": "Tocco non calibrato o gesti disattivati.",
+      "match": {
+        "exe_names": [
+          "LaunchTouchMon.exe",
+          "ClearTKHandle.exe",
+          "FSPUIP.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LaunchTouchMon",
+          "ClearTKHandle",
+          "fspuip"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208995-windows-popup-pc-infiziert-7-viren-systemalarm.html",
+        "https://www.trojaner-board.de/208184-trojan-html-phish-pz-profilen-firefox.html"
+      ]
+    },
+    {
+      "id": "hw.ups",
+      "name": "Gruppi di continuita' APC PowerChute",
+      "vendor": "APC",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Spegne il PC in ordine quando manca la corrente.",
+      "warning": "Con un blackout il PC si spegne di colpo.",
+      "match": {
+        "exe_names": [
+          "DataCollectionLauncher.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "APC UPS Status"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/203437-avast-entdeckt-script-snh-gen-trj.html"
+      ]
+    },
+    {
+      "id": "hw.ups-extra",
+      "name": "Gruppi di continuita' APC PowerChute",
+      "vendor": "APC",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Spegne il PC in ordine quando manca la corrente.",
+      "warning": "Con un blackout il PC si spegne di colpo.",
+      "match": {
+        "exe_names": [
+          "Display.exe"
+        ],
+        "path_hints": [
+          "\\PowerChute Personal Edition\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/203437-avast-entdeckt-script-snh-gen-trj.html"
+      ]
+    },
+    {
+      "id": "hw.usb3-monitor",
+      "name": "Monitor delle porte USB 3.0 (Intel, Renesas, Fresco Logic)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Mostra solo un avviso quando un dispositivo USB 3 e' nella porta sbagliata: il driver funziona senza.",
+      "warning": "L'avviso sulla porta USB piu' veloce.",
+      "match": {
+        "exe_names": [
+          "iusb3mon.exe",
+          "nusb3mon.exe",
+          "FLxHCIm.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "USB3MON",
+          "NUSB3MON",
+          "FLxHCIm64"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/201583-erinnerungsfenster-outlook-fremder-eintrag-win-10-a.html",
+        "https://www.trojaner-board.de/214506-abwaegung-moeglichen-infektion-heur-trojan-win32-generic-malware-swollenfile-1-e38a-classic.html",
+        "https://www.trojaner-board.de/203645-savefromnet-los.html"
+      ]
+    },
+    {
+      "id": "hw.amd-telemetry",
+      "name": "AMD - statistiche e pagina di ringraziamento",
+      "vendor": "AMD",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Programma di esperienza utente AMD: invia statistiche. Il driver non ne ha bisogno.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "AUEPMaster.exe",
+          "AMDInstallUEP.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "StartAUEP",
+          "AMDInstallUEP",
+          "AMD ThankingURL"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/217934-adwcleaner-datei-download-ordner-nie-geladen-wurde-sichtbar.html",
+        "https://www.trojaner-board.de/205249-mehrere-programme-ploetzlich-ohne-funktion-windows-10-a.html"
+      ]
+    },
+    {
+      "id": "hw.amd-update",
+      "name": "Aggiornamento driver AMD",
+      "vendor": "AMD",
+      "category": "updater",
+      "safe": false,
+      "reason": "Controlla e installa i driver AMD.",
+      "warning": "Nessun avviso di nuovi driver.",
+      "match": {
+        "exe_names": [
+          "InstallManagerApp.exe",
+          "AMDInstallManager.exe",
+          "AMDAutoUpdate.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AMDInstallLauncher",
+          "AMDLinkUpdate",
+          "ModifyLinkUpdate",
+          "AMDAutoUpdate"
+        ],
+        "entry_prefixes": [
+          "AMD Install Manager -"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222519-verdaechtige-weiterleitung-legitime-webseite.html",
+        "https://www.trojaner-board.de/207184-trojaner-trojan-multi-brosubsc-gen.html",
+        "https://www.trojaner-board.de/222452-gehacktes-mail-konto-passwoerter.html"
+      ]
+    },
+    {
+      "id": "hw.amd-ryzen",
+      "name": "AMD Ryzen Master SDK",
+      "vendor": "AMD",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Letture e regolazioni del processore Ryzen.",
+      "warning": "Le regolazioni del processore fatte in Adrenalin non vengono applicate.",
+      "match": {
+        "exe_names": [
+          "cpumetricsserver.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AMDRyzenMasterSDKTask"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222519-verdaechtige-weiterleitung-legitime-webseite.html"
+      ]
+    },
+    {
+      "id": "hw.amd-legacy",
+      "name": "Componenti AMD di vecchia generazione (Catalyst, HydraVision, Quick Stream, Dual-Core Optimizer)",
+      "vendor": "AMD",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Pannelli e accessori dei vecchi driver AMD: il video funziona senza.",
+      "warning": "Le scorciatoie del Catalyst Control Center.",
+      "match": {
+        "exe_names": [
+          "MOM.exe",
+          "CLIStart.exe",
+          "HydraDM.exe",
+          "AMDQuickStream.exe",
+          "amd_dc_opt.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HydraVisionDesktopManager",
+          "AppEx Accelerator UI",
+          "amd_dc_opt"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/201148-windows-10-adwcleaner-startet.html",
+        "https://www.trojaner-board.de/201771-prozess-online-io-taskmanager-angeblich-trojaner.html",
+        "https://www.trojaner-board.de/207030-sicherheit-beim-abbestellen-unerwuenschten-newsletters-etwas-eingefangen.html",
+        "https://www.file.net/process/mom.exe.html",
+        "https://www.trojaner-board.de/218348-pishingemail.html"
+      ]
+    },
+    {
+      "id": "hw.intel-telemetry",
+      "name": "Intel - telemetria e notifiche sulla privacy",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Statistiche d'uso e avvisi Intel. Processore e video non ne hanno bisogno.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "lrio.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Intel Telemetry 2",
+          "Intel Privacy Notification Tool"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html",
+        "https://www.trojaner-board.de/206717-windows-10-app-explorer-icon-praesent-start-menue-oeffnet-system32-folder-startet-pokki-icon-taskbar.html"
+      ]
+    },
+    {
+      "id": "hw.intel-telemetry-extra",
+      "name": "Intel - telemetria e notifiche sulla privacy",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Statistiche d'uso e avvisi Intel. Processore e video non ne hanno bisogno.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "notification_tool.exe"
+        ],
+        "path_hints": [
+          "\\Intel\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206717-windows-10-app-explorer-icon-praesent-start-menue-oeffnet-system32-folder-startet-pokki-icon-taskbar.html"
+      ]
+    },
+    {
+      "id": "hw.intel-imss",
+      "name": "Intel Management and Security Status",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Icona di stato del Management Engine: solo informativa.",
+      "warning": "L'icona di stato; il componente resta attivo.",
+      "match": {
+        "exe_names": [
+          "PIconStartup.exe",
+          "PrivacyIconClient.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "IMSS"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/204833-fakewebsite-geoeffnet-firefox.html",
+        "https://www.trojaner-board.de/204180-win-10-pro-moegliche-false-positive-idp-generic-nachfolge-erkennung.html"
+      ]
+    },
+    {
+      "id": "hw.intel-dsa",
+      "name": "Intel Driver & Support Assistant",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Icona che cerca i nuovi driver Intel. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "I driver si cercano aprendo la pagina dell'assistente.",
+      "match": {
+        "exe_names": [
+          "DSATray.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "DSATray",
+          "Intel Driver & Support Assistant"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html",
+        "https://www.trojaner-board.de/208170-microsoft-windows-defender-alert.html"
+      ]
+    },
+    {
+      "id": "hw.intel-graphics-software",
+      "name": "Intel Graphics Software",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Pannello delle schede Intel Arc e integrate: il driver funziona senza. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Profili e sovrimpressioni si attivano aprendo il pannello.",
+      "match": {
+        "exe_names": [
+          "IntelGraphicsSoftware.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Intel® Graphics Software"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220955-windows-11-pup-trojaner-erkannt-fenster-rechts-lassen-schliessen.html"
+      ]
+    },
+    {
+      "id": "hw.intel-update",
+      "name": "Aggiornamenti e certificati Intel",
+      "vendor": "Intel",
+      "category": "updater",
+      "safe": false,
+      "reason": "Aggiorna componenti Intel e rinnova i certificati della piattaforma (TPM).",
+      "warning": "Componenti Intel non aggiornati; possibili problemi con cifratura e TPM.",
+      "match": {
+        "exe_names": [
+          "iumsvc.exe",
+          "IntelSoftwareAssetManagerService.exe",
+          "IntelPTTEKRecertification.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Intel PTT EK Recertification"
+        ],
+        "entry_prefixes": [
+          "IUM-F1E24CA0-",
+          "IntelSURQC-Upgrade-"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222452-gehacktes-mail-konto-passwoerter.html",
+        "https://www.trojaner-board.de/220675-angst-trojaner-nutzung-op-autoclicker.html",
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html"
+      ]
+    },
+    {
+      "id": "hw.thunderbolt",
+      "name": "Intel Thunderbolt",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Riconosce dock e dispositivi Thunderbolt.",
+      "warning": "Dock e dispositivi Thunderbolt potrebbero non essere autorizzati.",
+      "match": {
+        "exe_names": [
+          "tbtsvc.exe",
+          "Thunderbolt.exe",
+          "ConditionalAppStarter.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "Start Thunderbolt"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206717-windows-10-app-explorer-icon-praesent-start-menue-oeffnet-system32-folder-startet-pokki-icon-taskbar.html",
+        "https://www.trojaner-board.de/203942-windows-defender-meldet-potentiell-unerwuenschte-app-gefunden-misleading-win32-lodi.html"
+      ]
+    },
+    {
+      "id": "hw.wifi-tools",
+      "name": "Programmi delle chiavette WiFi (AVM FRITZ!, TP-Link, Realtek, Vodafone, ZTE)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Gestisce la connessione di chiavette WiFi e mobili.",
+      "warning": "Il PC potrebbe non collegarsi piu' a Internet da solo.",
+      "match": {
+        "exe_names": [
+          "FRITZWLANMini.exe",
+          "TWCU.exe",
+          "RtlS5Wake.exe",
+          "MobileBroadband.exe",
+          "UIExec.exe",
+          "mbbservice.exe",
+          "iFrmewrk.exe",
+          "WNA3100.exe",
+          "o2_ServiceSuite_Launcher.exe",
+          "AVMAutoStart.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AVMWlanClient",
+          "RtlS5Wake",
+          "MobileBroadband",
+          "UIExec",
+          "TP-LINK Wireless Configuration Utility",
+          "IntelPAN",
+          "NETGEAR WNA3100 Genie",
+          "o2 DSL Service Suite",
+          "AVMUSBFernanschluss",
+          "Online Manager"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206650-guten-mittag-hab-mir-gefunden-naemlich-program-androidos-multiverze.html",
+        "https://www.trojaner-board.de/218460-virus-vermutet-e-mail-accounts-weg-ip-adresse-providern-gesperrt.html",
+        "https://www.trojaner-board.de/203137-malwarebytes-zeigt-3-bedrohungen.html",
+        "https://www.trojaner-board.de/204546-backdoor-win32-bladabindi-mclg-meldung-entfernt.html",
+        "https://www.file.net/process/mbbservice.exe.html",
+        "https://www.trojaner-board.de/197612-ip-adressen-tauchen-blacklist-w-lan-router-gehackt.html",
+        "https://www.trojaner-board.de/199397-emsisoft-schickt-alle-worddokumente-quarantaene.html",
+        "https://www.trojaner-board.de/198185-spyhunter.html",
+        "https://www.trojaner-board.de/197937-windows-defender-hat-trojaner-namens-trojan-html-fakealert-aa-gefunden.html"
+      ]
+    },
+    {
+      "id": "hw.nzxt",
+      "name": "NZXT CAM",
+      "vendor": "NZXT",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Controlla ventole, pompa e luci NZXT.",
+      "warning": "Ventole, pompa e luci tornano a quelle di fabbrica.",
+      "match": {
+        "exe_names": [
+          "NZXT CAM.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "NZXT.CAM"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/217923-accounts-gehackt.html",
+        "https://www.file.net/process/nzxt%20cam.exe.html"
+      ]
+    },
+    {
+      "id": "hw.aquasuite",
+      "name": "Aqua Computer aquasuite",
+      "vendor": "Aqua Computer",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Controlla raffreddamento a liquido e ventole.",
+      "warning": "Curve di pompa e ventole non applicate.",
+      "match": {
+        "exe_names": [
+          "AquaComputerServiceHelper.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "aquasuite service helper"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/215361-wuerde-jemand-mal-bitte-ansehen-frst-log-neuling.html"
+      ]
+    },
+    {
+      "id": "hw.gpu-panels",
+      "name": "Pannelli di schede video (Gainward, Palit, INNO3D, Aorus Engine, OC Guru)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Overclock, curve delle ventole e luci della scheda video.",
+      "warning": "Overclock, ventole e luci scelti dal cliente non vengono applicati: la scheda usa i valori di fabbrica.",
+      "match": {
+        "exe_names": [
+          "TBPanel.exe",
+          "THPanel.exe",
+          "INNO3D.exe",
+          "AORUS.exe",
+          "OC_GURU.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "TBPanel",
+          "THPanel",
+          "Inno3D",
+          "AORUS ENGINE",
+          "GIGABYTE OC_GURU",
+          "ThunderMaster",
+          "EXPERTool",
+          "Launcher GIGABYTE AORUS GRAPHICS ENGINE"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html",
+        "https://www.trojaner-board.de/201707-trojan-downloadprotect-wirklich-geloescht.html",
+        "https://www.trojaner-board.de/208276-windows-10-verdacht-crypto-miner.html",
+        "https://www.trojaner-board.de/200801-vermeintliche-infektion-murofetweekly.html"
+      ]
+    },
+    {
+      "id": "hw.rgb-misc",
+      "name": "Luci di memorie e schede (G.SKILL, Crucial, Cooler Master, RGB Fusion)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Illuminazione RGB di memorie, schede video e madri. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Le luci tornano all'effetto di fabbrica.",
+      "match": {
+        "exe_names": [
+          "RunLed.exe",
+          "AMD_Radeon_RX_7900_XTX_Series_RGB_LED_HID_x64.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SelLed",
+          "AMD Radeon RX 7900 XTX Series RGB LED"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/207184-trojaner-trojan-multi-brosubsc-gen.html",
+        "https://www.trojaner-board.de/217923-accounts-gehackt.html",
+        "https://www.trojaner-board.de/204103-prozess-extrem-hohen-ram-verbauch.html",
+        "https://www.trojaner-board.de/208276-windows-10-verdacht-crypto-miner.html"
+      ]
+    },
+    {
+      "id": "hw.rgb-misc-extra",
+      "name": "Luci di memorie e schede (G.SKILL, Crucial, Cooler Master, RGB Fusion)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Illuminazione RGB di memorie, schede video e madri. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Le luci tornano all'effetto di fabbrica.",
+      "match": {
+        "exe_names": [
+          "MOD.exe",
+          "hid.exe"
+        ],
+        "path_hints": [
+          "\\Crucial\\",
+          "\\G.SKILL\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/204103-prozess-extrem-hohen-ram-verbauch.html",
+        "https://www.trojaner-board.de/208276-windows-10-verdacht-crypto-miner.html"
+      ]
+    },
+    {
+      "id": "hw.gigabyte",
+      "name": "GIGABYTE Control Center, EasyTune, SIV",
+      "vendor": "GIGABYTE",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Ventole, prestazioni e aggiornamenti delle schede madri GIGABYTE.",
+      "warning": "Curve delle ventole e impostazioni tornano a quelle del BIOS.",
+      "match": {
+        "exe_names": [
+          "GCC.exe",
+          "ETInit.exe",
+          "etocfile.exe",
+          "thermald.exe",
+          "sensord.exe",
+          "GraphicsCardEngineStarter.exe",
+          "VTuner.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "GCC",
+          "EasyTune",
+          "SIV-VGA",
+          "GraphicsCardEngine",
+          "V-Tuner"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220675-angst-trojaner-nutzung-op-autoclicker.html",
+        "https://www.trojaner-board.de/201151-trojandropper-win64-tnega-msr.html",
+        "https://www.trojaner-board.de/221070-win-11-openoffice-de-malware.html",
+        "https://www.trojaner-board.de/212886-opera-oeffnet-immer-beim-start-permant-regelmaessig-danach-youtube-tab.html"
+      ]
+    },
+    {
+      "id": "hw.gigabyte-extra",
+      "name": "GIGABYTE Control Center, EasyTune, SIV",
+      "vendor": "GIGABYTE",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Ventole, prestazioni e aggiornamenti delle schede madri GIGABYTE.",
+      "warning": "Curve delle ventole e impostazioni tornano a quelle del BIOS.",
+      "match": {
+        "exe_names": [
+          "PreRun.exe"
+        ],
+        "path_hints": [
+          "\\Gigabyte\\AppCenter\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/212886-opera-oeffnet-immer-beim-start-permant-regelmaessig-danach-youtube-tab.html"
+      ]
+    },
+    {
+      "id": "hw.asrock",
+      "name": "ASRock A-Tuning / XTU",
+      "vendor": "ASRock",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Ventole e prestazioni delle schede madri ASRock.",
+      "warning": "Impostazioni di ventole e frequenze non applicate.",
+      "match": {
+        "exe_names": [
+          "ATuning.exe",
+          "AsrSP.exe",
+          "AsrXTU.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ATuning",
+          "AsrSP.exe",
+          "AsrXTU",
+          "ASRockXTU"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/201817-infektion-unbekanntem-ursprung-malwarebytes-false-positive.html",
+        "https://www.trojaner-board.de/206650-guten-mittag-hab-mir-gefunden-naemlich-program-androidos-multiverze.html"
+      ]
+    },
+    {
+      "id": "hw.webcam-legacy",
+      "name": "Utilita' di vecchie webcam (331BigDog)",
+      "vendor": "Vari",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Icona di vecchie webcam generiche: la webcam funziona con i driver di Windows.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "VM331STI.EXE"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "331BigDog"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/210894-windows-defender-win10-meldet-potenziell-unerwuenschte-app.html"
+      ]
+    },
+    {
+      "id": "hw.savitech",
+      "name": "Savitech SVLoadSense",
+      "vendor": "Savitech",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Componente delle schede audio USB Savitech.",
+      "warning": "L'audio della scheda USB potrebbe cambiare comportamento.",
+      "match": {
+        "exe_names": [
+          "SVLoadSense.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "SVLoadSense"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html"
+      ]
+    },
+    {
+      "id": "game.nvidia-3dvision",
+      "name": "NVIDIA 3D Vision",
+      "vendor": "NVIDIA",
+      "category": "gaming",
+      "safe": true,
+      "reason": "Supporto agli occhiali 3D, dismesso da NVIDIA.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "nvstlink.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "StereoLinksInstall"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/197098-windows-10-sandboxie-reste-update-1909-a.html",
+        "https://www.trojaner-board.de/200644-windows-10-microsoft-defender-antivirus-hat-2-trojaner-erkannt-win32-woreflint-a-cl-win32-wacatac-d2-ml.html"
+      ]
+    },
+    {
+      "id": "hw.creative-register",
+      "name": "Creative - registrazione",
+      "vendor": "Creative",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Invito a registrare la scheda audio Creative.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [
+          "UpdReg"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/205171-pup-optional-startfenster-entfernen-vlc-de.html"
+      ]
+    },
+    {
+      "id": "hw.avid-link",
+      "name": "Avid Link",
+      "vendor": "Avid",
+      "category": "media",
+      "safe": true,
+      "reason": "Negozio e aggiornamenti dei programmi Avid. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Gli aggiornamenti si cercano aprendo Avid Link.",
+      "match": {
+        "exe_names": [
+          "Avid Link.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Avid Application Manager"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/198122-trojaner-forum-eingefangen.html",
+        "https://www.trojaner-board.de/214292-windows-11-komisches-rechnerverhalten-eset-treiber-geladen-ehdrv-sys.html"
+      ]
+    },
+    {
+      "id": "hw.monitor-tools",
+      "name": "Gestione monitor (LG OnScreen Control, Portrait Displays)",
+      "vendor": "Vari",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Divide lo schermo, ruota l'immagine e regola il monitor.",
+      "warning": "Disposizione delle finestre e rotazione automatica non attive.",
+      "match": {
+        "exe_names": [
+          "OnScreenStartUpApp.exe",
+          "WpCtrl.exe",
+          "dt_startup.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "OnScreen Control",
+          "PivotSoftware",
+          "DT HPC"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/197585-windows-10-rechner-ferngesteuert.html",
+        "https://www.trojaner-board.de/200299-alle-browser-brauchen-lange-starten.html"
+      ]
+    },
+    {
+      "id": "hw.intel-legacy",
+      "name": "Componenti Intel dismessi (AppUp, Smart Connect, WiDi, My WiFi)",
+      "vendor": "Intel",
+      "category": "hardware",
+      "safe": true,
+      "reason": "Servizi Intel non piu' supportati.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "ismagent.exe",
+          "ISCTSysTray8.exe",
+          "WRU.exe",
+          "CCDashServer.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Intel AppUp(R) center",
+          "ISCTSystray",
+          "Intel(R) WiDi Receiver Updater",
+          "IntelMyWiFiDashboard"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/199647-pua-win32-creprote-laesst-enfernen.html",
+        "https://www.trojaner-board.de/199765-mbam-meldet-46-funde.html",
+        "https://www.trojaner-board.de/197351-windows-defender-findet-virtool-js-obfuscator-cc-plagegeister.html",
+        "https://www.trojaner-board.de/196545-ploetzlich-sehr-langsamer-laptop-kein-arbeitsspeicher-mehr.html"
+      ]
+    },
+    {
+      "id": "hw.freefall",
+      "name": "Protezione del disco dalle cadute (STMicroelectronics)",
+      "vendor": "STMicroelectronics",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Ferma il disco meccanico se il portatile cade.",
+      "warning": "Il disco non e' protetto dalle cadute.",
+      "match": {
+        "exe_names": [
+          "FF_Protection.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "FreeFallProtection"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/196666-windows-7-trojaner-quarantaene-gestellt-unklar-ob-weiterer-virenbefall.html"
+      ]
+    },
+    {
+      "id": "hw.launch-manager",
+      "name": "Launch Manager (tasti funzione)",
+      "vendor": "Wistron",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti funzione e indicatori a schermo dei portatili.",
+      "warning": "Tasti Fn e indicatori possono non funzionare.",
+      "match": {
+        "exe_names": [
+          "HotkeyApp.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "HotkeyApp",
+          "LMgrVolOSD",
+          "Wbutton"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/200644-windows-10-microsoft-defender-antivirus-hat-2-trojaner-erkannt-win32-woreflint-a-cl-win32-wacatac-d2-ml.html"
+      ]
+    },
+    {
+      "id": "hw.launch-manager-extra",
+      "name": "Launch Manager (tasti funzione)",
+      "vendor": "Wistron",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti funzione e indicatori a schermo dei portatili.",
+      "warning": "Tasti Fn e indicatori possono non funzionare.",
+      "match": {
+        "exe_names": [
+          "OSD.exe",
+          "WButton.exe"
+        ],
+        "path_hints": [
+          "\\Launch Manager\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/200644-windows-10-microsoft-defender-antivirus-hat-2-trojaner-erkannt-win32-woreflint-a-cl-win32-wacatac-d2-ml.html"
       ]
     }
   ]

@@ -84,7 +84,19 @@ $cases = @(
     @((It $store 'ArmouryCrate (Startup)' 'B9ECED6F.ArmouryCrate_qmba6cd70vzyy' 'B9ECED6F.ArmouryCrate'), 'oem.asus.armourycrate', 'keep'),
     @((It $run 'AvastUI.exe' '"C:\Program Files\Avast Software\Avast\AvastUI.exe" /nogui'), 'sec.avast', 'keep'),
     @((It $run 'Steam' '"C:\Program Files (x86)\Steam\steam.exe" -silent'), 'game.steam', 'safe'),
-    @((It $run 'SecurityHealth' '%windir%\system32\SecurityHealthSystray.exe'), 'win.securityhealth', 'keep')
+    @((It $run 'SecurityHealth' '%windir%\system32\SecurityHealthSystray.exe'), 'win.securityhealth', 'keep'),
+    # StartupDB 1.1.0: comandi reali (percorsi di log pubblici)
+    @((It $run 'electron.app.Notion' '"C:\Users\p\AppData\Local\Programs\Notion\Notion.exe"'), 'util.notes', 'safe'),
+    @((It $run 'electron.app.BlueStacks Services' '"C:\Users\p\AppData\Local\Programs\bluestacks-services\BlueStacksServices.exe" --hidden'), 'game.android-emulators', 'safe'),
+    @((It $run 'Adobe CCXProcess' '"C:\Program Files (x86)\Adobe\Adobe Creative Cloud Experience\CCXProcess.exe"'), 'util.adobe-ccx', 'safe'),
+    @((It $task 'NvTmRepOnLogon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}' '"C:\Program Files\NVIDIA Corporation\NvBackend\NvTmRep.exe" --logon'), 'game.nvidia-telemetry', 'safe'),
+    @((It $run 'Logitech Download Assistant' 'C:\Windows\system32\rundll32.exe C:\Windows\System32\LogiLDA.dll,LogiFetch'), 'hw.logitech-download-assistant', 'safe'),
+    @((It $task 'UEIPInvitation' '"C:\Program Files\Acer\User Experience Improvement Program Service\Framework\UEIPOOBECheck.exe"'), 'acer.ueip', 'safe'),
+    @((It $run 'Cisco AnyConnect Secure Mobility Agent for Windows' '"C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client\vpnui.exe" -minimized'), 'sec.corporate-vpn', 'keep'),
+    @((It $run 'DisplayLinkTrayApp' '"C:\Program Files\DisplayLink Core Software\DisplayLinkTrayApp.exe"'), 'hw.displaylink', 'keep'),
+    @((It $task 'MSI Task Host - LEDKeeper2_Host' '"C:\Program Files (x86)\MSI\One Dragon Center\Mystic_Light\LEDKeeper2.exe"'), 'msi.center-tasks', 'keep'),
+    @((It $run 'Reflect UI' '"C:\Program Files\Macrium\Common\ReflectUI.exe"'), 'util.macrium-reflect', 'keep'),
+    @((It $task 'AppleSoftwareUpdate' '"C:\Program Files (x86)\Apple Software Update\SoftwareUpdate.exe" -task'), 'media.apple-update', 'keep')
 )
 $items = @($cases | ForEach-Object { $_[0] })
 $cand = @(Get-FMCandidates @($db.entries) $items)
@@ -98,6 +110,12 @@ foreach ($case in $cases) {
 $foreign = It $run 'Qualcosa' 'C:\Users\p\AppData\Local\AltroProgramma\Update.exe --processStart x.exe'
 $cf = @(Get-FMCandidates @($db.entries) @($foreign))[0]
 Assert ($null -eq $cf.Entry -and $cf.Group -eq 'unknown' -and -not $cf.Selected) 'Update.exe sconosciuto: non classificato e non preselezionato'
+# Eseguibili generici: riconosciuti soltanto nella cartella giusta.
+foreach ($generic in @('C:\Altro\Monitor.exe', 'C:\Altro\browser.exe', 'C:\Altro\vpn.exe', 'C:\Altro\setup.exe', 'C:\Altro\Dashboard.exe')) {
+    Assert ($null -eq (@(Get-FMCandidates @($db.entries) @((It $run 'Voce qualsiasi' $generic)))[0].Entry)) "eseguibile generico non riconosciuto: $generic"
+}
+# Regola del database: sicurezza e aggiornamenti mai tra le voci da spegnere.
+Assert (@($db.entries | Where-Object { $_.safe -and ($_.category -eq 'security' -or $_.category -eq 'updater') }).Count -eq 0) 'sicurezza e aggiornamenti mai da spegnere'
 # Il nome di una voce del registro vale solo per registro, cartella e attivita', non per le app dello Store.
 $cs = @(Get-FMCandidates @($db.entries) @((It $store 'Steam' 'X_abc' 'X')))[0]
 Assert ($null -eq $cs.Entry) 'nome di voce non usato per le app dello Store'

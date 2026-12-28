@@ -1,0 +1,36 @@
+{
+  "format": "ferrum-machina-startupdb",
+  "schema": 1,
+  "version": "1.1.0",
+  "entries": [
+    {
+      "id": "fujitsu.battery",
+      "name": "Fujitsu - gestione batteria e tasti",
+      "vendor": "Fujitsu",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Limite di carica e controllo delle batterie richiamate da Fujitsu.",
+      "warning": "Il limite di carica e i controlli di sicurezza della batteria non sono attivi.",
+      "match": {
+        "exe_names": [
+          "CheckBatteryFW.exe",
+          "CheckBatteryPack.exe",
+          "FjBatteryLimitterRun.exe",
+          "FjBatteryLimitterNotify.exe",
+          "FjBatteryLimitterBatu.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "FUJ02E3_BatteryChargingControlUpdate",
+          "FUJ02B1_Apps",
+          "FjBatteryLimitter"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/209662-virus-eingefangen.html"
+      ]
+    }
+  ]
+}

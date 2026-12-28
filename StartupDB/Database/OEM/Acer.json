@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "acer.jumpstart",
@@ -46,16 +46,24 @@
         "exe_names": [
           "QAAgent.exe",
           "QAAdminAgent.exe",
-          "QuickAccess.exe"
+          "QuickAccess.exe",
+          "QALauncher.exe",
+          "ePowerButton_NB.exe",
+          "QAWiFiPowerSwitch.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "Quick Access",
+          "Quick Access Wi-Fi Power Switch"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://www.giga.de/downloads/windows-10/tipps/acer-quick-access-was-ist-das-und-kann-man-das-loeschen/",
-        "https://malwaretips.com/blogs/?p=188553"
+        "https://malwaretips.com/blogs/?p=188553",
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html",
+        "https://www.trojaner-board.de/218332-e-mail-scheinbar-gehackt.html"
       ]
     },
     {
@@ -212,6 +220,179 @@
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://learn.microsoft.com/en-us/answers/a/7923812",
         "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "acer.carecenter-desktop",
+      "name": "Acer Care Center (attivita' in sottofondo)",
+      "vendor": "Acer",
+      "category": "oem",
+      "safe": true,
+      "reason": "Controlli e avvisi di Acer Care Center.",
+      "warning": "Gli aggiornamenti Acer si cercano aprendo Care Center.",
+      "match": {
+        "exe_names": [
+          "ACCStd.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ACCBackgroundApplication"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html"
+      ]
+    },
+    {
+      "id": "acer.liveupdate",
+      "name": "Acer Live Update",
+      "vendor": "Acer",
+      "category": "updater",
+      "safe": false,
+      "reason": "Cerca aggiornamenti di driver e BIOS Acer.",
+      "warning": "Driver e BIOS non aggiornati.",
+      "match": {
+        "exe_names": [
+          "LiveUpdateAgent.exe",
+          "LiveUpdateChecker.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ACCAgent"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html"
+      ]
+    },
+    {
+      "id": "acer.ueip",
+      "name": "Acer User Experience Improvement Program",
+      "vendor": "Acer",
+      "category": "oem",
+      "safe": true,
+      "reason": "Raccoglie e invia statistiche d'uso ad Acer.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "TriggerFramework.exe",
+          "UEIPOOBECheck.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "UbtFrameworkService",
+          "UEIPInvitation"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html",
+        "https://www.trojaner-board.de/218332-e-mail-scheinbar-gehackt.html"
+      ]
+    },
+    {
+      "id": "acer.promo",
+      "name": "Acer - offerte e portali (Collection, Portal, ExpressVPN, Jumpstart)",
+      "vendor": "Acer",
+      "category": "oem",
+      "safe": true,
+      "reason": "Promozioni e servizi Acer dismessi.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Hermes.exe",
+          "AceStd.exe",
+          "AceMon.exe",
+          "LaunchPortal.exe",
+          "MonitorPortal.exe",
+          "xvpnInstaller.exe",
+          "FUBTracking.exe",
+          "FubTool.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AcerJumpstartTask",
+          "AcerCloud",
+          "MonitorAcerPortal",
+          "BacKGroundAgent",
+          "BacKGround Agent",
+          "wlanBrokerTask",
+          "xvpnHelperTask",
+          "FUBTrackingByPLD",
+          "FubToolByPLD",
+          "Acer Collection Application",
+          "Acer Collection Monitor Application"
+        ],
+        "entry_prefixes": [
+          "AcerCMUpdateTask"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html",
+        "https://www.trojaner-board.de/201635-windows-10-craccoon-firefox-chronik-cr-system-cleaner-rechner.html",
+        "https://www.trojaner-board.de/207181-windows-10-system-ueberprueft-weil-twitter-account-gehackt-wurde.html",
+        "https://www.trojaner-board.de/207068-virenwarnung-websvs-co.html",
+        "https://www.trojaner-board.de/206717-windows-10-app-explorer-icon-praesent-start-menue-oeffnet-system32-folder-startet-pokki-icon-taskbar.html"
+      ]
+    },
+    {
+      "id": "acer.promo-extra",
+      "name": "Acer - offerte e portali (Collection, Portal, ExpressVPN, Jumpstart)",
+      "vendor": "Acer",
+      "category": "oem",
+      "safe": true,
+      "reason": "Promozioni e servizi Acer dismessi.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "BackgroundAgent.exe",
+          "wlanBroker.exe",
+          "AWC.exe"
+        ],
+        "path_hints": [
+          "\\AOP Framework\\",
+          "\\Acer\\ExpressVPN\\",
+          "\\Amundsen\\"
+        ],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/207181-windows-10-system-ueberprueft-weil-twitter-account-gehackt-wurde.html",
+        "https://www.trojaner-board.de/207068-virenwarnung-websvs-co.html",
+        "https://www.trojaner-board.de/218458-malwarebytes-hat-einige-bedrohungen-gefunden.html"
+      ]
+    },
+    {
+      "id": "acer.nitrosense",
+      "name": "Acer NitroSense / StorPSCTL",
+      "vendor": "Acer",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Ventole, tastiera illuminata e risparmio energetico dei dischi.",
+      "warning": "Ventole e luci tornano a quelle automatiche.",
+      "match": {
+        "exe_names": [
+          "StorPSCTL.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "StorPSCTL",
+          "NitroSense"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/207068-virenwarnung-websvs-co.html",
+        "https://www.trojaner-board.de/202095-hinweismail-telekom-trojanerbefall-hupigon.html"
       ]
     }
   ]

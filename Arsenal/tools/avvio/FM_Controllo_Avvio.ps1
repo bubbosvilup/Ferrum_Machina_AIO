@@ -3,7 +3,7 @@
 # Spegne solo cio' che il tecnico conferma, con gli stessi interruttori di Gestione attivita' (reversibile).
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.0.1'
 $FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/Ferrum_Machina_AIO/main/StartupDB/database.json'
 $FMDbMaxBytes = 4194304
 $FMEmbeddedDb = '__FM_EMBEDDED_DB__'

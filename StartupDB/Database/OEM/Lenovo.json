@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "lenovo.hotkeys-desktop",
@@ -16,19 +16,22 @@
           "EnergyUtility.exe",
           "LenovoUtility.exe",
           "shtctky.exe",
-          "tphkload.exe"
+          "tphkload.exe",
+          "TpKnrRes.exe"
         ],
         "path_hints": [],
         "entry_names": [
           "LenovoUtility",
-          "EnergyUtility"
+          "EnergyUtility",
+          "LENOVO.TPKNRRES"
         ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://support.lenovo.com/lc/sk/solutions/ht508689",
-        "https://www.minitool.com/news/lenovo-utility.html"
+        "https://www.minitool.com/news/lenovo-utility.html",
+        "https://www.trojaner-board.de/197213-win10-dns-ip-208-67-222-222-aenderbar.html"
       ]
     },
     {
@@ -424,6 +427,186 @@
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://learn.microsoft.com/en-us/answers/a/7923812",
         "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "lenovo.vantage-tasks",
+      "name": "Lenovo Vantage e System Update (attivita' in sottofondo)",
+      "vendor": "Lenovo",
+      "category": "updater",
+      "safe": false,
+      "reason": "Aggiornamenti di driver e BIOS, soglia di carica della batteria.",
+      "warning": "Driver e BIOS non aggiornati; la soglia di carica potrebbe non essere rispettata.",
+      "match": {
+        "exe_names": [
+          "ScheduleEventAction.exe",
+          "IdleScheduleEventAction.exe",
+          "tvsuShim.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "TVSUUpdateTask",
+          "TVSUUpdateTask_UserLogOn",
+          "Lenovo.Vantage.ServiceMaintainance",
+          "Lenovo iM Controller Monitor",
+          "Lenovo iM Controller Scheduled Maintenance"
+        ],
+        "entry_prefixes": [
+          "LenovoSystemUpdatePlugin_",
+          "LenovoSystemUpdateAddin_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220955-windows-11-pup-trojaner-erkannt-fenster-rechts-lassen-schliessen.html"
+      ]
+    },
+    {
+      "id": "lenovo.vantage-toolbar",
+      "name": "Lenovo Vantage - indicatore della batteria sulla barra",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Indicatore di Vantage sulla barra delle applicazioni: Windows mostra gia' la batteria.",
+      "warning": "L'indicatore Lenovo sulla barra; la soglia di carica resta.",
+      "match": {
+        "exe_names": [
+          "QSHelper.exe",
+          "BGHelper.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LenovoVantageToolbar",
+          "BatteryGaugeMaintenance"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/209552-windows-11-verdaechtige-unbekannte-datei-benutzerordner.html",
+        "https://www.trojaner-board.de/204692-download-link-angeklickt-seite-blacklist-steht-danach-startete-laptop-neu.html"
+      ]
+    },
+    {
+      "id": "lenovo.feedback",
+      "name": "Lenovo - statistiche ed esperienza utente",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Invia statistiche d'uso a Lenovo.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Lenovo.TVT.CustomerFeedback.Agent.exe",
+          "Lenovo.TVT.CustomerFeedback.Agent35.exe",
+          "LenovoExperienceImprovement.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Experience Improvement",
+          "DailyTelemetryTransmission"
+        ],
+        "entry_prefixes": [
+          "Lenovo Customer Feedback Program"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/210894-windows-defender-win10-meldet-potenziell-unerwuenschte-app.html",
+        "https://www.trojaner-board.de/206598-windows-10-system-sehr-langsam-hohe-cpu-speicher-auslastung.html",
+        "https://www.trojaner-board.de/220955-windows-11-pup-trojaner-erkannt-fenster-rechts-lassen-schliessen.html"
+      ]
+    },
+    {
+      "id": "lenovo.legacy-tools",
+      "name": "Lenovo - strumenti dismessi (Solution Center, REACHit, SHAREit, Photo Master, Welcome)",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Programmi Lenovo non piu' supportati o promozionali.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "LSC.exe",
+          "LSCNotify.exe",
+          "LSCService.exe",
+          "LSC.Services.UpdateStatusService.exe",
+          "ReachitAgent.exe",
+          "ShareitUpdater.exe",
+          "ShareitPrompt.exe",
+          "PhotoMasterWorker.exe",
+          "LenovoWelcomeTask.exe",
+          "LenovoNow.Task.exe",
+          "LSNUpdater.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Lenovo Solution Center Launcher",
+          "Lenovo Solution Center Notifications",
+          "LSCHardwareScan",
+          "SHUpdate",
+          "SHPrompt",
+          "LenovoNowTask",
+          "LenovoNowQuarterlyLaunch",
+          "Photo Master Gadget startup",
+          "LSNUpdater"
+        ],
+        "entry_prefixes": [
+          "REACHit Agent",
+          "LenovoWelcomeTask"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/204105-preinstalled-lenovoimcontroller-laesst-entfernen.html",
+        "https://www.trojaner-board.de/206598-windows-10-system-sehr-langsam-hohe-cpu-speicher-auslastung.html",
+        "https://www.trojaner-board.de/220955-windows-11-pup-trojaner-erkannt-fenster-rechts-lassen-schliessen.html",
+        "https://www.trojaner-board.de/205249-mehrere-programme-ploetzlich-ohne-funktion-windows-10-a.html",
+        "https://www.trojaner-board.de/204692-download-link-angeklickt-seite-blacklist-steht-danach-startete-laptop-neu.html"
+      ]
+    },
+    {
+      "id": "lenovo.service-bridge",
+      "name": "Lenovo Service Bridge",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Riconosce il modello del PC sul sito Lenovo.",
+      "warning": "Il sito Lenovo chiede il modello a mano.",
+      "match": {
+        "exe_names": [
+          "LSBUpdater.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220955-windows-11-pup-trojaner-erkannt-fenster-rechts-lassen-schliessen.html"
+      ]
+    },
+    {
+      "id": "lenovo.aimeeting",
+      "name": "Lenovo AI Meeting Manager",
+      "vendor": "Lenovo",
+      "category": "oem",
+      "safe": true,
+      "reason": "Sottotitoli e traduzione delle riunioni. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Le funzioni per le riunioni si attivano aprendo il programma.",
+      "match": {
+        "exe_names": [
+          "AMMBkProc.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "AMMW"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220955-windows-11-pup-trojaner-erkannt-fenster-rechts-lassen-schliessen.html"
       ]
     }
   ]

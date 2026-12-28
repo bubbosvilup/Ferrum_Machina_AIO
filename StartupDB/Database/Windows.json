@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "win.copilot",
@@ -104,10 +104,13 @@
       "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
       "match": {
         "exe_names": [
-          "MicrosoftEdgeUpdate.exe"
+          "MicrosoftEdgeUpdate.exe",
+          "MicrosoftEdgeUpdateCore.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "Microsoft Edge Update"
+        ],
         "entry_prefixes": [
           "MicrosoftEdgeUpdateTaskMachine"
         ],
@@ -115,7 +118,8 @@
       },
       "sources": [
         "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/restoreonstartup",
-        "https://support.microsoft.com/en-us/help/4558286"
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.trojaner-board.de/214281-virus-trojaner.html"
       ]
     },
     {
@@ -174,18 +178,26 @@
       "warning": "Finche' non viene aperto non sincronizza: i file nuovi o modificati non vengono salvati nel cloud. Spegnere solo se il cliente non usa il servizio. Se la cartella Desktop o Documenti e' in OneDrive, il cliente vede file solo online.",
       "match": {
         "exe_names": [
-          "OneDrive.exe"
+          "OneDrive.exe",
+          "OneDriveLauncher.exe",
+          "OneDriveSetup.exe"
         ],
         "path_hints": [],
         "entry_names": [
-          "OneDrive"
+          "OneDrive",
+          "OneDriveSetup"
         ],
-        "entry_prefixes": [],
+        "entry_prefixes": [
+          "OneDrive Startup Task-"
+        ],
         "appx_names": []
       },
       "sources": [
         "https://support.microsoft.com/en-us/office/turn-off-disable-or-uninstall-onedrive-f32a17ce-3336-40fe-9c38-6efb09f944b0",
-        "https://support.microsoft.com/en-us/help/4558286"
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.trojaner-board.de/222519-verdaechtige-weiterleitung-legitime-webseite.html",
+        "https://www.trojaner-board.de/206295-bedrohungen-idp-heur-26-idp-generic-nur-fehlalarm.html",
+        "https://www.trojaner-board.de/216767-gmx-kleinanzeigen-wahrscheinlich-mehrfach-fremdzugriff.html"
       ]
     },
     {
@@ -197,19 +209,27 @@
       "reason": "Attivita' pianificata che aggiorna OneDrive.",
       "warning": "Aggiornamento automatico: spegnerlo blocca anche le correzioni di sicurezza. Lasciarlo attivo.",
       "match": {
-        "exe_names": [],
+        "exe_names": [
+          "OneDriveStandaloneUpdater.exe"
+        ],
         "path_hints": [],
         "entry_names": [
-          "OneDrive Standalone Update Task"
+          "OneDrive Standalone Update Task",
+          "OneDrive Per-Machine Standalone Update Task",
+          "OneDrive Standalone Update Task v2"
         ],
         "entry_prefixes": [
-          "OneDrive Standalone Update Task-"
+          "OneDrive Standalone Update Task-",
+          "OneDrive Reporting Task-"
         ],
         "appx_names": []
       },
       "sources": [
         "https://support.microsoft.com/en-us/office/turn-off-disable-or-uninstall-onedrive-f32a17ce-3336-40fe-9c38-6efb09f944b0",
-        "https://support.microsoft.com/en-us/help/4558286"
+        "https://support.microsoft.com/en-us/help/4558286",
+        "https://www.trojaner-board.de/222519-verdaechtige-weiterleitung-legitime-webseite.html",
+        "https://www.trojaner-board.de/222452-gehacktes-mail-konto-passwoerter.html",
+        "https://www.trojaner-board.de/202095-hinweismail-telekom-trojanerbefall-hupigon.html"
       ]
     },
     {
@@ -452,6 +472,688 @@
         "https://support.microsoft.com/en-us/help/4558286",
         "https://techcommunity.microsoft.com/discussions/windows10space/too-many-startup-programs-have-caused-the-system-to-start-up-more-slowly-/4541397/replies/4541910",
         "https://www.thewindowsclub.com/how-to-find-out-what-startup-programs-i-can-disable"
+      ]
+    },
+    {
+      "id": "win.onenote-tray",
+      "name": "Invia a OneNote",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Icona di OneNote per gli appunti rapidi e la scorciatoia Win+N. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il ritaglio rapido di OneNote dalla tray; OneNote funziona come sempre.",
+      "match": {
+        "exe_names": [
+          "ONENOTEM.EXE"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Send to OneNote",
+          "An OneNote senden",
+          "OneNote 2010 Bildschirmausschnitt- und Startprogramm"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220955-windows-11-pup-trojaner-erkannt-fenster-rechts-lassen-schliessen.html",
+        "https://www.trojaner-board.de/222452-gehacktes-mail-konto-passwoerter.html",
+        "https://www.trojaner-board.de/203626-openoffice-dilemma.html"
+      ]
+    },
+    {
+      "id": "win.lync",
+      "name": "Skype for Business / Lync",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Chat e riunioni aziendali di Office, spesso installata insieme a Office e mai usata. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Se l'azienda la usa ancora, il cliente risulta non in linea finche' non la apre.",
+      "match": {
+        "exe_names": [
+          "lync.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Lync"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/221504-langsamer-win-start.html",
+        "https://www.file.net/process/lync.exe.html"
+      ]
+    },
+    {
+      "id": "win.outlook-classic",
+      "name": "Outlook classico all'avvio",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Outlook messo nella cartella Esecuzione automatica. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "La posta non viene scaricata finche' il cliente non apre Outlook.",
+      "match": {
+        "exe_names": [
+          "OUTLOOK.EXE"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Outlook"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/214506-abwaegung-moeglichen-infektion-heur-trojan-win32-generic-malware-swollenfile-1-e38a-classic.html",
+        "https://www.trojaner-board.de/207489-poweliks-generickd-entdeckt.html"
+      ]
+    },
+    {
+      "id": "win.office-sync",
+      "name": "Centro caricamenti di Office / sincronizzazione documenti",
+      "vendor": "Microsoft",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Carica sul cloud i documenti di Office modificati fuori rete.",
+      "warning": "I documenti in attesa di caricamento potrebbero non sincronizzarsi.",
+      "match": {
+        "exe_names": [
+          "msosync.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "OfficeSyncProcess"
+        ],
+        "entry_prefixes": [
+          "Microsoft Office 15 Sync Maintenance for"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206972-spam-meldungen-edge-benachrichtigung.html",
+        "https://www.trojaner-board.de/203626-openoffice-dilemma.html"
+      ]
+    },
+    {
+      "id": "win.groove",
+      "name": "Groove Monitor (Office 2007)",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Residuo di Office 2007: controlla la vecchia cartella condivisa Groove. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "GrooveMonitor.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "GrooveMonitor"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/216925-pup-adware-heuristic.html",
+        "https://www.file.net/process/groovemonitor.exe.html"
+      ]
+    },
+    {
+      "id": "win.lists-sync",
+      "name": "Microsoft Lists / servizio di sincronizzazione OneDrive",
+      "vendor": "Microsoft",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Tiene allineati fuori rete gli elenchi e i dati di OneDrive e SharePoint.",
+      "warning": "Elenchi e dati fuori rete non aggiornati.",
+      "match": {
+        "exe_names": [
+          "Microsoft.SharePoint.exe",
+          "OneDrive.Sync.Service.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Microsoft.Lists"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222452-gehacktes-mail-konto-passwoerter.html",
+        "https://www.trojaner-board.de/215215-pup-adware-heuristic-bcnexum.html"
+      ]
+    },
+    {
+      "id": "win.defender-tray",
+      "name": "Icona di Windows Defender (vecchie versioni di Windows 10)",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": false,
+      "reason": "Icona e avvisi dell'antivirus di Windows nelle prime versioni di Windows 10.",
+      "warning": "Il cliente non vede piu' gli avvisi dell'antivirus.",
+      "match": {
+        "exe_names": [
+          "MSASCuiL.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "WindowsDefender"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/202095-hinweismail-telekom-trojanerbefall-hupigon.html"
+      ]
+    },
+    {
+      "id": "win.mouse-keyboard-center",
+      "name": "Centro gestione mouse e tastiere Microsoft",
+      "vendor": "Microsoft",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Tasti personalizzati di mouse e tastiere Microsoft.",
+      "warning": "I tasti speciali e le personalizzazioni tornano a quelli di base.",
+      "match": {
+        "exe_names": [
+          "ipoint.exe",
+          "itype.exe",
+          "mousekeyboardcenter.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Microsoft_MKC_Logon_Task_ipoint.exe",
+          "Microsoft_MKC_Logon_Task_itype.exe"
+        ],
+        "entry_prefixes": [
+          "Microsoft_Hardware_Launch_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222452-gehacktes-mail-konto-passwoerter.html",
+        "https://www.file.net/process/ipoint.exe.html",
+        "https://www.file.net/process/itype.exe.html"
+      ]
+    },
+    {
+      "id": "win.mkc-ceip",
+      "name": "Telemetria del Centro mouse e tastiere Microsoft",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "Programma di miglioramento dell'esperienza: invia statistiche d'uso a Microsoft. Mouse e tastiera non dipendono da lui.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "ceip.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Microsoft_MKC_Logon_Task_ceip.exe"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/220675-angst-trojaner-nutzung-op-autoclicker.html"
+      ]
+    },
+    {
+      "id": "win.bing-svc",
+      "name": "Bing Service / Bing Wallpaper",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "Promuove Bing come motore di ricerca o cambia lo sfondo ogni giorno.",
+      "warning": "Con Bing Wallpaper lo sfondo smette di cambiare da solo.",
+      "match": {
+        "exe_names": [
+          "BingSvc.exe",
+          "BingWallpaperApp.exe",
+          "BingDesktop.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "BingSvc",
+          "BingDesktop"
+        ],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.BingWallpaper"
+        ]
+      },
+      "sources": [
+        "https://www.trojaner-board.de/201505-verdacht-mir-probleme-entfernbaren-bedrohungen-verdacht-viren-malware.html",
+        "https://www.file.net/process/bingwallpaperapp.exe.html",
+        "https://apps.microsoft.com/detail/xpfp7f8rl7mb1w",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/XPFP7F8RL7MB1W",
+        "https://www.trojaner-board.de/196982-windows-10-probleme-download-alert-com.html"
+      ]
+    },
+    {
+      "id": "win.xbox360-accessories",
+      "name": "Accessori Xbox 360",
+      "vendor": "Microsoft",
+      "category": "peripheral",
+      "safe": false,
+      "reason": "Stato della batteria e del collegamento dei controller Xbox 360.",
+      "warning": "Non compaiono piu' gli avvisi sul controller.",
+      "match": {
+        "exe_names": [
+          "XboxStat.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "XboxStat"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208276-windows-10-verdacht-crypto-miner.html"
+      ]
+    },
+    {
+      "id": "win.snip-legacy",
+      "name": "Snip (Microsoft Garage)",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Vecchio programma di cattura schermo, superato da Strumento di cattura. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "Snip.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Snip"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/214438-mehrere-datenpannen-vorgekommen.html"
+      ]
+    },
+    {
+      "id": "win.sidebar",
+      "name": "Gadget del desktop di Windows 7",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Barra dei gadget, abbandonata da Microsoft per motivi di sicurezza. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "I gadget non compaiono sul desktop.",
+      "match": {
+        "exe_names": [
+          "sidebar.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/205094-probleme-gmx-konto-outlook-thunderbird.html",
+        "https://www.file.net/process/sidebar.exe.html"
+      ]
+    },
+    {
+      "id": "win.live-messenger",
+      "name": "Windows Live Messenger / Mail",
+      "vendor": "Microsoft",
+      "category": "communication",
+      "safe": true,
+      "reason": "Programmi Windows Live non piu' supportati. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Con Windows Live Mail la posta si scarica solo a programma aperto.",
+      "match": {
+        "exe_names": [
+          "msnmsgr.exe",
+          "wlmail.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.file.net/process/msnmsgr.exe.html",
+        "https://www.file.net/process/wlmail.exe.html"
+      ]
+    },
+    {
+      "id": "win.powerautomate",
+      "name": "Power Automate per desktop",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Automazioni preinstallate con Windows 11, quasi mai usate dai privati. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "I flussi pianificati dal cliente non partono finche' non apre il programma.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.PowerAutomateDesktop"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.stickynotes",
+      "name": "Sticky Notes",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Note adesive di Windows. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Le note non compaiono da sole sul desktop: restano salvate e riappaiono aprendo l'app.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.MicrosoftStickyNotes"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.todo",
+      "name": "Microsoft To Do",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Elenco di attivita'. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "I promemoria possono non comparire finche' non si apre l'app.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.Todos"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.crossdevice",
+      "name": "Dispositivi mobili (telefono in Esplora file)",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "Collega il telefono a Windows per file, fotocamera e notifiche. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Il telefono non compare in Esplora file e come webcam.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "MicrosoftWindows.CrossDevice"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.pcmanager",
+      "name": "Microsoft PC Manager",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Pulizia e 'ottimizzazione' a cura di Microsoft, non necessaria. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.MicrosoftPCManager",
+          "Microsoft.PCManager"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.m365companions",
+      "name": "App complementari di Microsoft 365",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Contatti, file e calendario sulla barra delle applicazioni. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Le tre icone di Microsoft 365 si aprono piu' lentamente.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.M365Companions"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.startexperiences",
+      "name": "Notizie e widget di Microsoft Start",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "Notizie e contenuti promozionali nei widget. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Meno notizie nei widget.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Microsoft.StartExperiencesApp",
+          "Microsoft.BingNews",
+          "Microsoft.News",
+          "Microsoft.BingSearch"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.store-misc",
+      "name": "App Microsoft poco usate (Clipchamp, Loop, Assistenza...)",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "App preinstallate che non hanno motivo di partire con il PC. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "Clipchamp.Clipchamp",
+          "Microsoft.MicrosoftLoop",
+          "Microsoft.GetHelp",
+          "Microsoft.Getstarted",
+          "Microsoft.WindowsFeedbackHub",
+          "Microsoft.Office.OneNote",
+          "Microsoft.People",
+          "MicrosoftCorporationII.QuickAssist"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
+        "https://apps.microsoft.com/detail/9p1hq5tqzmgd",
+        "https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/9P1HQ5TQZMGD"
+      ]
+    },
+    {
+      "id": "win.family",
+      "name": "Microsoft Family Safety",
+      "vendor": "Microsoft",
+      "category": "security",
+      "safe": false,
+      "reason": "Controllo genitori di Microsoft.",
+      "warning": "Limiti e filtri dei figli potrebbero non essere applicati.",
+      "match": {
+        "exe_names": [],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [],
+        "appx_names": [
+          "MicrosoftCorporationII.MicrosoftFamily"
+        ]
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
+        "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
+      ]
+    },
+    {
+      "id": "win.webview-rollback",
+      "name": "Manutenzione di Edge e WebView2",
+      "vendor": "Microsoft",
+      "category": "updater",
+      "safe": false,
+      "reason": "Attivita' di servizio di Edge e WebView2, usate da molti programmi.",
+      "warning": "Aggiornamenti di Edge o WebView2 incompleti.",
+      "match": {
+        "exe_names": [
+          "setup.exe"
+        ],
+        "path_hints": [
+          "\\EdgeWebView\\",
+          "\\Microsoft\\Edge\\"
+        ],
+        "entry_names": [
+          "MicrosoftEdgeShadowStackRollbackTask"
+        ],
+        "entry_prefixes": [
+          "msedge_cleanup_"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/222579-notebook-versucht-immer-reparieren-verliert-daten.html",
+        "https://www.trojaner-board.de/206037-adware-virus.html"
+      ]
+    },
+    {
+      "id": "win.wab-migrate",
+      "name": "Migrazione dei Contatti di Windows",
+      "vendor": "Microsoft",
+      "category": "windows",
+      "safe": true,
+      "reason": "Importa la vecchia rubrica di Windows Mail: serve una volta sola.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "wab.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "WAB Migrate"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/200976-windows-10-trojan-script-woreflint-a-cl-windows-defender-erkannt-immer-aktiv-gekennzeichnet.html"
+      ]
+    },
+    {
+      "id": "win.office2010-sync",
+      "name": "Office 2010 - BCSSync",
+      "vendor": "Microsoft",
+      "category": "utility",
+      "safe": true,
+      "reason": "Componente di Office 2010 per i dati aziendali di SharePoint, inutile a casa.",
+      "warning": "Solo in azienda: dati esterni di SharePoint in Office 2010.",
+      "match": {
+        "exe_names": [
+          "BCSSync.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "BCSSync"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/200185-eventueller-trojaner.html",
+        "https://www.trojaner-board.de/206135-win-10-anhang-geoeffnet-telekom-rechnung-pdf-htm-teil-1-farbar-untersuchungsergebnis.html"
+      ]
+    },
+    {
+      "id": "win.lifecam",
+      "name": "Microsoft LifeCam",
+      "vendor": "Microsoft",
+      "category": "peripheral",
+      "safe": true,
+      "reason": "Pannello delle webcam Microsoft LifeCam: la webcam funziona senza. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Effetti e tasto della webcam.",
+      "match": {
+        "exe_names": [
+          "LifeExp.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "LifeCam"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/198856-windows-8-1-www1-online-blankes-fenster-firefox-statt-startseite-open-office-update.html"
+      ]
+    },
+    {
+      "id": "win.security-essentials",
+      "name": "Microsoft Security Essentials",
+      "vendor": "Microsoft",
+      "category": "security",
+      "safe": false,
+      "reason": "Antivirus Microsoft dei PC aggiornati da Windows 7.",
+      "warning": "Il cliente non vede gli avvisi dell'antivirus.",
+      "match": {
+        "exe_names": [
+          "msseces.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "MSC"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/197367-win7-umleitung-firefox-js-adware-agent-ao-fund.html"
       ]
     }
   ]

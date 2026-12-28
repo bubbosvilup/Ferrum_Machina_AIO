@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "oem.dynabook.supportutility",
@@ -40,17 +40,32 @@
           "TFncKy.exe",
           "TEcoUtil.exe",
           "TosWaitSrv.exe",
-          "TPwrMain.exe"
+          "TPwrMain.exe",
+          "TCrdMain.exe",
+          "TCrdMain_Win8.exe",
+          "TecoResident.exe",
+          "TosVolRegulator.exe",
+          "TSSSrv.exe",
+          "KeNotify.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "TCrdMain",
+          "TecoResident",
+          "TosVolRegulator",
+          "TSSSrv",
+          "KeNotify"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.dell.com/support/kbdoc/en-us/000122786",
-        "https://learn.microsoft.com/en-us/answers/a/7923812"
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://www.trojaner-board.de/200185-eventueller-trojaner.html",
+        "https://www.trojaner-board.de/196546-einige-funde-malwarebytes.html",
+        "https://www.trojaner-board.de/199214-foxlingo-keine-ahnung-steckt.html"
       ]
     },
     {
@@ -74,6 +89,29 @@
         "https://support.microsoft.com/en-us/help/4558286",
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://learn.microsoft.com/en-us/answers/a/7923812"
+      ]
+    },
+    {
+      "id": "toshiba.registration",
+      "name": "Toshiba - registrazione",
+      "vendor": "Toshiba",
+      "category": "oem",
+      "safe": true,
+      "reason": "Promemoria per registrare il prodotto.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "ToshibaReminder.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Toshiba Registration"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/200185-eventueller-trojaner.html"
       ]
     }
   ]

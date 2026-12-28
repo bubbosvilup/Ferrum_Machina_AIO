@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "dell.datasafe",
@@ -43,12 +43,15 @@
         "path_hints": [
           "\\Dell\\"
         ],
-        "entry_names": [],
+        "entry_names": [
+          "Dell Display Manager"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
-        "https://www.dell.com/support/kbdoc/en-us/000122786"
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://www.trojaner-board.de/204247-windows-10-chrome-browser-versucht-zugriff-seiten-save.html"
       ]
     },
     {
@@ -63,19 +66,24 @@
         "exe_names": [
           "QuickSet.exe",
           "DellFEP.exe",
-          "quickset64.exe"
+          "quickset64.exe",
+          "DFEPApplication.exe",
+          "SmartSettings.exe"
         ],
         "path_hints": [],
         "entry_names": [
           "QuickSet",
-          "Dell Feature Enhancement Pack"
+          "Dell Feature Enhancement Pack",
+          "DFEPApplication",
+          "Smart Settings"
         ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://dell.com/support/contents/en-us/videos/videoplayer/how-to-improve-system-performance-with-msconfig/6079781017001",
-        "https://www.dell.com/support/kbdoc/en-us/000122786"
+        "https://www.dell.com/support/kbdoc/en-us/000122786",
+        "https://www.trojaner-board.de/201646-exsalut-com-taucht-meiner-firefox-chronik-seit-einiger-zeit-regelmaessig.html"
       ]
     },
     {
@@ -114,17 +122,23 @@
       "match": {
         "exe_names": [
           "SupportAssistAgent.exe",
-          "DellSupportAssistRemedation.exe"
+          "DellSupportAssistRemedation.exe",
+          "SupportAssistInstaller.exe",
+          "SupportAssist.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "Dell SupportAssistAgent AutoUpdate"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://support.microsoft.com/en-us/help/4558286",
-        "https://learn.microsoft.com/en-us/answers/a/7923812"
+        "https://learn.microsoft.com/en-us/answers/a/7923812",
+        "https://www.trojaner-board.de/206806-win-10-11-office-2019-2021-seit-ca-2-jahren-hin-bluescreen-seit-1-jahr-regelmaessige-office-abstuerze-haeufigkeit-zunehmend.html",
+        "https://www.trojaner-board.de/201261-verseuchten-mailanhang-doc-geoeffnet-noch-keine-merkbaren-auswirkungen.html"
       ]
     },
     {
@@ -394,6 +408,52 @@
         "https://support.microsoft.com/en-us/help/4558286",
         "https://learn.microsoft.com/en-us/answers/a/7923812",
         "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "dell.mobileconnect-desktop",
+      "name": "Dell Mobile Connect",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Collegamento del telefono, dismesso da Dell. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Notifiche e chiamate del telefono sul PC.",
+      "match": {
+        "exe_names": [
+          "DellMobileConnectWelcome.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "DellMobileConnectWelcome"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206806-win-10-11-office-2019-2021-seit-ca-2-jahren-hin-bluescreen-seit-1-jahr-regelmaessige-office-abstuerze-haeufigkeit-zunehmend.html"
+      ]
+    },
+    {
+      "id": "dell.webcam-central",
+      "name": "Dell Webcam Central",
+      "vendor": "Dell",
+      "category": "oem",
+      "safe": true,
+      "reason": "Pannello della webcam Dell: la webcam funziona senza. Si apre comunque quando il cliente lo avvia dal menu Start: spegnerlo dall'avvio rallenta solo il primo accesso al programma.",
+      "warning": "Effetti della webcam.",
+      "match": {
+        "exe_names": [
+          "WebcamDell2.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "Dell Webcam Central"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/200031-mir-seit-3-tagen-win-10-tr-ad-firehooker-bu-avira-pro.html"
       ]
     }
   ]
