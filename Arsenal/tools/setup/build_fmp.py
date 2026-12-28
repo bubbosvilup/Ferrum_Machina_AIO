@@ -21,8 +21,8 @@ DEBLOAT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
 STARTUP = ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp"
 UPDATE = ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp"
 OUT_DIR = ROOT / "Windows" / "Configurazione"
-VERSION = "1.2.0"
-PROC_VERSION = "1.3.0"
+VERSION = "1.3.0"
+PROC_VERSION = "1.4.0"
 ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
 
 
@@ -42,14 +42,13 @@ def main():
         sys.exit("versione del motore diversa da VERSION")
     command = {
         "id": "fm-win-setup-apps",
-        "title": "Allestimento PC nuovo - programmi di base (winget)",
+        "title": "Allestimento PC nuovo - automatico, dotazione standard (winget)",
         "description": (
-            "Installa in modo silenzioso i programmi scelti dal tecnico tramite winget, solo dal "
-            "catalogo ufficiale e con ID esatto. Due liste: preparazione base preselezionata (Acrobat Reader "
-            "64 bit, 7-Zip, Chrome, Visual C++, VLC) e opzionali (LibreOffice e altri); i programmi gia presenti vengono "
-            "riconosciuti e saltati. Se winget non riesce a installare Chrome, ripiego sull'MSI Enterprise "
-            "ufficiale di Google con verifica della firma. Facoltativo: aggiornamento dei programmi gia installati. Se winget "
-            "manca prova a registrare App Installer. Riepilogo finale con esiti. Windows PowerShell 5.1."
+            "Un tasto e poi lavora da solo: 1 = installa la dotazione standard (Acrobat Reader, 7-Zip, Chrome, Visual C++, "
+            "VLC, LibreOffice, .NET Desktop Runtime 10), 2 = sceglie il tecnico dall'elenco completo. Solo dal catalogo "
+            "ufficiale winget e con ID esatto; i programmi presenti vengono saltati. In automatico aspetta la rete, "
+            "ripara il catalogo di winget se guasto, riprova gli errori e salva il report sul Desktop. Se winget non riesce a "
+            "installare Chrome, usa l'MSI ufficiale di Google con verifica della firma. Windows PowerShell 5.1."
         ),
         "category": "configuration",
         "command": script,
@@ -71,6 +70,7 @@ def main():
             "https://learn.microsoft.com/en-us/windows/package-manager/winget/returnCodes",
             "https://github.com/microsoft/winget-pkgs",
             "https://chromeenterprise.google/download/",
+            "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core",
         ],
     }
     if not ID_RE.match(command["id"]):
@@ -99,7 +99,7 @@ def main():
             "Sequenza per i PC nuovi da consegnare: 1) Update Manager installa aggiornamenti e driver, "
             "riavvii compresi, da solo; 2) Debloat Modern, tasto 1, toglie da solo il software promozionale "
             "riconosciuto da BloatDB; 3) Controllo avvio spegne all'avvio i programmi superflui rimasti (StartupDB); "
-            "4) Allestimento installa i programmi di base scelti. Ogni passo va avviato dal tecnico: "
+            "4) Allestimento, tasto 1, installa da solo la dotazione standard. Ogni passo va avviato dal tecnico: "
             "aspettare la fine di Update Manager prima del successivo."
         ),
         "os_family": "Windows",
