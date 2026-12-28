@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Genera Windows/Ottimizzazione/FM_Tagliando_PC.fmp.
+
+Uso: python3 tools/tagliando/build_fmp.py
+
+Un solo pacchetto autosufficiente: il comando Tagliando e la procedura "Tagliando PC"
+(Radiografia -> Debloat -> Controllo avvio -> Tagliando). I primi tre comandi vengono copiati
+dai rispettivi pacchetti: rigenerare dopo ogni loro build. Il risultato e' deterministico.
+"""
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+ENGINE = HERE / "FM_Tagliando.ps1"
+OUT = ROOT / "Windows" / "Ottimizzazione" / "FM_Tagliando_PC.fmp"
+VERSION = "1.0.0"
+INCLUDED = [
+    ("radiografia", ROOT / "Windows" / "Diagnostica" / "FM_Radiografia.fmp", "fm-win-health-xray"),
+    ("debloat", ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp", "fm-win-oem-debloat"),
+    ("avvio", ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp", "fm-win-startup-check"),
+]
+
+
+def main():
+    script = ENGINE.read_text(encoding="utf-8").replace("\r\n", "\n").rstrip("\n")
+    if "{{" in script:
+        sys.exit("il comando contiene '{{': incompatibile con i segnaposto FM")
+    if any(q in script for q in "\u2018\u2019\u201c\u201d"):
+        sys.exit("virgolette tipografiche nel motore: PowerShell le tratta come apici")
+    if f"$FMVersion = '{VERSION}'" not in script:
+        sys.exit("versione del motore diversa da VERSION")
+    command = {
+        "id": "fm-win-tagliando",
+        "title": "Tagliando PC - pulizia, riparazione e ottimizzazione guidata",
+        "description": (
+            "Manutenzione guidata con tre scelte: Veloce, Completo o Scelgo io. Controlla dischi, spazio, memoria e "
+            "avvio; crea un punto di ripristino; elimina file temporanei e download di Windows Update; con Completo "
+            "ripara Windows (controllo disco, DISM, SFC) e rimuove gli aggiornamenti superati; fa il TRIM sugli SSD e "
+            "deframmenta solo i dischi meccanici; sui PC modesti riduce animazioni e app in background. Domande solo "
+            "all'inizio, poi lavora da solo. Impostazioni annullabili dal menu. Non tocca documenti, Download o "
+            "password e non disattiva servizi. Report HTML prima/dopo per il cliente. Windows PowerShell 5.1."
+        ),
+        "category": "optimization",
+        "command": script,
+        "terminal": "powershell",
+        "os_family": "Windows",
+        "os_versions": ["10", "11"],
+        "prerequisites": ["interpreter"],
+        "requires_admin": True,
+        "requires_internet": False,
+        "risk": True,
+        "keywords": ["tagliando", "manutenzione", "ottimizzazione", "pulizia", "file temporanei", "Windows Update",
+                     "DISM", "SFC", "chkdsk", "TRIM", "SSD", "deframmentazione", "Windows.old", "punto di ripristino",
+                     "WinSxS", "effetti visivi", "app in background", "report cliente"],
+        "symptoms": ["PC lento", "poco spazio su disco", "Windows lento", "disco pieno", "errori di sistema",
+                     "manutenzione periodica", "Windows 10 lento"],
+        "parameters": [],
+        "sources": [
+            "https://support.microsoft.com/windows/b3b3ef5b-5953-fb6a-2528-4bbed82fba96",
+            "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder",
+            "https://support.microsoft.com/help/929833",
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/defrag",
+            "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr",
+            "https://learn.microsoft.com/en-us/powershell/module/storage/repair-volume",
+            "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/checkpoint-computer?view=powershell-5.1",
+            "https://learn.microsoft.com/en-us/powershell/module/deliveryoptimization/delete-deliveryoptimizationcache",
+            "https://www.microsoft.com/en-us/windows/extended-security-updates",
+        ],
+    }
+    commands, versions = [], []
+    for name, path, cid in INCLUDED:
+        pkg = json.loads(path.read_text(encoding="utf-8-sig"))
+        found = [c for c in pkg["commands"] if c["id"] == cid]
+        if len(found) != 1:
+            sys.exit(f"comando {cid} non trovato in {path.name}")
+        commands.append(found[0])
+        versions.append(f"{name}.{pkg['version']}")
+    commands.append(command)
+    procedure = {
+        "id": "std-win-tagliando-pc",
+        "name": "Tagliando PC",
+        "description": (
+            "Lavorazione standard per i PC lenti o da revisionare: 1) Radiografia controlla la salute (sola lettura); "
+            "2) Debloat Modern rimuove il software promozionale; 3) Controllo avvio spegne i programmi superflui "
+            "all'accensione; 4) Tagliando pulisce, ripara e ottimizza Windows e crea il report prima/dopo. "
+            "Ogni passo va avviato dal tecnico e si può saltare."
+        ),
+        "os_family": "Windows",
+        "os_versions": ["10", "11"],
+        "command_ids": [c["id"] for c in commands],
+    }
+    package = {"format": "ferrum-machina-package", "schema": 1, "name": "FM Tagliando PC",
+               "version": f"{VERSION}+{'+'.join(versions)}", "commands": commands, "procedures": [procedure]}
+    text = json.dumps(package, ensure_ascii=False, indent=2) + "\n"
+    if len(text.encode("utf-8")) > 4 * 1024 * 1024:
+        sys.exit("pacchetto oltre 4 MiB")
+    OUT.write_text(text, encoding="utf-8")
+    print(f"OK: {OUT.relative_to(ROOT)} - comando {len(script.encode('utf-8')) // 1024} KiB, "
+          f"pacchetto {len(text.encode('utf-8')) // 1024} KiB")
+
+
+if __name__ == "__main__":
+    main()
