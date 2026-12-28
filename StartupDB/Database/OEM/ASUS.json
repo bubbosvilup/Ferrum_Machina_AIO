@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-startupdb",
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entries": [
     {
       "id": "asus.aisuite",
@@ -16,16 +16,31 @@
           "AsusSoftwareManager.exe",
           "AISuite3.exe",
           "GPUTweakIII.exe",
-          "GPUTweakII.exe"
+          "GPUTweakII.exe",
+          "DIPAwayMode.exe",
+          "GpuFanHelper.exe",
+          "EzUpdt.exe",
+          "U3BoostSvr.exe",
+          "PushNotifyServer.exe",
+          "ASGPUMode.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "ASUS DIPAwayMode",
+          "GpuFanHelper",
+          "Ez Update",
+          "USB 3.0 Boost Service",
+          "Push Notice Server Execute"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
-        "https://servers.asus.com/support/faq/detail/1044726"
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html",
+        "https://www.trojaner-board.de/205377-verdacht-trojaner-keylogger.html",
+        "https://www.trojaner-board.de/207131-falsche-pay-pal-e-mail-angeklicht-pc-unglaublich-lahm-seitdem.html"
       ]
     },
     {
@@ -40,17 +55,31 @@
         "exe_names": [
           "ArmouryCrate.exe",
           "ArmouryCrate.UserSessionHelper.exe",
-          "ArmourySocketServer.exe"
+          "ArmourySocketServer.exe",
+          "AcPowerNotification.exe",
+          "P508PowerAgent.exe",
+          "NoiseCancelingEngine.exe",
+          "asus_framework.exe",
+          "ROGGamingKey.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "AcPowerNotification",
+          "P508PowerAgent_sdk",
+          "NoiseCancelingEngine",
+          "ROG Gaming Center"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
         "https://windowsloop.com/disable-asus-armoury-crate-startup/",
         "https://rog.asus.com/articles/guides/armoury-crate-vs-myasus-vs-gpu-tweak-iii-whats-the-difference-between-asus-software",
-        "https://servers.asus.com/support/faq/detail/1044726"
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://www.trojaner-board.de/212860-windows11-seo-shell-benachrichtigungssymbol-entfernt.html",
+        "https://www.trojaner-board.de/208740-pc-ggf-per-remote-verbindung-gesteuert-policies-unsignierte-treiber-auffaellig-log.html",
+        "https://www.trojaner-board.de/201272-windows10-moegliche-infektion-gootkit-2-a.html",
+        "https://www.trojaner-board.de/208640-windows-11-moeglicherweise-keylogger-eingefangen.html"
       ]
     },
     {
@@ -90,15 +119,19 @@
         "exe_names": [
           "AsTPCenter_64.exe",
           "AsusTPCenter.exe",
-          "AsusTPLoader.exe"
+          "AsusTPLoader.exe",
+          "AsusTPLauncher.exe"
         ],
         "path_hints": [],
-        "entry_names": [],
+        "entry_names": [
+          "ASUS Smart Gesture Launcher"
+        ],
         "entry_prefixes": [],
         "appx_names": []
       },
       "sources": [
-        "https://servers.asus.com/support/faq/detail/1044726"
+        "https://servers.asus.com/support/faq/detail/1044726",
+        "https://www.trojaner-board.de/206155-beim-klick-forumsbeitraege-automatische-weiterleitung-fremde-seiten.html"
       ]
     },
     {
@@ -359,6 +392,136 @@
         "https://www.dell.com/support/kbdoc/en-us/000122786",
         "https://learn.microsoft.com/en-us/answers/a/7923812",
         "https://github.com/bubbosvilup/Ferrum_Machina_AIO/blob/main/BloatDB/database.json"
+      ]
+    },
+    {
+      "id": "asus.atk",
+      "name": "ASUS ATK, Splendid, USB Charger Plus",
+      "vendor": "ASUS",
+      "category": "hardware",
+      "safe": false,
+      "reason": "Tasti funzione, colori dello schermo e ricarica USB dei portatili ASUS.",
+      "warning": "Tasti Fn, luminosita' o ricarica USB potrebbero non funzionare.",
+      "match": {
+        "exe_names": [
+          "SimAppExec.exe",
+          "ACMON.exe",
+          "USBChargerPlus.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ASUS Splendid ACMON",
+          "ASUS USB Charger Plus"
+        ],
+        "entry_prefixes": [
+          "ATK Package"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206155-beim-klick-forumsbeitraege-automatische-weiterleitung-fremde-seiten.html"
+      ]
+    },
+    {
+      "id": "asus.registration",
+      "name": "ASUS - registrazione, GiftBox, HomeCloud",
+      "vendor": "ASUS",
+      "category": "oem",
+      "safe": true,
+      "reason": "Registrazione del prodotto, offerte e vecchi servizi ASUS.",
+      "warning": "",
+      "match": {
+        "exe_names": [
+          "APRP.exe",
+          "AsusGiftBox.exe",
+          "AodMR.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ASUSPRP",
+          "ASUS Product Register Service",
+          "ASUS GIFTBOX",
+          "ASUS Media Streamer DMR",
+          "ASUS Media Streamer DMS",
+          "ASUS Media Streamer WSAgent",
+          "ASUS Media Streamer ShareEdit"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/200801-vermeintliche-infektion-murofetweekly.html",
+        "https://www.trojaner-board.de/207131-falsche-pay-pal-e-mail-angeklicht-pc-unglaublich-lahm-seitdem.html",
+        "https://www.trojaner-board.de/206155-beim-klick-forumsbeitraege-automatische-weiterleitung-fremde-seiten.html"
+      ]
+    },
+    {
+      "id": "asus.webstorage",
+      "name": "ASUS WebStorage",
+      "vendor": "ASUS",
+      "category": "cloud",
+      "safe": false,
+      "reason": "Sincronizza i file con il cloud di ASUS.",
+      "warning": "I file non vengono sincronizzati finche' non si apre il programma.",
+      "match": {
+        "exe_names": [
+          "AsusWSLoader.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "WebStorage"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/206155-beim-klick-forumsbeitraege-automatische-weiterleitung-fremde-seiten.html"
+      ]
+    },
+    {
+      "id": "asus.update",
+      "name": "ASUS Update",
+      "vendor": "ASUS",
+      "category": "updater",
+      "safe": false,
+      "reason": "Aggiorna i componenti ASUS.",
+      "warning": "Componenti ASUS non aggiornati.",
+      "match": {
+        "exe_names": [
+          "AsusUpdate.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [],
+        "entry_prefixes": [
+          "ASUSUpdateTaskMachine"
+        ],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208640-windows-11-moeglicherweise-keylogger-eingefangen.html"
+      ]
+    },
+    {
+      "id": "asus.aicharger",
+      "name": "ASUS Ai Charger",
+      "vendor": "ASUS",
+      "category": "oem",
+      "safe": true,
+      "reason": "Ricarica rapida di vecchi iPhone e iPad dalle porte USB.",
+      "warning": "La ricarica rapida USB, se il cliente la usa.",
+      "match": {
+        "exe_names": [
+          "AiChargerPlus.exe"
+        ],
+        "path_hints": [],
+        "entry_names": [
+          "ASUS AiChargerPlus Execute"
+        ],
+        "entry_prefixes": [],
+        "appx_names": []
+      },
+      "sources": [
+        "https://www.trojaner-board.de/208045-trojaner-oobe-maintenance.html"
       ]
     }
   ]

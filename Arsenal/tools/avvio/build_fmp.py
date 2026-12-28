@@ -19,7 +19,7 @@ ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Controllo_Avvio.ps1"
 OUT = ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp"
 DEFAULT_DB = ROOT.parent / "StartupDB" / "database.json"
-PACKAGE_VERSION = "1.0.0"
+PACKAGE_VERSION = "1.0.1"
 MARKER = "__FM_EMBEDDED_DB__"
 COMMAND_ID = "fm-win-startup-check"
 
