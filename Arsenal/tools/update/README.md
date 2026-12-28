@@ -9,7 +9,7 @@
    - `1` **PC da preparare**: aggiornamenti e driver;
    - `2` **PC del cliente**: aggiornamenti; i driver vengono solo segnalati;
    - `3` **Solo controllo**: elenca cosa manca, senza installare.
-3. Confermare con `s`. Da qui si possono chiudere la finestra, lanciare `FM_Chiudi.cmd` e togliere la chiavetta.
+3. Confermare premendo `S`. Da qui si possono chiudere la finestra, lanciare `FM_Chiudi.cmd` e togliere la chiavetta.
 4. Alla fine il report `FM_Aggiornamenti_<PC>_<data>.html` è sul Desktop, visibile a tutti gli utenti.
 
 Dopo un accesso si apre da sola una finestra con l'avanzamento. Rilanciando il comando da FM si può guardare, riprendere o fermare la lavorazione.

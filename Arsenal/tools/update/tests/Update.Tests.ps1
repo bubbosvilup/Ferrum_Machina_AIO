@@ -233,6 +233,8 @@ try {
     # 7. Sessione del tecnico
     $script:answers = New-Object 'System.Collections.Generic.Queue[string]'
     function Read-Host([string]$Prompt) { if ($script:answers.Count -eq 0) { throw "Risposte finite al prompt: $Prompt" }; return $script:answers.Dequeue() }
+    function Clear-FMKeys {}
+    function Read-FMKey { return (Read-Host 'tasto') }
     function Write-Host { param([Parameter(Position = 0)]$Object, $ForegroundColor, [switch]$NoNewline) $script:out.Add([string]$Object) }
     function Write-Warning([string]$Message) { $script:out.Add("AVVISO $Message") }
     function Write-Progress { param($Activity, $Status, $CurrentOperation, $PercentComplete, [switch]$Completed) }
@@ -257,6 +259,12 @@ try {
     $script:pc.ServiceOff = $true; $l = Session @(); Assert (($script:out -join "`n") -match 'disattivato') 'servizio spento'; $script:pc.ServiceOff = $false
     $script:pc.DiskAlarm = $true; $l = Session @('n'); Assert ($l -eq 0 -and ($script:out -join "`n") -match 'FERMATI') 'disco in allarme'; $script:pc.DiskAlarm = $false
     $script:pc.BootLock = $true; $l = Session @('q'); Assert (($script:out -join "`n") -match 'BitLocker') 'avviso BitLocker'; $script:pc.BootLock = $false
+    # Invio di troppo e tasti a caso: la domanda compare una volta sola
+    $script:out.Clear(); foreach ($k in "`r", '', 'x', 'S') { $script:answers.Enqueue($k) }
+    Assert ((Read-FMYesNo 'Parto?') -and @($script:out | Where-Object { $_ -match 'Parto' }).Count -eq 1 -and $script:out.Count -eq 2) 'domanda unica'
+    function Read-FMKey { throw 'non disponibile' }
+    $script:answers.Enqueue('n'); Assert (-not (Read-FMYesNo 'Parto?')) 'senza tasto singolo: risposta con Invio'
+    function Read-FMKey { return (Read-Host 'tasto') }
     # Lavorazione gia' in corso: guarda/riprende, ferma
     NewSim @((Upd 'a')); $l = Session @('1'); Assert ($l -eq 0 -and (Read-FMState).status -eq 'finito') 'ripresa a mano'
     NewSim @((Upd 'a')); $l = Session @('2'); $s = Read-FMState; Assert ($s.status -eq 'fermato' -and $script:sim.Log.Count -eq 0 -and -not $script:sim.Tasks) 'fermata a mano'

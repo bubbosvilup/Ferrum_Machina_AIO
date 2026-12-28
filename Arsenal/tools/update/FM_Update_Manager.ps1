@@ -7,7 +7,7 @@ $FMSelf = $PSCommandPath
 
 # Costanti in una funzione: cosi' il motore si puo' ricostruire anche quando il comando viene incollato nella console.
 function Set-FMConstants {
-    $FMVersion = '1.0.1'
+    $FMVersion = '1.0.2'
     $FMTaskWork = 'FerrumMachina Update Manager'
     $FMTaskShow = 'FerrumMachina Update Manager - Avanzamento'
     $FMMutex = 'Global\FerrumMachinaUpdateManager'
@@ -37,12 +37,19 @@ function Set-FMConstants {
 . Set-FMConstants
 
 # --- Funzioni di base ---------------------------------------------------------------------------
+# Scarta i tasti rimasti in coda, per esempio un Invio di troppo o la coda di un incolla.
+function Clear-FMKeys { try { $Host.UI.RawUI.FlushInputBuffer() } catch { $null = $_ } }
+function Read-FMKey { return [string]$Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown').Character }
+
+# Una sola domanda: basta premere S o N, gli altri tasti vengono ignorati senza ripeterla.
 function Read-FMYesNo([string]$Prompt) {
+    Clear-FMKeys
+    Write-Host "$Prompt " -NoNewline
     while ($true) {
-        $a = "$(Read-Host $Prompt)".Trim()
-        if ($a -match '^[sS]$') { return $true }
-        if ($a -match '^[nN]$') { return $false }
-        Write-Host 'Rispondere s oppure n.'
+        # Dove il tasto singolo non e' disponibile (per esempio ISE) si risponde con Invio.
+        try { $a = Read-FMKey } catch { $a = "$(Read-Host)".Trim() }
+        if ($a -match '^[sS]$') { Write-Host 's'; return $true }
+        if ($a -match '^[nN]$') { Write-Host 'n'; return $false }
     }
 }
 
@@ -706,6 +713,7 @@ function Resume-FMSession([object]$State) {
         Write-Host "`n  1  GUARDA   mostra l'avanzamento e riprende il lavoro se era fermo"
         Write-Host '  2  FERMA    finisce l''aggiornamento in corso, poi si ferma e toglie le attività temporanee'
         Write-Host '  Q  ESCI     il lavoro continua'
+        Clear-FMKeys
         $a = "$(Read-Host 'Scelta')".Trim().ToUpperInvariant()
         if ($a -eq 'Q') { return }
         if ($a -eq '1') {
@@ -755,7 +763,7 @@ function Start-FMSession {
     if ($pc.Battery -ge 0) { Write-Host "  Il portatile va a batteria ($($pc.Battery)%): collegare l'alimentatore." -ForegroundColor Red }
     if ($pc.DiskAlarm) {
         Write-Host "`nFERMATI: un disco segnala un guasto. Prima fai FM Salvataggio dati." -ForegroundColor Red
-        if (-not (Read-FMYesNo 'Dati già al sicuro: continuare lo stesso? (s/n)')) { Write-Host 'Nessuna modifica.'; return }
+        if (-not (Read-FMYesNo 'Dati già al sicuro: continuare lo stesso? Premi S o N:')) { Write-Host 'Nessuna modifica.'; return }
     }
     while ($true) {
         Write-Host "`nCOSA FACCIAMO?" -ForegroundColor Yellow
@@ -763,6 +771,7 @@ function Start-FMSession {
         Write-Host '  2  PC DEL CLIENTE    aggiornamenti; i driver vengono solo segnalati'
         Write-Host '  3  SOLO CONTROLLO    elenca cosa manca, senza installare'
         Write-Host '  Q  ESCI'
+        Clear-FMKeys
         $a = "$(Read-Host 'Scelta')".Trim().ToUpperInvariant()
         if ($a -eq 'Q') { Write-Host 'Nessuna modifica.'; return }
         if ($a -eq '3') { Show-FMSearch $pc; continue }
@@ -771,7 +780,7 @@ function Start-FMSession {
     }
     Write-Host "`nIl PC si riavvierà da solo, anche più volte, e riprenderà senza bisogno di accedere." -ForegroundColor Yellow
     Write-Host 'Le licenze Microsoft degli aggiornamenti vengono accettate in automatico. Chiudere i programmi aperti: i lavori non salvati si perdono.'
-    if (-not (Read-FMYesNo 'Parto? (s/n)')) { Write-Host 'Nessuna modifica.'; return }
+    if (-not (Read-FMYesNo 'Parto? Premi S o N:')) { Write-Host 'Nessuna modifica.'; return }
     Start-FMRun ([int]$a) $pc
 }
 

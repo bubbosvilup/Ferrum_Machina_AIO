@@ -14,7 +14,7 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 
 | Modulo | Stato |
 |---|---|
-| Update Manager | 1.0.1, provato solo in simulazione. [Sorgenti](../../Arsenal/tools/update/README.md) |
+| Update Manager | 1.0.2, provato solo in simulazione. [Sorgenti](../../Arsenal/tools/update/README.md) |
 | Debloat automatico | Da fare: oggi il Debloat è interattivo |
 | Allestimento standard senza domande | Da fare: oggi è interattivo |
 | Tagliando completo senza domande | Da fare: oggi pone le domande all'inizio |
