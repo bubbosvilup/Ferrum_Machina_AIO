@@ -10,6 +10,7 @@ if ($errors.Count) { throw "Errori di sintassi: $($errors[0])" }
 foreach ($s in $ast.EndBlock.Statements) {
     if ($s -is [System.Management.Automation.Language.AssignmentStatementAst] -or $s -is [System.Management.Automation.Language.FunctionDefinitionAst]) { . ([scriptblock]::Create($s.Extent.Text)) }
 }
+. Set-FMConstants
 $script:fail = 0; $script:pass = 0
 function Assert([bool]$Cond, [string]$Msg) { if ($Cond) { $script:pass++ } else { $script:fail++; [Console]::WriteLine("FALLITO: $Msg") } }
 
@@ -17,6 +18,30 @@ function Assert([bool]$Cond, [string]$Msg) { if ($Cond) { $script:pass++ } else 
 Assert ($c0.category -eq 'configuration' -and $c0.requires_admin -and $c0.requires_internet -and $c0.risk) 'metadati'
 Assert ($cmd.TrimEnd().EndsWith('Invoke-FMUpdateManager') -and -not $cmd.Contains('{{')) 'avvio e segnaposto'
 Assert ($cmd -notmatch 'Invoke-WebRequest|DownloadFile|Invoke-Expression|Set-ExecutionPolicy|Set-Service|DisableRealtime') 'nessuna azione vietata'
+
+# 0b. Comando incollato nella console (pulsante Copia): il motore ricostruito ha le stesse funzioni e si puo' eseguire da file
+$FMSelf = ''
+$built = Get-FMEngineText
+$e2 = $null; $ast2 = [System.Management.Automation.Language.Parser]::ParseInput($built, [ref]$null, [ref]$e2)
+$fn = { param($a) @($a.EndBlock.Statements | Where-Object { $_ -is [System.Management.Automation.Language.FunctionDefinitionAst] }) }
+$orig = @(& $fn $ast); $copy = @(& $fn $ast2)
+Assert (-not $e2.Count -and $orig.Count -gt 50 -and -not (Compare-Object $orig.Name $copy.Name)) 'incollato: stesse funzioni'
+foreach ($o in $orig) {
+    $k = $copy | Where-Object { $_.Name -eq $o.Name }
+    Assert (((& { $o.Body.EndBlock.Statements }) -join "`n") -ceq ((& { $k.Body.EndBlock.Statements }) -join "`n")) "incollato: corpo di $($o.Name)"
+    $pa = @(if ($o.Parameters) { $o.Parameters.Extent.Text }); $pb = @(if ($k.Body.ParamBlock) { $k.Body.ParamBlock.Parameters.Extent.Text })
+    Assert (($pa -join ',') -ceq ($pb -join ',')) "incollato: parametri di $($o.Name)"
+}
+Assert ($ast2.ParamBlock.Parameters.Count -eq 2 -and $built.TrimEnd().EndsWith('Invoke-FMUpdateManager')) 'incollato: parametri di avvio'
+# Eseguito davvero da file, in un altro processo: con -Lavora arriva al motore e chiude senza lavorazioni.
+$probe = Join-Path ([IO.Path]::GetTempPath()) ('fmcopy_' + [guid]::NewGuid().ToString('N'))
+try {
+    [void][IO.Directory]::CreateDirectory($probe)
+    $stub = "function Get-FMDir { return '$probe' }`nfunction Remove-FMTasks { [IO.File]::WriteAllText('$probe/tolte', `$FMVersion) }`n"
+    [IO.File]::WriteAllText("$probe/motore.ps1", $built.Replace('. Set-FMConstants', "$stub. Set-FMConstants"), (New-Object Text.UTF8Encoding($true)))
+    & (Get-Process -Id $PID).Path -NoProfile -File "$probe/motore.ps1" -Lavora
+    Assert ((Test-Path "$probe/tolte") -and [IO.File]::ReadAllText("$probe/tolte") -eq $FMVersion) 'incollato: il motore parte da file'
+} finally { Remove-Item -LiteralPath $probe -Recurse -Force -ErrorAction SilentlyContinue }
 
 # 1. Codici e tempi
 Assert ((Format-FMCode (-2145107924)) -eq '0x8024402C') 'HRESULT negativo in esadecimale'

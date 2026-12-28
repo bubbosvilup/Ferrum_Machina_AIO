@@ -14,7 +14,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Update_Manager.ps1"
 OUT = ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def main():

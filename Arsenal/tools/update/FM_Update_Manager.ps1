@@ -3,32 +3,38 @@
 # Il lavoro lo fa un'attivita' pianificata temporanea (SYSTEM): questa finestra mostra solo l'avanzamento e si puo' chiudere.
 param([switch]$Lavora, [switch]$Mostra)
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
 $FMSelf = $PSCommandPath
-$FMTaskWork = 'FerrumMachina Update Manager'
-$FMTaskShow = 'FerrumMachina Update Manager - Avanzamento'
-$FMMutex = 'Global\FerrumMachinaUpdateManager'
-$FMDate = 'yyyy-MM-dd HH:mm:ss'
-# Limiti contro i giri infiniti.
-$FMMaxRounds = 15
-$FMMaxReboots = 10
-$FMMaxStarts = 25
-$FMMaxIdleReboots = 2
-$FMMaxAttempts = 2
-$FMMaxHours = 24
-$FMNetMinutes = 60
-$FMMinFree = 5GB
-$FMActive = @('avvio', 'lavoro', 'riavvio')
 
-# Motivi per cui un aggiornamento viene segnalato e non installato.
-$FMSkip = @{
-    versione = 'Nuova versione di Windows: farla a mano, da Impostazioni'
-    firmware = 'BIOS o firmware: farlo a mano, con alimentatore e chiave BitLocker a portata'
-    risposte = 'Chiede risposte a schermo: installarlo da Impostazioni'
-    facoltativo = 'Facoltativo o anteprima: non necessario'
-    drvfacolt = 'Driver facoltativo: il dispositivo ne ha già uno'
-    drvsolo = 'Driver disponibile: solo segnalato'
+# Costanti in una funzione: cosi' il motore si puo' ricostruire anche quando il comando viene incollato nella console.
+function Set-FMConstants {
+    $FMVersion = '1.0.1'
+    $FMTaskWork = 'FerrumMachina Update Manager'
+    $FMTaskShow = 'FerrumMachina Update Manager - Avanzamento'
+    $FMMutex = 'Global\FerrumMachinaUpdateManager'
+    $FMDate = 'yyyy-MM-dd HH:mm:ss'
+    # Limiti contro i giri infiniti.
+    $FMMaxRounds = 15
+    $FMMaxReboots = 10
+    $FMMaxStarts = 25
+    $FMMaxIdleReboots = 2
+    $FMMaxAttempts = 2
+    $FMMaxHours = 24
+    $FMNetMinutes = 60
+    $FMMinFree = 5GB
+    $FMActive = @('avvio', 'lavoro', 'riavvio')
+
+    # Motivi per cui un aggiornamento viene segnalato e non installato.
+    $FMSkip = @{
+        versione = 'Nuova versione di Windows: farla a mano, da Impostazioni'
+        firmware = 'BIOS o firmware: farlo a mano, con alimentatore e chiave BitLocker a portata'
+        risposte = 'Chiede risposte a schermo: installarlo da Impostazioni'
+        facoltativo = 'Facoltativo o anteprima: non necessario'
+        drvfacolt = 'Driver facoltativo: il dispositivo ne ha già uno'
+        drvsolo = 'Driver disponibile: solo segnalato'
+    }
+    $FMSession = $null
 }
+. Set-FMConstants
 
 # --- Funzioni di base ---------------------------------------------------------------------------
 function Read-FMYesNo([string]$Prompt) {
@@ -135,6 +141,21 @@ function Protect-FMFolder([string]$Path) {
 
 function Get-FMHash([string]$Path) { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
 
+# Testo completo del motore. Da file si legge il file; incollato nella console si ricompone dalle funzioni appena definite.
+function Get-FMEngineText {
+    if ($FMSelf) { return [IO.File]::ReadAllText($FMSelf) }
+    $sb = New-Object Text.StringBuilder
+    [void]$sb.Append("param([switch]`$Lavora, [switch]`$Mostra)`r`n`$ErrorActionPreference = 'Stop'`r`n`$FMSelf = `$PSCommandPath`r`n")
+    foreach ($f in @(Get-ChildItem -Path Function: | Where-Object { $_.Name -match '^[A-Za-z]+-FM[A-Za-z]+$' } | Sort-Object Name)) {
+        [void]$sb.Append("function $($f.Name) {`r`n$($f.Definition)`r`n}`r`n")
+    }
+    [void]$sb.Append(". Set-FMConstants`r`nInvoke-FMUpdateManager`r`n")
+    $errors = $null
+    [void][Management.Automation.Language.Parser]::ParseInput($sb.ToString(), [ref]$null, [ref]$errors)
+    if (@($errors).Count) { throw 'comando incollato in modo incompleto: chiudere la console, copiarlo di nuovo o usare Esegui in Ferrum Machina' }
+    return $sb.ToString()
+}
+
 function Install-FMEngine {
     Protect-FMFolder (Get-FMRoot)
     Protect-FMFolder (Get-FMDir)
@@ -145,7 +166,7 @@ function Install-FMEngine {
     if ($log.Exists -and $log.Length -gt 1MB) { $log.Delete() }
     $to = Get-FMFile 'motore.ps1'
     # Con BOM: Windows PowerShell 5.1 altrimenti legge male le lettere accentate.
-    [IO.File]::WriteAllText($to, [IO.File]::ReadAllText($FMSelf), (New-Object Text.UTF8Encoding($true)))
+    [IO.File]::WriteAllText($to, (Get-FMEngineText), (New-Object Text.UTF8Encoding($true)))
     return (Get-FMHash $to)
 }
 
@@ -240,7 +261,6 @@ function Remove-FMTasks {
 }
 
 # --- Windows Update Agent ---------------------------------------------------------------------------
-$script:FMSession = $null
 function Get-FMSession([int]$Lcid) {
     if (-not $script:FMSession) {
         $script:FMSession = New-Object -ComObject Microsoft.Update.Session
@@ -758,10 +778,9 @@ function Start-FMSession {
 function Test-FMHost {
     if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { Write-Warning 'Avviare come amministratore.'; return $false }
     if ($PSVersionTable.PSVersion.Major -lt 5 -or $PSVersionTable.PSEdition -eq 'Core') { Write-Warning 'Serve Windows PowerShell 5.1.'; return $false }
-    if (-not $FMSelf) { Write-Warning 'Avviare da Ferrum Machina o da file: serve una copia del comando su disco.'; return $false }
     if ([Environment]::Is64BitOperatingSystem -and -not [Environment]::Is64BitProcess) {
         $native = Join-Path $env:windir 'Sysnative\WindowsPowerShell\v1.0\powershell.exe'
-        if (-not (Test-Path -LiteralPath $native)) { Write-Warning 'Avviare con Windows PowerShell nativo a 64 bit.'; return $false }
+        if (-not $FMSelf -or -not (Test-Path -LiteralPath $native)) { Write-Warning 'Avviare con Windows PowerShell nativo a 64 bit.'; return $false }
         & $native -NoProfile -ExecutionPolicy Bypass -File $FMSelf
         return $false
     }

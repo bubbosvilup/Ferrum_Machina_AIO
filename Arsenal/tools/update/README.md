@@ -5,7 +5,7 @@
 ## Uso
 
 1. Collegare alimentatore e Internet, meglio via cavo: prima dell'accesso alcune reti Wi-Fi non si collegano.
-2. Avviare da FM e scegliere:
+2. Avviare da FM con **Esegui**, oppure con **Copia** e incolla in Windows PowerShell aperto come amministratore, e scegliere:
    - `1` **PC da preparare**: aggiornamenti e driver;
    - `2` **PC del cliente**: aggiornamenti; i driver vengono solo segnalati;
    - `3` **Solo controllo**: elenca cosa manca, senza installare.
