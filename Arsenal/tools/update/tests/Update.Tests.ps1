@@ -1,0 +1,245 @@
+# Test di Update Manager (eseguibili anche con pwsh su Linux): Windows Update, attivita' pianificate, ACL e riavvii sono simulati.
+# Uso: pwsh -NoProfile -File tools/update/tests/Update.Tests.ps1
+param([string]$Package = (Join-Path $PSScriptRoot '..\..\..\Windows\Configurazione\FM_Update_Manager.fmp'))
+$ErrorActionPreference = 'Stop'
+$pkg = Get-Content -Raw -LiteralPath $Package | ConvertFrom-Json
+$c0 = $pkg.commands[0]; $cmd = $c0.command
+$tokens = $null; $errors = $null
+$ast = [System.Management.Automation.Language.Parser]::ParseInput($cmd, [ref]$tokens, [ref]$errors)
+if ($errors.Count) { throw "Errori di sintassi: $($errors[0])" }
+foreach ($s in $ast.EndBlock.Statements) {
+    if ($s -is [System.Management.Automation.Language.AssignmentStatementAst] -or $s -is [System.Management.Automation.Language.FunctionDefinitionAst]) { . ([scriptblock]::Create($s.Extent.Text)) }
+}
+$script:fail = 0; $script:pass = 0
+function Assert([bool]$Cond, [string]$Msg) { if ($Cond) { $script:pass++ } else { $script:fail++; [Console]::WriteLine("FALLITO: $Msg") } }
+
+# 0. Pacchetto
+Assert ($c0.category -eq 'configuration' -and $c0.requires_admin -and $c0.requires_internet -and $c0.risk) 'metadati'
+Assert ($cmd.TrimEnd().EndsWith('Invoke-FMUpdateManager') -and -not $cmd.Contains('{{')) 'avvio e segnaposto'
+Assert ($cmd -notmatch 'Invoke-WebRequest|DownloadFile|Invoke-Expression|Set-ExecutionPolicy|Set-Service|DisableRealtime') 'nessuna azione vietata'
+
+# 1. Codici e tempi
+Assert ((Format-FMCode (-2145107924)) -eq '0x8024402C') 'HRESULT negativo in esadecimale'
+Assert ((Test-FMNetCode (-2145107924)) -and -not (Test-FMNetCode 0) -and -not (Test-FMNetCode (-2145124330))) 'codici di rete'
+Assert ((Get-FMCodeText '0x80072F8F') -match 'data e ora') 'errore di data'
+Assert ((ConvertFrom-FMStamp (ConvertTo-FMStamp ([datetime]'2026-12-28 21:03:04'))) -eq [datetime]'2026-12-28 21:03:04') 'data andata e ritorno'
+Assert ($null -eq (ConvertFrom-FMStamp 'ieri')) 'data non valida'
+
+# 2. Classificazione degli oggetti di Windows Update
+function RawUpdate([string]$Id, [int]$Type, [string]$Cat, [string]$Title, [string]$Class = '', [bool]$Browse = $false, [bool]$Ask = $false, [string]$Hw = '') {
+    [pscustomobject]@{ Type = $Type; Categories = @([pscustomobject]@{ CategoryID = $Cat }); DriverClass = $Class; Title = $Title; KBArticleIDs = @('5000001'); MaxDownloadSize = 10
+        Identity = [pscustomobject]@{ UpdateID = $Id; RevisionNumber = 1 }; BrowseOnly = $Browse; InstallationBehavior = [pscustomobject]@{ CanRequestUserInput = $Ask }; DriverHardwareID = $Hw }
+}
+$sec = '0fa1201d-4330-4fa8-8ae9-b877473b6441'
+$cu = ConvertTo-FMUpdate (RawUpdate 'a' 1 $sec 'Cumulativo')
+Assert ($cu.Kind -eq 'windows' -and $cu.Key -eq 'a:1' -and $cu.Kb -eq 'KB5000001' -and (Get-FMSkipReason $cu 2 @()) -eq '') 'cumulativo installato in ogni modo'
+Assert ((Get-FMSkipReason (ConvertTo-FMUpdate (RawUpdate 'b' 1 $sec 'Anteprima' '' $true)) 1 @()) -eq 'facoltativo') 'anteprima non installata'
+Assert ((Get-FMSkipReason (ConvertTo-FMUpdate (RawUpdate 'c' 1 '3689BDC8-B205-4AF4-8D4A-A63924C5E9D5' 'Windows 11, version 26H2')) 1 @()) -eq 'versione') 'nuova versione solo segnalata'
+Assert ((Get-FMSkipReason (ConvertTo-FMUpdate (RawUpdate 'd' 1 $sec 'Con domande' '' $false $true)) 1 @()) -eq 'risposte') 'interattivo escluso'
+$drv = ConvertTo-FMUpdate (RawUpdate 'e' 2 $sec 'Intel - net' 'Net' $false $false 'pci\ven_8086')
+Assert ((Get-FMSkipReason $drv 1 @()) -eq '' -and (Get-FMSkipReason $drv 2 @()) -eq 'drvsolo') 'driver secondo il modo'
+$opt = ConvertTo-FMUpdate (RawUpdate 'f' 2 $sec 'Realtek - audio' 'Media' $true $false 'hdaudio\func_01')
+Assert ((Get-FMSkipReason $opt 1 @()) -eq 'drvfacolt' -and (Get-FMSkipReason $opt 1 @('HDAUDIO\FUNC_01')) -eq '') 'driver facoltativo solo se il dispositivo e'' scoperto'
+foreach ($f in @((RawUpdate 'g' 2 $sec 'Lenovo - 1.2' 'Firmware'), (RawUpdate 'h' 2 $sec 'HP System BIOS 1.3' 'System'))) { Assert ((Get-FMSkipReason (ConvertTo-FMUpdate $f) 1 @()) -eq 'firmware') "firmware escluso: $($f.Title)" }
+foreach ($k in $FMSkip.Keys) { Assert ($cmd.Contains("'$k'")) "motivo usato: $k" }
+
+# 3. PC simulato: orologio, riavvii, Windows Update
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ('fmupd_' + [guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory($tmp)
+$script:engine = Join-Path $tmp 'sorgente.ps1'; [IO.File]::WriteAllText($script:engine, $cmd, (New-Object Text.UTF8Encoding($true)))
+$FMSelf = $script:engine
+$script:out = New-Object 'System.Collections.Generic.List[string]'
+function Get-FMDir { return $tmp }
+function Get-FMNow { return $script:sim.Now }
+function Wait-FMSeconds([int]$Seconds) { $script:sim.Now = $script:sim.Now.AddSeconds($Seconds); if ($script:sim.OnWait) { & $script:sim.OnWait } }
+function Set-FMAwake {}
+function Get-FMBuild { return "24H2 (26100.$($script:sim.Ubr))" }
+function Get-FMBoot { return "avvio $($script:sim.Boots)" }
+function Get-FMFree { return [double]$script:sim.Free }
+function Get-FMBattery { return $script:sim.Battery }
+function Get-FMNoDriver { return @($script:sim.NoDriver) }
+function Test-FMRebootNeeded { return [bool]($script:sim.Pending -or $script:sim.Sticky) }
+function Invoke-FMShutdown { $script:sim.Shutdowns++ }
+function Remove-FMTasks { $script:sim.Tasks = $false }
+function Save-FMReport([object]$State) { $f = Join-Path $tmp 'report.html'; [IO.File]::WriteAllText($f, (Get-FMReportHtml $State)); return $f }
+function ComError([int]$Code) { throw (New-Object Runtime.InteropServices.COMException('errore simulato', $Code)) }
+function Find-FMUpdates([object]$State) {
+    $script:sim.Searches++
+    if ($script:sim.Offline -gt 0) { $script:sim.Offline--; ComError (-2145107924) }
+    if ($script:sim.SearchError) { ComError $script:sim.SearchError }
+    return @($script:sim.Updates | Where-Object { -not $_.Done -and $script:sim.Boots -ge $_.Wave } | ForEach-Object { $_.U })
+}
+function Save-FMUpdate([object]$State, [object]$Update) { return [pscustomobject]@{ Ok = $true; Code = [int64]0; Reboot = $false } }
+function Install-FMUpdate([object]$State, [object]$Update) {
+    $x = $script:sim.Updates | Where-Object { $_.U.Key -eq $Update.Key }
+    $script:sim.Log.Add($Update.Title)
+    if ($script:sim.Pending -or $x.Refuse) { ComError (-2145124330) }
+    if ($x.Fail) { return [pscustomobject]@{ Ok = $false; Code = [int64]$x.Fail; Reboot = $false } }
+    if (-not $x.Ghost) { $x.Done = $true }
+    if ($x.Reboot) { $script:sim.Pending = $true }
+    if ($x.OnInstall) { & $x.OnInstall }
+    return [pscustomobject]@{ Ok = $true; Code = [int64]0; Reboot = [bool]$x.Reboot }
+}
+function Upd([string]$Id, [hashtable]$Opt = @{}) {
+    $type = if ($Opt.Driver) { 2 } else { 1 }; $cat = if ($Opt.Cat) { $Opt.Cat } else { $sec }
+    $h = @{ Wave = 0; Reboot = $false; Fail = 0; Ghost = $false; Refuse = $false; Done = $false; OnInstall = $null; U = (ConvertTo-FMUpdate (RawUpdate $Id $type $cat "Agg $Id")) }
+    foreach ($k in $Opt.Keys) { if ($h.ContainsKey($k)) { $h[$k] = $Opt[$k] } }
+    return [pscustomobject]$h
+}
+function NewSim([object[]]$Updates, [int]$Mode = 1) {
+    Get-ChildItem -LiteralPath $tmp -File | Where-Object { $_.Name -ne 'sorgente.ps1' } | Remove-Item -Force
+    $script:sim = @{ Now = [datetime]'2026-12-28 10:00:00'; Boots = 0; Pending = $false; Sticky = $false; Shutdowns = 0; Tasks = $true; Searches = 0; Offline = 0; SearchError = 0
+        Free = 100GB; Battery = -1; NoDriver = @(); Ubr = 1; Updates = $Updates; Log = (New-Object 'System.Collections.Generic.List[string]'); OnWait = $null }
+    $st = New-FMState $Mode ([pscustomobject]@{ Computer = 'PC-PROVA'; Model = 'Prova & C.'; Caption = 'Windows 11 Home'; Build = (Get-FMBuild); Lcid = 1040 })
+    $st.engine = Get-FMHash $script:engine
+    Save-FMState $st
+}
+# Ogni avvio esegue il motore; se ha chiesto un riavvio il PC riparte.
+function RunPc([int]$Max = 60) {
+    for ($i = 0; $i -lt $Max; $i++) {
+        $before = $script:sim.Shutdowns
+        Invoke-FMWork
+        if ($script:sim.Shutdowns -eq $before) { break }
+        $script:sim.Boots++; $script:sim.Pending = $false; $script:sim.Now = $script:sim.Now.AddMinutes(3)
+    }
+    return (Read-FMState)
+}
+try {
+    # 3a. Percorso normale: tre ondate, due riavvii, driver per ultimi (rifiutati finche' c'e' un riavvio in sospeso, senza consumare tentativi)
+    NewSim @((Upd 'driver' @{ Driver = $true }), (Upd 'cumulativo' @{ Reboot = $true }), (Upd 'net' @{ Wave = 1; Reboot = $true }), (Upd 'finale' @{ Wave = 2 }))
+    $s = RunPc
+    Assert ($s.status -eq 'finito' -and @($s.items).Count -eq 4 -and -not @($s.items | Where-Object { -not $_.ok }).Count) "percorso normale: $($s.status) $($s.reason)"
+    Assert ($s.reboots -eq 2 -and $script:sim.Shutdowns -eq 2 -and $s.starts -eq 3) 'due riavvii, tre ripartenze'
+    Assert (($script:sim.Log -join ',') -eq 'Agg cumulativo,Agg driver,Agg net,Agg driver,Agg finale,Agg driver') "ordine: $($script:sim.Log -join ',')"
+    Assert (-not $script:sim.Tasks) 'attivita'' temporanee eliminate alla fine'
+    Assert ($script:sim.Searches -ge 4 -and $s.rounds -eq $script:sim.Searches) 'ultima ricerca di conferma'
+    $html = [IO.File]::ReadAllText((Join-Path $tmp 'report.html'))
+    Assert ($html.Contains('Prova &amp; C.') -and $html.Contains('Completato: nessun altro') -and $html.Contains('Agg finale')) 'report'
+    # Dopo la fine una nuova partenza non fa nulla
+    $n = $script:sim.Searches; Invoke-FMWork; Assert ($script:sim.Searches -eq $n) 'lavorazione finita: nessuna ripresa'
+
+    # 3b. Nessun aggiornamento
+    NewSim @(); $s = RunPc
+    Assert ($s.status -eq 'finito' -and $s.reboots -eq 0 -and @($s.items).Count -eq 0) 'PC gia'' aggiornato'
+
+    # 3c. Aggiornamento che fallisce sempre: due tentativi, gli altri proseguono
+    NewSim @((Upd 'rotto' @{ Fail = -2145116149 }), (Upd 'sano')); $s = RunPc
+    $ko = @($s.items | Where-Object { -not $_.ok })
+    Assert ($s.status -eq 'finito' -and $ko.Count -eq 1 -and $ko[0].attempts -eq 2 -and $ko[0].code -eq '0x8024200B') 'fallito: due tentativi'
+    Assert ([IO.File]::ReadAllText((Join-Path $tmp 'report.html')).Contains('alcuni aggiornamenti non sono riusciti')) 'report con falliti'
+
+    # 3d. Riesce ma si ripresenta: niente giro infinito, segnalato
+    NewSim @((Upd 'fantasma' @{ Ghost = $true; Reboot = $true })); $s = RunPc
+    Assert ($s.status -eq 'finito' -and $s.reboots -eq 2 -and -not $s.items[0].ok -and (Get-FMItemReason $s.items[0]) -match 'continua a proporlo') 'ripresentato: fermo dopo due'
+
+    # 3e. Richiesta di riavvio che non sparisce mai
+    NewSim @((Upd 'uno')); $script:sim.Sticky = $true; $s = RunPc
+    Assert ($s.status -eq 'finito' -and $s.reboots -le 6 -and $s.items[0].ok) "riavvio fisso: $($s.status) $($s.reboots)"
+    NewSim @((Upd 'uno' @{ Refuse = $true })); $script:sim.Sticky = $true; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reboots -eq 2 -and $s.reason -match 'sempre un riavvio') 'rifiuto continuo: due riavvii e stop'
+    NewSim @((Upd 'uno' @{ Refuse = $true })); $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reboots -eq 2) 'installazione sempre rifiutata: stop'
+
+    # 3f. Limiti: catena infinita di aggiornamenti sempre nuovi
+    $many = @(0..40 | ForEach-Object { Upd "n$_" @{ Wave = $_; Reboot = $true } })
+    NewSim $many; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reboots -eq $FMMaxReboots -and $script:sim.Shutdowns -eq $FMMaxReboots -and $s.reason -match 'riavvii') "limite riavvii: $($s.reason)"
+    NewSim @((Upd 'x')); $st = Read-FMState; $st.starts = $FMMaxStarts; Save-FMState $st; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reason -match 'ripartenze' -and -not $script:sim.Tasks) 'limite ripartenze'
+    NewSim @((Upd 'x')); $script:sim.Now = $script:sim.Now.AddHours(25); $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reason -match 'ore' -and $script:sim.Log.Count -eq 0) 'limite di tempo'
+
+    # 3g. Internet che manca e torna; Internet che non torna
+    NewSim @((Upd 'x')); $script:sim.Offline = 3; $s = RunPc
+    Assert ($s.status -eq 'finito' -and $s.items[0].ok -and $s.rounds -eq 2) 'connessione tornata: riprende senza consumare ricerche'
+    NewSim @((Upd 'x')); $script:sim.Offline = 1000; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reason -match 'Internet' -and -not $script:sim.Tasks) 'connessione assente: stop ordinato'
+    Assert (($script:sim.Now - [datetime]'2026-12-28 10:00:00').TotalMinutes -lt 90) 'attesa limitata'
+
+    # 3h. Errore di ricerca non di rete: tre prove
+    NewSim @(); $script:sim.SearchError = -2147023838; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $script:sim.Searches -eq 3 -and $s.reason -match '0x80070422' -and $s.reason -match 'disattivato') "errore di ricerca: $($s.reason)"
+
+    # 3i. Fermato dal tecnico a meta'
+    NewSim @((Upd 'a' @{ OnInstall = { [IO.File]::WriteAllText((Get-FMFile 'ferma'), '') } }), (Upd 'b')); $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reason -match 'tecnico' -and $script:sim.Log.Count -eq 1 -and -not (Test-Path (Get-FMFile 'ferma'))) 'stop richiesto'
+
+    # 3j. Batteria scarica, poi alimentatore; spazio esaurito
+    NewSim @((Upd 'x')); $script:sim.Battery = 12; $script:sim.OnWait = { if ($script:sim.Now -gt [datetime]'2026-12-28 10:05:00') { $script:sim.Battery = -1 } }; $s = RunPc
+    Assert ($s.status -eq 'finito' -and $s.items[0].ok) 'attesa alimentatore'
+    NewSim @((Upd 'x')); $script:sim.Free = 1GB; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reason -match 'Spazio') 'spazio esaurito'
+
+    # 3k. Definizioni antivirus sempre nuove: un solo passaggio
+    $def = 'E0789628-CE08-4437-BE74-2495B842F43B'
+    NewSim @((Upd 'def1' @{ Cat = $def }), (Upd 'cu' @{ Reboot = $true }), (Upd 'def2' @{ Cat = $def; Wave = 1 })); $s = RunPc
+    Assert ($s.status -eq 'finito' -and ($script:sim.Log -join ',') -eq 'Agg def1,Agg cu') 'definizioni: niente giri extra'
+
+    # 3l. PC del cliente: driver solo segnalati
+    NewSim @((Upd 'drv' @{ Driver = $true }), (Upd 'cu')) 2; $script:sim.NoDriver = @([pscustomobject]@{ Name = 'Controller SM Bus'; Ids = @('x') }); $s = RunPc
+    Assert ($s.status -eq 'finito' -and ($script:sim.Log -join ',') -eq 'Agg cu' -and @($s.left).Count -eq 1 -and $s.left[0].why -eq 'drvsolo') 'driver segnalato'
+    $html = [IO.File]::ReadAllText((Join-Path $tmp 'report.html'))
+    Assert ($html.Contains('Controller SM Bus') -and $html.Contains('Da valutare a mano')) 'report con dispositivi scoperti'
+
+    # 4. Riavvio annullato: si richiede di nuovo senza contarlo
+    NewSim @((Upd 'cu' @{ Reboot = $true })); Invoke-FMWork
+    $s = Read-FMState; Assert ($s.status -eq 'riavvio' -and $s.reboots -eq 1 -and $script:sim.Tasks) 'in attesa di riavvio'
+    Invoke-FMWork; $s = Read-FMState
+    Assert ($script:sim.Shutdowns -eq 2 -and $s.reboots -eq 1 -and $s.status -eq 'riavvio') 'riavvio annullato richiesto di nuovo'
+
+    # 5. Spegnimento improvviso e file di stato rovinati
+    NewSim @((Upd 'a'), (Upd 'b')); $st = Read-FMState; $st.status = 'lavoro'; Save-FMState $st
+    [IO.File]::WriteAllText((Get-FMFile 'stato.json'), '{"format":"fm-upd')
+    $s = RunPc; Assert ($s.status -eq 'finito' -and @($s.items).Count -eq 2) 'stato rovinato: ripresa dalla copia'
+    NewSim @((Upd 'a')); foreach ($f in 'stato.json', 'stato.json.bak') { [IO.File]::WriteAllText((Get-FMFile $f), 'x') }
+    Invoke-FMWork; Assert ($script:sim.Log.Count -eq 0 -and -not $script:sim.Tasks) 'stato illeggibile: nessun lavoro e attivita'' eliminate'
+    NewSim @((Upd 'a')); $st = Read-FMState; $st.reboots = -5; Save-FMState $st; Remove-Item -Force -ErrorAction SilentlyContinue (Get-FMFile 'stato.json.bak')
+    Assert ($null -eq (Read-FMState)) 'contatori alterati: rifiutati'
+    NewSim @((Upd 'a')); $st = Read-FMState; $st.engine = 'ALTRO'; Save-FMState $st; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $script:sim.Log.Count -eq 0 -and $s.reason -match 'modificato') 'motore diverso: non lavora'
+
+    # 6. Doppia esecuzione: chi non ha il blocco esce subito
+    NewSim @((Upd 'a'))
+    $rs = [runspacefactory]::CreateRunspace(); $rs.ThreadOptions = 'ReuseThread'; $rs.Open(); $psx = [powershell]::Create(); $psx.Runspace = $rs
+    [void]$psx.AddScript("`$m = New-Object Threading.Mutex(`$false, '$FMMutex'); [void]`$m.WaitOne()").Invoke()
+    Invoke-FMWork; Assert ($script:sim.Searches -eq 0 -and $script:sim.Tasks) 'seconda copia: esce senza toccare nulla'
+    [void]$psx.Commands.Clear(); [void]$psx.AddScript('$m.ReleaseMutex(); $m.Dispose()').Invoke(); $rs.Close()
+
+    # 7. Sessione del tecnico
+    $script:answers = New-Object 'System.Collections.Generic.Queue[string]'
+    function Read-Host([string]$Prompt) { if ($script:answers.Count -eq 0) { throw "Risposte finite al prompt: $Prompt" }; return $script:answers.Dequeue() }
+    function Write-Host { param([Parameter(Position = 0)]$Object, $ForegroundColor, [switch]$NoNewline) $script:out.Add([string]$Object) }
+    function Write-Warning([string]$Message) { $script:out.Add("AVVISO $Message") }
+    function Write-Progress { param($Activity, $Status, $CurrentOperation, $PercentComplete, [switch]$Completed) }
+    function Start-Process { param($FilePath) $script:opened = $FilePath }
+    function Protect-FMFolder([string]$Path) {}
+    function Get-FMRoot { return $tmp }
+    function Register-FMTasks { $script:sim.Tasks = $true; $script:sim.Registered = $true }
+    function Test-FMTaskRunning { return $false }
+    function Start-FMTask { [void](RunPc) }
+    $script:pc = [pscustomobject]@{ Computer = 'PC-PROVA'; Model = 'M'; Os = '11'; Caption = 'Windows 11 Home'; Build = '24H2'; Lcid = 1040; Free = 100GB; Battery = -1; DiskAlarm = $false; BootLock = $false; Pending = $false; ServiceOff = $false; Wsus = '' }
+    function Get-FMPc { return $script:pc }
+    function Session([string[]]$Answers) { $script:out.Clear(); $script:opened = ''; foreach ($a in $Answers) { $script:answers.Enqueue($a) }; Start-FMSession; $left = $script:answers.Count; $script:answers.Clear(); return $left }
+
+    NewSim @((Upd 'cu' @{ Reboot = $true }), (Upd 'b' @{ Wave = 1 })); Remove-Item (Get-FMFile 'stato.json')
+    $l = Session @('3', '1', 's'); $t = $script:out -join "`n"
+    Assert ($l -eq 0 -and $t.Contains('DA INSTALLARE (1)') -and $t.Contains('AGGIORNAMENTI FINITI') -and $script:sim.Registered) 'sessione completa'
+    Assert ($script:opened -like '*report.html') 'report aperto alla fine'
+    Assert ((Test-Path (Get-FMFile 'registro.txt')) -and -not (Test-Path (Get-FMFile 'motore.ps1'))) 'motore tolto, registro lasciato'
+    $l = Session @('x', 'q'); Assert ($l -eq 0 -and ($script:out -join "`n").Contains('Ultima lavorazione')) 'ultima lavorazione ricordata'
+    NewSim @((Upd 'a')); Remove-Item (Get-FMFile 'stato.json'); $script:sim.Registered = $false
+    $l = Session @('2', 'n'); Assert ($l -eq 0 -and -not $script:sim.Registered -and -not (Test-Path (Get-FMFile 'stato.json'))) 'conferma negata: nessuna traccia'
+    $script:pc.ServiceOff = $true; $l = Session @(); Assert (($script:out -join "`n") -match 'disattivato') 'servizio spento'; $script:pc.ServiceOff = $false
+    $script:pc.DiskAlarm = $true; $l = Session @('n'); Assert ($l -eq 0 -and ($script:out -join "`n") -match 'FERMATI') 'disco in allarme'; $script:pc.DiskAlarm = $false
+    $script:pc.BootLock = $true; $l = Session @('q'); Assert (($script:out -join "`n") -match 'BitLocker') 'avviso BitLocker'; $script:pc.BootLock = $false
+    # Lavorazione gia' in corso: guarda/riprende, ferma
+    NewSim @((Upd 'a')); $l = Session @('1'); Assert ($l -eq 0 -and (Read-FMState).status -eq 'finito') 'ripresa a mano'
+    NewSim @((Upd 'a')); $l = Session @('2'); $s = Read-FMState; Assert ($s.status -eq 'fermato' -and $script:sim.Log.Count -eq 0 -and -not $script:sim.Tasks) 'fermata a mano'
+    # Il motore non parte
+    function Start-FMTask {}
+    NewSim @((Upd 'a')); Remove-Item (Get-FMFile 'stato.json'); $l = Session @('1', 's')
+    Assert ((Read-FMState).status -eq 'fermato' -and -not $script:sim.Tasks -and ($script:out -join "`n") -match 'non è partito') 'motore non partito: pulizia'
+} finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+
+[Console]::WriteLine("Test Update Manager superati: $($script:pass), falliti: $($script:fail)")
+if ($script:fail) { exit 1 }

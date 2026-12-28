@@ -4,7 +4,7 @@
 Uso: python3 tools/tagliando/build_fmp.py
 
 Un solo pacchetto autosufficiente: il comando Tagliando e la procedura "Tagliando PC"
-(Radiografia -> Debloat -> Controllo avvio -> Tagliando). I primi tre comandi vengono copiati
+(Radiografia -> Debloat -> Controllo avvio -> Update Manager -> Tagliando). I primi quattro comandi vengono copiati
 dai rispettivi pacchetti: rigenerare dopo ogni loro build. Il risultato e' deterministico.
 """
 import json
@@ -16,10 +16,12 @@ ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Tagliando.ps1"
 OUT = ROOT / "Windows" / "Ottimizzazione" / "FM_Tagliando_PC.fmp"
 VERSION = "1.0.0"
+PROC_VERSION = "1.1.0"
 INCLUDED = [
     ("radiografia", ROOT / "Windows" / "Diagnostica" / "FM_Radiografia.fmp", "fm-win-health-xray"),
     ("debloat", ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp", "fm-win-oem-debloat"),
     ("avvio", ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp", "fm-win-startup-check"),
+    ("update", ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp", "fm-win-update-manager"),
 ]
 
 
@@ -84,15 +86,16 @@ def main():
         "description": (
             "Lavorazione standard per i PC lenti o da revisionare: 1) Radiografia controlla la salute (sola lettura); "
             "2) Debloat Modern rimuove il software promozionale; 3) Controllo avvio spegne i programmi superflui "
-            "all'accensione; 4) Tagliando pulisce, ripara e ottimizza Windows e crea il report prima/dopo. "
-            "Ogni passo va avviato dal tecnico e si può saltare."
+            "all'accensione; 4) Update Manager, modo PC del cliente, installa gli aggiornamenti e segnala i driver, riavvii "
+            "compresi; 5) Tagliando pulisce, ripara e ottimizza Windows e crea il report prima/dopo. Ogni passo va "
+            "avviato dal tecnico e si può saltare: aspettare la fine di Update Manager prima del Tagliando."
         ),
         "os_family": "Windows",
         "os_versions": ["10", "11"],
         "command_ids": [c["id"] for c in commands],
     }
     package = {"format": "ferrum-machina-package", "schema": 1, "name": "FM Tagliando PC",
-               "version": f"{VERSION}+{'+'.join(versions)}", "commands": commands, "procedures": [procedure]}
+               "version": f"{PROC_VERSION}+tagliando.{VERSION}+{'+'.join(versions)}", "commands": commands, "procedures": [procedure]}
     text = json.dumps(package, ensure_ascii=False, indent=2) + "\n"
     if len(text.encode("utf-8")) > 4 * 1024 * 1024:
         sys.exit("pacchetto oltre 4 MiB")
