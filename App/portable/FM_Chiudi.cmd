@@ -58,10 +58,11 @@ if not defined DESK goto :pulizia
 set "REP="
 if exist "%DESK%\FM_Radiografia_*.html" set "REP=1"
 if exist "%DESK%\FM_Avvio_*.txt" set "REP=1"
+if exist "%DESK%\FM_Tagliando_*.html" set "REP=1"
 if not defined REP goto :pulizia
 echo.
-echo Trovati report di Radiografia o Controllo avvio sul Desktop: li copio in "%USB%\Report\%COMPUTERNAME%".
-robocopy "%DESK%" "%USB%\Report\%COMPUTERNAME%" "FM_Radiografia_*.html" "FM_Radiografia_*.json" "FM_Avvio_*.txt" /R:1 /W:1 /NFL /NDL /NJH /NJS /NP >nul
+echo Trovati report di Radiografia, Controllo avvio o Tagliando sul Desktop: li copio in "%USB%\Report\%COMPUTERNAME%".
+robocopy "%DESK%" "%USB%\Report\%COMPUTERNAME%" "FM_Radiografia_*.html" "FM_Radiografia_*.json" "FM_Avvio_*.txt" "FM_Tagliando_*.html" /R:1 /W:1 /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 (
   echo Copia dei report non riuscita: restano sul Desktop.
   set "ERR=1"
@@ -69,7 +70,7 @@ if errorlevel 8 (
 )
 choice /C SN /N /M "Lasciare una copia dei report sul Desktop del cliente? [S/N] "
 if errorlevel 2 (
-  del /q "%DESK%\FM_Radiografia_*.html" "%DESK%\FM_Radiografia_*.json" "%DESK%\FM_Avvio_*.txt" 2>nul
+  del /q "%DESK%\FM_Radiografia_*.html" "%DESK%\FM_Radiografia_*.json" "%DESK%\FM_Avvio_*.txt" "%DESK%\FM_Tagliando_*.html" 2>nul
   echo Report rimossi dal Desktop.
 )
 

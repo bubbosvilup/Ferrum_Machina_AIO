@@ -16,7 +16,7 @@ Repository unico di Ferrum Machina (FM): applicazione, pacchetti e database. Sos
 - **Debloat Modern** scarica `BloatDB/database.json` e **Controllo avvio** scarica `StartupDB/database.json` dal `main` di questo repository; entrambi hanno una copia incorporata per lavorare senza rete. Per aggiornare i riconoscimenti basta un commit su `main`.
 - I pacchetti FMP si generano da `Arsenal/tools/*/build_fmp.py`, che leggono i database da `../BloatDB` e `../StartupDB`.
 - `App/scripts/package-portable.ps1 -Arsenal ..\Arsenal` copia i pacchetti nella distribuzione portable.
-- I report di Radiografia e Controllo avvio salvati sul Desktop vengono riportati sulla chiavetta da `FM_Chiudi.cmd`.
+- I report di Radiografia, Controllo avvio e Tagliando salvati sul Desktop vengono riportati sulla chiavetta da `FM_Chiudi.cmd`.
 
 ## Verifica
 
