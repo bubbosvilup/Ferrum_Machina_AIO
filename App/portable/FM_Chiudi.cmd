@@ -54,6 +54,22 @@ echo Rientro completato.
 :report
 set "DESK="
 for /f "usebackq delims=" %%D in (`powershell -NoProfile -NoLogo -Command "[Environment]::GetFolderPath('Desktop')"`) do set "DESK=%%D"
+rem Il report di Update Manager sta sul Desktop pubblico, leggibile da tutti.
+set "PUB=%PUBLIC%\Desktop"
+if exist "%PUB%\FM_Aggiornamenti_*.html" (
+  echo.
+  echo Copio il report degli aggiornamenti in "%USB%\Report\%COMPUTERNAME%". L'originale resta sul Desktop.
+  robocopy "%PUB%" "%USB%\Report\%COMPUTERNAME%" "FM_Aggiornamenti_*.html" /R:1 /W:1 /NFL /NDL /NJH /NJS /NP >nul
+  if errorlevel 8 (
+    echo Copia del report degli aggiornamenti non riuscita.
+    set "ERR=1"
+  )
+)
+if exist "%ProgramData%\FerrumMachina\UpdateManager\motore.ps1" (
+  echo.
+  echo Update Manager sta ancora lavorando: continua da solo anche senza chiavetta.
+  echo Alla fine il report sara' sul Desktop del PC.
+)
 if not defined DESK goto :pulizia
 set "REP="
 if exist "%DESK%\FM_Radiografia_*.html" set "REP=1"

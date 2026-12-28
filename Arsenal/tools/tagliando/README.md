@@ -1,6 +1,6 @@
 # FM Tagliando PC 1.0 — sorgenti
 
-`Windows/Ottimizzazione/FM_Tagliando_PC.fmp` è **generato**: non modificarlo a mano. Contiene il comando Tagliando (`fm-win-tagliando`) e la procedura **Tagliando PC**: Radiografia → Debloat → Controllo avvio → Tagliando.
+`Windows/Ottimizzazione/FM_Tagliando_PC.fmp` è **generato**: non modificarlo a mano. Contiene il comando Tagliando (`fm-win-tagliando`) e la procedura **Tagliando PC**: Radiografia → Debloat → Controllo avvio → [Update Manager](../update/README.md) → Tagliando.
 
 ## Uso
 
