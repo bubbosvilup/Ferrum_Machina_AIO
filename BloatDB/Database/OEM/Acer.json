@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.7.0",
   "entries": [
     {
       "id": "acer.carecenter",
@@ -243,9 +243,9 @@
         "families": [],
         "models": []
       },
-      "recommended": true,
+      "recommended": false,
       "reason": "Servizi cloud Acer dismessi.",
-      "warning": "",
+      "warning": "Se il cliente vi salva foto o file, verificarne la copia.",
       "sources": [
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json",
         "https://github.com/andrew-s-taylor/public/blob/main/De-Bloat/RemoveBloat.ps1",

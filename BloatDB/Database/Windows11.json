@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.7.0",
   "entries": [
     {
       "id": "ms.aihub",
@@ -314,9 +314,9 @@
         "families": [],
         "models": []
       },
-      "recommended": true,
+      "recommended": false,
       "reason": "App accessorie di Microsoft 365 installate automaticamente.",
-      "warning": "",
+      "warning": "Serve a chi usa Microsoft 365: di norma conservarla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -375,7 +375,7 @@
       },
       "recommended": true,
       "reason": "Utility di 'ottimizzazione' promossa da Microsoft, non necessaria.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -405,7 +405,7 @@
       },
       "recommended": true,
       "reason": "Strumento di automazione aziendale raramente usato su PC consumer.",
-      "warning": "",
+      "warning": "Se il cliente ha creato automazioni, smetterebbero di funzionare.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -521,7 +521,7 @@
       },
       "recommended": true,
       "reason": "Teams consumer integrato in Windows 11 22H2, dismesso.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"

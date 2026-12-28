@@ -22,7 +22,7 @@ STARTUP = ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp"
 UPDATE = ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp"
 OUT_DIR = ROOT / "Windows" / "Configurazione"
 VERSION = "1.2.0"
-PROC_VERSION = "1.2.0"
+PROC_VERSION = "1.3.0"
 ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
 
 
@@ -97,8 +97,8 @@ def main():
         "name": "Preparazione PC nuovo",
         "description": (
             "Sequenza per i PC nuovi da consegnare: 1) Update Manager installa aggiornamenti e driver, "
-            "riavvii compresi, da solo; 2) Debloat Modern rimuove il software promozionale riconosciuto da "
-            "BloatDB; 3) Controllo avvio spegne all'avvio i programmi superflui rimasti (StartupDB); "
+            "riavvii compresi, da solo; 2) Debloat Modern, tasto 1, toglie da solo il software promozionale "
+            "riconosciuto da BloatDB; 3) Controllo avvio spegne all'avvio i programmi superflui rimasti (StartupDB); "
             "4) Allestimento installa i programmi di base scelti. Ogni passo va avviato dal tecnico: "
             "aspettare la fine di Update Manager prima del successivo."
         ),

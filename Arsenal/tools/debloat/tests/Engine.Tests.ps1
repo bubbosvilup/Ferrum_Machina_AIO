@@ -47,6 +47,7 @@ foreach ($case in @(
     @('McAfee LiveSafe', 'McAfee', 'sec.mcafee-suite'),
     @('McAfee Total Protection 2025', 'McAfee, Inc.', 'sec.mcafee-suite'),
     @('McAfee WebAdvisor', 'McAfee', 'promo.mcafee-webadvisor'),
+    @('WebAdvisor by McAfee', 'McAfee, LLC', 'promo.mcafee-webadvisor'),
     @('McAfee Security Scan Plus', 'McAfee, LLC', 'promo.mcafee-webadvisor'),
     @('Avast Free Antivirus', 'Avast Software s.r.o.', 'sec.avast-avg'))) {
     $h = @(Find-FMDesktopMatches $mcIdx $case[0] $case[1])
@@ -177,5 +178,50 @@ try { $rt = Get-FMRemoteText $FMDbUrl $FMDbMaxBytes 8000 | ConvertFrom-Json; $re
 $info = Get-FMDatabase
 Assert ($null -ne $info.Db) 'Get-FMDatabase restituisce sempre un DB valido (online o incorporato)'
 Write-Host "Info: $remoteNote -> usato $($info.Source)"
+# Modo automatico: scelta delle voci e riconoscimento dei disinstallatori
+$mk = { param($cat, $rec, $w) [pscustomobject]@{ Category = $cat; Recommended = $rec; Warning = $w } }
+$mix = @((& $mk 'promotion' $true ''), (& $mk 'optional_app' $true 'x'), (& $mk 'optional_app' $false ''), (& $mk 'security_trial' $true ''), (& $mk 'hardware_utility' $false ''))
+Assert (@(Select-FMAuto $mix 1).Count -eq 2) 'PC nuovo: solo consigliate promozionali o opzionali'
+Assert (@(Select-FMAuto $mix 2).Count -eq 1) 'PC del cliente: esclude quelle con avvertenza'
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N')); [void](New-Item -ItemType Directory -Path $tmp)
+try {
+    [IO.File]::WriteAllText((Join-Path $tmp 'unins000.exe'), 'MZ'); Assert ((Get-FMInstallerKind (Join-Path $tmp 'unins000.exe')) -eq '') 'unins000 senza .dat: sconosciuto'
+    [IO.File]::WriteAllText((Join-Path $tmp 'unins000.dat'), 'x'); Assert ((Get-FMInstallerKind (Join-Path $tmp 'unins000.exe')) -eq 'Inno') 'Inno Setup'
+    [IO.File]::WriteAllText((Join-Path $tmp 'u.exe'), ('MZ' + ('x' * 100000) + 'NullsoftInst')); Assert ((Get-FMInstallerKind (Join-Path $tmp 'u.exe')) -eq 'NSIS') 'NSIS'
+    [IO.File]::WriteAllText((Join-Path $tmp 'altro.exe'), 'MZ'); Assert ((Get-FMInstallerKind (Join-Path $tmp 'altro.exe')) -eq '') 'altro: sconosciuto'
+    Assert ((Get-FMInstallerKind (Join-Path $tmp 'manca.exe')) -eq '') 'file assente: sconosciuto'
+} finally { Remove-Item -LiteralPath $tmp -Recurse -Force }
+
+# Voci volute dal proprietario
+$byId = @{}; foreach ($e in $db.entries) { $byId[$e.id] = $e }
+foreach ($id in 'promo.dropbox-promo', 'promo.dropbox-oem-appx', 'ms.officehub', 'ms.m365companions') { Assert (-not $byId[$id].recommended) "conservato: $id" }
+foreach ($id in 'ms.solitaire', 'ms.clipchamp', 'promo.candycrush', 'promo.wildtangent') { Assert ($byId[$id].recommended -and -not $byId[$id].warning) "tolto anche ai clienti: $id" }
+$av = { param($id) [pscustomobject]@{ Category = 'security_trial'; Recommended = $false; Warning = 'x'; EntryIds = @($id) } }
+Assert ((Test-FMAutoAv (& $av 'sec.mcafee-suite') 1) -and (Test-FMAutoAv (& $av 'sec.mcafee-suite') 2)) 'McAfee sempre'
+Assert ((Test-FMAutoAv (& $av 'sec.norton') 1) -and -not (Test-FMAutoAv (& $av 'sec.norton') 2)) 'Norton solo PC nuovi'
+Assert (-not (Test-FMAutoAv (& $av 'hp.wolf') 1)) 'HP Wolf mai in automatico'
+
+# Attesa dello strumento McAfee
+function Start-Sleep { }
+$script:tick = 0
+function Get-FMMcprProcess([string]$Name) { if ($Name -eq 'mccleanup') { $script:tick++ }; if (& $script:world $Name $script:tick) { return , @(1) } ; return , @() }
+function Try-Mcpr([scriptblock]$W) { $script:world = $W; $script:tick = 0; return (Wait-FMMcpr) }
+Assert ((Try-Mcpr { param($n, $t) if ($n -eq 'McClnUI') { $true } else { $n -eq 'mccleanup' -and $t -gt 20 -and $t -lt 90 } }) -eq 'finito' -and $script:tick -eq 93) 'MCPR: finito anche con la finestra aperta'
+Assert ((Try-Mcpr { param($n, $t) $n -eq 'mccleanup' -and $t -gt 3 -and $t -lt 50 -and $t -ne 20 }) -eq 'finito' -and $script:tick -eq 53) 'MCPR: una pausa breve non conta come fine'
+Assert ((Try-Mcpr { param($n, $t) $n -eq 'McClnUI' }) -eq 'nonpartito') 'MCPR: codice mai inserito'
+Assert ((Try-Mcpr { param($n, $t) $n -eq 'McClnUI' -and $t -lt 10 }) -eq 'chiuso') 'MCPR: finestra chiusa'
+Assert ((Try-Mcpr { param($n, $t) $n -eq 'mccleanup' }) -eq 'tempo') 'MCPR: limite di 60 minuti'
+
+# Residui di WebAdvisor: solo la sua cartella
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))
+$wa = Join-Path $tmp 'McAfee/WebAdvisor'; $other = Join-Path $tmp 'McAfee/Altro'
+[void](New-Item -ItemType Directory -Path $wa -Force); [void](New-Item -ItemType Directory -Path $other -Force); [IO.File]::WriteAllText((Join-Path $wa 'a.dll'), 'x')
+function Get-FMWebAdvisorDirs { return @($wa) }
+function Get-CimInstance { }
+$script:dead = 0; function Remove-FMDeadKey([object]$D) { $script:dead++ }
+$rb = Clear-FMWebAdvisor ([pscustomobject]@{ KeyPath = 'X'; UninstallString = '' })
+Assert (-not $rb -and -not (Test-Path $wa) -and (Test-Path $other) -and $script:dead -eq 1) 'WebAdvisor: cartella eliminata, resto intatto'
+Remove-Item -LiteralPath $tmp -Recurse -Force
+
 Write-Host ("Test superati: {0}, falliti: {1}" -f $script:pass, $script:fail)
 if ($script:fail) { exit 1 }

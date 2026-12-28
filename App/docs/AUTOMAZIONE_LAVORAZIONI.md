@@ -15,7 +15,7 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 | Modulo | Stato |
 |---|---|
 | Update Manager | 1.0.2, provato solo in simulazione. [Sorgenti](../../Arsenal/tools/update/README.md) |
-| Debloat automatico | Da fare: oggi il Debloat è interattivo |
+| Debloat automatico | Debloat Modern 3.3.0, provato solo in simulazione. Tasto 1 = PC nuovo, 2 = PC del cliente. [Sorgenti](../../Arsenal/tools/debloat/README.md) |
 | Allestimento standard senza domande | Da fare: oggi è interattivo |
 | Tagliando completo senza domande | Da fare: oggi pone le domande all'inizio |
 | Mini stress test | Da fare |

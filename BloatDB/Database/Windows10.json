@@ -1,7 +1,7 @@
 {
   "format": "ferrum-machina-bloatdb",
   "schema": 2,
-  "version": "0.5.0",
+  "version": "0.7.0",
   "entries": [
     {
       "id": "ms.3dbuilder",
@@ -663,9 +663,9 @@
         "families": [],
         "models": []
       },
-      "recommended": true,
+      "recommended": false,
       "reason": "Launcher promozionale di Microsoft 365; non contiene Word/Excel e non e' necessario per usarli.",
-      "warning": "",
+      "warning": "Serve a chi usa Microsoft 365: di norma conservarla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -694,7 +694,7 @@
       },
       "recommended": true,
       "reason": "App di scansione dismessa.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -839,7 +839,7 @@
       },
       "recommended": true,
       "reason": "App aziendale raramente necessaria su PC consumer.",
-      "warning": "",
+      "warning": "Il cliente potrebbe usarla: chiedere prima di rimuoverla.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
@@ -1361,7 +1361,7 @@
       },
       "recommended": true,
       "reason": "Lettore video Store dismesso; Lettore multimediale e altri lettori lo sostituiscono.",
-      "warning": "",
+      "warning": "Se il cliente ha acquistato film nello Store Microsoft, serve per guardarli.",
       "sources": [
         "https://learn.microsoft.com/en-us/windows/application-management/provisioned-apps-windows-client-os",
         "https://github.com/Raphire/Win11Debloat/blob/master/Config/Apps.json"
