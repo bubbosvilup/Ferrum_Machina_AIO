@@ -16,7 +16,7 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 |---|---|
 | Update Manager | 1.0.2, provato solo in simulazione. [Sorgenti](../../Arsenal/tools/update/README.md) |
 | Debloat automatico | Debloat Modern 3.3.0, provato solo in simulazione. Tasto 1 = PC nuovo, 2 = PC del cliente. [Sorgenti](../../Arsenal/tools/debloat/README.md) |
-| Allestimento standard senza domande | Da fare: oggi è interattivo |
+| Allestimento standard senza domande | Allestimento 1.3.0, provato solo in simulazione: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/setup/README.md) |
 | Tagliando completo senza domande | Da fare: oggi pone le domande all'inizio |
 | Mini stress test | Da fare |
 | Report unico | Da fare: oggi ogni modulo ha il suo |
@@ -24,7 +24,7 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 
 ## Dotazione standard della Preparazione
 
-7-Zip, LibreOffice, Google Chrome, Adobe Acrobat Reader, Visual C++ Redistributable x86 e x64, VLC, .NET Desktop Runtime (versioni supportate, secondo necessità). Rispetto all'Allestimento 1.2.0, LibreOffice e .NET passano da opzionali a standard. Per Acrobat usare il pacchetto di distribuzione ufficiale configurato senza componenti aggiuntivi: `--silent` di winget da solo non lo garantisce.
+7-Zip, LibreOffice, Google Chrome, Adobe Acrobat Reader, Visual C++ Redistributable x86 e x64, VLC, .NET Desktop Runtime 10 (LTS, supportato fino a novembre 2028; .NET 8 e 9 sono fuori supporto dal 10 novembre 2026). Acrobat arriva da winget, che usa l'installer offline di Adobe; le offerte McAfee stanno in quello web. Come controllo, l'Allestimento confronta i prodotti McAfee installati prima e dopo e segnala quelli comparsi.
 
 ## Mini stress test
 
