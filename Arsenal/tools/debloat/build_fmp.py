@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Debloat_Modern.ps1"
 OUT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
-PACKAGE_VERSION = "3.3.0"
+PACKAGE_VERSION = "3.3.1"
 DEFAULT_DB = ROOT.parent / "BloatDB" / "database.json"
 MARKER = "__FM_EMBEDDED_DB__"
 
@@ -51,7 +51,7 @@ def main():
             f"(copia incorporata {db['version']}, aggiornata online se disponibile, nessun dato inviato) "
             "e mostra solo il software riconosciuto. Un tasto e poi lavora da solo: 1 = PC nuovo, toglie tutte le voci "
             "consigliate; 2 = PC del cliente, lascia quelle che potrebbero servirgli; 3 = sceglie il tecnico. In "
-            "automatico crea il punto di ripristino, usa solo disinstallazioni senza finestre e salva sul Desktop il "
+            "automatico non crea punti di ripristino, usa solo disinstallazioni senza finestre e salva sul Desktop il "
             "report di rimossi, lasciati e da togliere a mano. McAfee va via sempre, per primo, con lo strumento ufficiale (un "
             "codice da copiare); gli altri antivirus in prova solo sui PC nuovi. Utility hardware e integrazioni Windows "
             "restano a scelta del tecnico; componenti di sistema e driver sono protetti. Windows PowerShell 5.1."

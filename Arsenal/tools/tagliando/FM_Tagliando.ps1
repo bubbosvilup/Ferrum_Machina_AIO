@@ -2,7 +2,7 @@
 # Manutenzione guidata: controlla il PC, pulisce, ripara i file di Windows, ottimizza e crea il report per il cliente.
 # Una sola domanda all'inizio, a tasto singolo; con 1 e 2 poi lavora da solo. Non tocca documenti, Download o password e non disattiva servizi.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.1.0'
+$FMVersion = '1.1.1'
 $FMBusy = $false
 $FMTempDays = 7
 $FMBalanced = '381b4222-f694-41f0-9685-ff5bb260df2e'
@@ -26,8 +26,8 @@ $FMTweaks = @(
 
 # Ordine di esecuzione. Mode: 1 = veloce e completo, 2 = solo completo, 0 = solo su richiesta.
 $FMSteps = @(
-    @{ Id = 'ripristino'; Group = 'SICUREZZA'; Mode = 1; Long = $false; Run = 'Invoke-FMRestorePoint'; Title = 'Crea un punto di ripristino'
-        Detail = 'Permette di tornare indietro se qualcosa non va. Se la protezione del disco di sistema è spenta, la accende.' }
+    @{ Id = 'ripristino'; Group = 'SICUREZZA'; Mode = 0; Long = $false; Run = 'Invoke-FMRestorePoint'; Title = 'Crea un punto di ripristino'
+        Detail = 'Permette di tornare indietro se qualcosa non va. Se la protezione del disco di sistema è spenta, la accende. Può durare anche ore: non parte mai in automatico.' }
     @{ Id = 'temporanei'; Group = 'PULIZIA'; Mode = 1; Long = $false; Run = 'Invoke-FMTempClean'; Title = 'File temporanei e vecchi rapporti di errore'
         Detail = "Cartelle Temp di Windows e degli utenti, rapporti di errore e vecchi registri di manutenzione. Solo file più vecchi di $FMTempDays giorni; quelli in uso restano." }
     @{ Id = 'cacheupdate'; Group = 'PULIZIA'; Mode = 1; Long = $false; Run = 'Invoke-FMUpdateClean'; Title = 'File già scaricati da Windows Update'

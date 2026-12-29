@@ -26,25 +26,25 @@ function With([string]$Engine, [scriptblock]$Do) { $defs = Get-Defs (Get-Content
 # --- Report veri dei moduli
 $updOk = With 'update/FM_Update_Manager.ps1' {
     . Set-FMConstants
-    function Get-FMSummary { return [pscustomobject]@{ Ok = @([pscustomobject]@{ title = 'KB1 & <b>'; kind = 'windows' }); Ko = @(); Manual = @(); Optional = @() } }
+    function Get-FMSummary { return [pscustomobject]@{ Ok = @([pscustomobject]@{ title = 'KB1 & <b>'; kind = 'windows' }); Ko = @(); Manual = @() } }
     Get-FMReportHtml ([pscustomobject]@{ computer = 'PC1'; model = 'HP'; windows = 'Windows 11'; started = '2026-12-29 10:00:00'; finished = '2026-12-29 11:00:00'; status = 'finito'; reason = ''; build_before = '26100.1'; build_after = '26200.2'; reboots = 2; no_driver = @() })
 }
 $updBad = With 'update/FM_Update_Manager.ps1' {
     . Set-FMConstants
     function Get-FMItemReason { return 'errore di rete' }
-    function Get-FMSummary { return [pscustomobject]@{ Ok = @(); Ko = @([pscustomobject]@{ title = 'KB9'; kind = 'windows' }); Manual = @([pscustomobject]@{ title = 'BIOS HP'; why = @($FMSkip.Keys)[0] }); Optional = @() } }
+    function Get-FMSummary { return [pscustomobject]@{ Ok = @(); Ko = @([pscustomobject]@{ title = 'KB9'; kind = 'windows' }); Manual = @([pscustomobject]@{ title = 'BIOS HP'; why = @($FMSkip.Keys)[0] }) } }
     Get-FMReportHtml ([pscustomobject]@{ computer = 'PC1'; model = 'HP'; windows = 'Windows 11'; started = '2026-12-29 10:00:00'; finished = '2026-12-29 11:00:00'; status = 'finito'; reason = ''; build_before = '1'; build_after = '2'; reboots = 0; no_driver = @('Lettore impronte') })
 }
 $debText = {
     param($Status, $Ko)
     $r = @([pscustomobject]@{ Name = 'Candy Crush'; Kind = 'AppX'; Outcome = 'Rimosso'; Note = '' }); if ($Ko) { $r += [pscustomobject]@{ Name = 'McAfee LiveSafe'; Kind = 'Desktop'; Outcome = 'Ancora presente'; Note = 'serve il codice' } }
-    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Model = 'HP'; Os = '11'; Started = (Get-Date); Status = $Status; Results = $r; Planned = 2; Mode = @($FMModes.Keys)[0]; Restore = $true; Reboot = $false; Defender = ''; Left = @(); Unknown = @(); Database = '0.7.0' })
+    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Model = 'HP'; Os = '11'; Started = (Get-Date); Status = $Status; Results = $r; Planned = 2; Mode = @($FMModes.Keys)[0]; Reboot = $false; Defender = ''; Left = @(); Unknown = @(); Database = '0.7.0' })
 }
 $debOk = With 'debloat/FM_Debloat_Modern.ps1' ([scriptblock]::Create("& { $debText } 'finito' `$false"))
 $debKo = With 'debloat/FM_Debloat_Modern.ps1' ([scriptblock]::Create("& { $debText } 'finito' `$true"))
 $debCut = With 'debloat/FM_Debloat_Modern.ps1' ([scriptblock]::Create("& { $debText } 'incorso' `$false"))
 $setText = { param($Bad) $r = @([pscustomobject]@{ Name = '7-Zip'; Outcome = 'Installato'; Note = ''; Reboot = $false }); if ($Bad) { $r += [pscustomobject]@{ Name = 'VLC'; Outcome = 'Errore'; Note = 'codice 5'; Reboot = $false } }
-    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Started = (Get-Date); Status = 'finito'; Results = $r; Planned = 2; McAfee = $(if ($Bad) { @('McAfee WebAdvisor') } else { @() }) }) }
+    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Started = (Get-Date); Status = 'finito'; Results = $r; Planned = 2; McAfee = $(if ($Bad) { @('McAfee WebAdvisor') } else { @() }); Adobe = @() }) }
 $setOk = With 'setup/FM_Allestimento.ps1' ([scriptblock]::Create("& { $setText } `$false"))
 $setKo = With 'setup/FM_Allestimento.ps1' ([scriptblock]::Create("& { $setText } `$true"))
 $tagText = { param($Done, $Bad) $r = @([pscustomobject]@{ Title = 'File temporanei'; Status = 'ok'; Note = 'Eliminati 5 file' }); if ($Bad) { $r += [pscustomobject]@{ Title = 'Ripara i file di sistema (SFC)'; Status = 'warn'; Note = 'Saltato, serve prima un riavvio' } }

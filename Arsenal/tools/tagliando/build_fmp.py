@@ -15,8 +15,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Tagliando.ps1"
 OUT = ROOT / "Windows" / "Ottimizzazione" / "FM_Tagliando_PC.fmp"
-VERSION = "1.1.0"
-PROC_VERSION = "1.4.0"
+VERSION = "1.1.1"
+PROC_VERSION = "1.5.0"
 REPORT = ROOT / "Windows" / "Diagnostica" / "FM_Report_Finale.fmp"
 INCLUDED = [
     ("radiografia", ROOT / "Windows" / "Diagnostica" / "FM_Radiografia.fmp", "fm-win-health-xray"),
@@ -39,7 +39,7 @@ def main():
         "title": "Tagliando PC - pulizia, riparazione e ottimizzazione automatica",
         "description": (
             "Manutenzione automatica con una sola domanda: 1 Completo, 2 Veloce o 3 Scelgo io. Controlla dischi, spazio, memoria e "
-            "avvio; crea un punto di ripristino; elimina file temporanei e download di Windows Update; con Completo "
+            "avvio; elimina file temporanei e download di Windows Update; con Completo "
             "ripara Windows (controllo disco, DISM, SFC) e rimuove gli aggiornamenti superati; fa il TRIM sugli SSD e "
             "deframmenta solo i dischi meccanici; sui PC modesti riduce animazioni e app in background. Con 1 e 2 lavora "
             "da solo; Cestino e Windows.old non vengono toccati ma segnalati. Impostazioni annullabili dal menu. Non tocca documenti, Download o "
@@ -93,7 +93,7 @@ def main():
         "description": (
             "Lavorazione standard per i PC lenti o da revisionare: 1) Radiografia controlla la salute (sola lettura); "
             "2) Debloat Modern, tasto 2, toglie da solo il software promozionale; 3) Controllo avvio spegne i programmi superflui "
-            "all'accensione; 4) Update Manager, modo PC del cliente, installa gli aggiornamenti e segnala i driver, riavvii "
+            "all'accensione; 4) Update Manager, tasto 1, installa tutti gli aggiornamenti, driver e BIOS compresi, riavvii "
             "compresi; 5) Tagliando, tasto 1, pulisce, ripara e ottimizza Windows; 6) Report finale riunisce tutto in un solo foglio. Ogni passo va "
             "avviato dal tecnico e si può saltare: aspettare la fine di Update Manager prima del Tagliando."
         ),

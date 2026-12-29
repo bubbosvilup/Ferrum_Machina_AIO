@@ -2,7 +2,7 @@
 # Mostra solo il software riconosciuto da BloatDB. Un tasto avvia la rimozione automatica delle voci sicure; in alternativa sceglie il tecnico.
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '3.3.0'
+$FMVersion = '3.3.1'
 $FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/Ferrum_Machina_AIO/main/BloatDB/database.json'
 $FMDbMaxBytes = 4194304
 $FMAutoMinutes = 10
@@ -815,6 +815,26 @@ function Get-FMDefender {
 }
 function Clear-FMAwake { try { [void][FMDebloat.Power]::SetThreadExecutionState([uint32]2147483648) } catch { $null = $_ } }
 
+# Windows Installer crea da solo un punto di ripristino a ogni programma e puo' impiegarci ore: lo si evita durante il lavoro
+# e alla fine si rimette il criterio com'era.
+function Set-FMNoCheckpoint {
+    $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
+    $old = $null
+    try { $old = (Get-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop).LimitSystemRestoreCheckpointing } catch { $null = $_ }
+    try {
+        if (-not (Test-Path -LiteralPath $k)) { New-Item -Path $k -Force | Out-Null }
+        New-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -PropertyType DWord -Value 1 -Force | Out-Null
+    } catch { $null = $_ }
+    return $old
+}
+function Reset-FMCheckpoint([object]$Old) {
+    $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
+    try {
+        if ($null -eq $Old) { Remove-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop }
+        else { Set-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -Value $Old -ErrorAction Stop }
+    } catch { $null = $_ }
+}
+
 function Get-FMReportHtml([object]$Run) {
     $e = { param($t) [System.Net.WebUtility]::HtmlEncode([string]$t) }
     $ok = @($Run.Results | Where-Object { $_.Outcome -eq 'Rimosso' })
@@ -835,7 +855,7 @@ function Get-FMReportHtml([object]$Run) {
     elseif ($Run.Status -eq 'riavvio') { & $add '<p class="b fail">Interrotto da un riavvio richiesto da un disinstallatore: rilanciare il Debloat.</p>' }
     elseif ($ko.Count) { & $add '<p class="b warn">Completato, ma alcuni programmi sono da togliere a mano.</p>' }
     else { & $add '<p class="b ok">Completato.</p>' }
-    & $add ('<table><tr><td>Rimossi</td><td class="b">' + $ok.Count + ' su ' + $Run.Planned + '</td></tr><tr><td>Modo</td><td>' + (& $e $FMModes[$Run.Mode]) + '</td></tr><tr><td>Punto di ripristino</td><td>' + $(if ($Run.Restore) { 'Creato' } else { 'Non creato' }) + '</td></tr><tr><td>Riavvio</td><td>' + $(if ($Run.Reboot) { 'Necessario' } else { 'Non richiesto' }) + '</td></tr>' + $(if ($Run.Defender) { '<tr><td>Protezione antivirus</td><td>' + (& $e $Run.Defender) + '</td></tr>' }) + '</table>')
+    & $add ('<table><tr><td>Rimossi</td><td class="b">' + $ok.Count + ' su ' + $Run.Planned + '</td></tr><tr><td>Modo</td><td>' + (& $e $FMModes[$Run.Mode]) + '</td></tr><tr><td>Riavvio</td><td>' + $(if ($Run.Reboot) { 'Necessario' } else { 'Non richiesto' }) + '</td></tr>' + $(if ($Run.Defender) { '<tr><td>Protezione antivirus</td><td>' + (& $e $Run.Defender) + '</td></tr>' }) + '</table>')
     & $table 'Da togliere a mano' 'Programma' 'Motivo' @($ko | ForEach-Object { , @($_.Name, $(if ($_.Note) { $_.Note } else { $_.Outcome })) })
     & $table 'Lasciati: da valutare' 'Programma' 'Motivo' @($Run.Left | ForEach-Object { , @((Get-FMItemName $_), $(if ($_.Warning) { $_.Warning } else { "$($FMCategories[$_.Category]): decide il tecnico." })) })
     & $table 'Rimossi' 'Programma' 'Tipo' @($ok | ForEach-Object { , @($_.Name, $(if ($_.Kind -eq 'AppX') { 'App' } else { 'Programma' })) })
@@ -898,7 +918,7 @@ function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found
     $results = New-Object 'System.Collections.Generic.List[object]'
     $run = [pscustomobject]@{
         Computer = [string]$env:COMPUTERNAME; Model = "$($Sys.RawManufacturer) $(@($Sys.Models)[0])".Trim(); Os = "$($Sys.Os) build $($Sys.Build)"
-        Started = (Get-Date); Mode = $Mode; Status = 'incorso'; Restore = $false; Reboot = $false; Planned = $plan.Count
+        Started = (Get-Date); Mode = $Mode; Status = 'incorso'; Reboot = $false; Planned = $plan.Count
         Results = $results; Left = @($Items | Where-Object { $plan -notcontains $_ }); Unknown = @($Found.Unknown); Database = $Database; Defender = ''
     }
     if ($plan.Count) {
@@ -906,8 +926,8 @@ function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found
         else { Write-Host "`nLavoro da solo: si puo' lasciare il PC." -ForegroundColor Green }
         Set-FMAwake
         try {
-            Write-Host 'Creazione punto di ripristino...'
-            $run.Restore = [bool](New-FMRestorePoint)
+            # Nessun punto di ripristino in automatico: puo' durare ore. Resta facoltativo in "Scelgo io".
+            $cp = Set-FMNoCheckpoint
             $n = 0
             foreach ($c in $plan) {
                 if ($av.Count -and $n -eq $av.Count) { Write-Host "`nAntivirus finito, da qui lavoro da solo: si puo' lasciare il PC." -ForegroundColor Green }
@@ -925,7 +945,7 @@ function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found
                 if (-not (Test-FMDesktopPresent $s.Candidate.Data)) { $s.Outcome = 'Rimosso'; $s.Note = '' }
             }
             if ($av.Count) { $run.Defender = Get-FMDefender }
-        } finally { Clear-FMAwake }
+        } finally { Reset-FMCheckpoint $cp; Clear-FMAwake }
     }
     if ($run.Status -eq 'incorso') { $run.Status = 'finito' }
     $file = Save-FMReport $run

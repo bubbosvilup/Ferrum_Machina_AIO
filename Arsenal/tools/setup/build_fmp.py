@@ -23,8 +23,8 @@ UPDATE = ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp"
 TEST = ROOT / "Windows" / "Diagnostica" / "FM_Collaudo_Rapido.fmp"
 REPORT = ROOT / "Windows" / "Diagnostica" / "FM_Report_Finale.fmp"
 OUT_DIR = ROOT / "Windows" / "Configurazione"
-VERSION = "1.3.0"
-PROC_VERSION = "1.6.0"
+VERSION = "1.4.0"
+PROC_VERSION = "1.7.0"
 ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
 
 
@@ -49,7 +49,7 @@ def main():
             "Un tasto e poi lavora da solo: 1 = installa la dotazione standard (Acrobat Reader, 7-Zip, Chrome, Visual C++, "
             "VLC, LibreOffice, .NET Desktop Runtime 10), 2 = sceglie il tecnico dall'elenco completo. Solo dal catalogo "
             "ufficiale winget e con ID esatto; i programmi presenti vengono saltati. In automatico aspetta la rete, "
-            "ripara il catalogo di winget se guasto, riprova gli errori e salva il report sul Desktop. Se winget non riesce a "
+            "ripara il catalogo di winget se guasto, riprova gli errori e salva il report sul Desktop. Blocca Adobe Express, che arriva con Acrobat. Se winget non riesce a "
             "installare Chrome, usa l'MSI ufficiale di Google con verifica della firma. Windows PowerShell 5.1."
         ),
         "category": "configuration",
@@ -106,7 +106,7 @@ def main():
         "id": "std-win-new-pc-setup",
         "name": "Preparazione PC nuovo",
         "description": (
-            "Sequenza per i PC nuovi da consegnare: 1) Update Manager installa aggiornamenti e driver, "
+            "Sequenza per i PC nuovi da consegnare: 1) Update Manager, tasto 1, installa tutti gli aggiornamenti e i driver, "
             "riavvii compresi, da solo; 2) Debloat Modern, tasto 1, toglie da solo il software promozionale "
             "riconosciuto da BloatDB; 3) Controllo avvio spegne all'avvio i programmi superflui rimasti (StartupDB); "
             "4) Allestimento, tasto 1, installa da solo la dotazione standard; 5) Collaudo rapido prova "

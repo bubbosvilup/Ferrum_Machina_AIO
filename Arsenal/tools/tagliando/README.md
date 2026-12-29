@@ -19,7 +19,7 @@
 
 | Operazione | Veloce | Completo |
 |---|---|---|
-| Punto di ripristino | sì | sì |
+| Punto di ripristino (può durare ore) | no, solo con `3` | no, solo con `3` |
 | File temporanei e rapporti di errore più vecchi di 7 giorni | sì | sì |
 | Download di Windows Update e cache di Ottimizzazione recapito | sì | sì |
 | Da Risparmio di energia a Bilanciato (solo se attivo) | sì | sì |
@@ -36,7 +36,7 @@ PC modesto: fino a 4 GB di RAM, Windows su HDD oppure al massimo 2 processori lo
 
 - **Disco con allarme:** consiglia di uscire e salvare i dati; se si prosegue, esclude tutte le operazioni lunghe.
 - **Riavvio in sospeso:** consiglia di riavviare prima. La cache degli aggiornamenti e l'archivio componenti non vengono toccati; SFC viene saltato se c'è una riparazione in attesa.
-- **Punto di ripristino non riuscito:** con `1` e `2` prosegue e lo scrive nel report; con `3` chiede.
+- **Punto di ripristino:** solo se scelto con `3`; se non riesce, chiede se continuare.
 - **Operazione bloccata:** limite di 2 ore per ogni DISM, 90 minuti per SFC, 3 ore per ogni disco da deframmentare. Il programma non viene chiuso, perché interromperlo può danneggiare Windows: le altre operazioni lunghe vengono saltate, il PC resta sveglio finché la finestra è aperta e il riepilogo lo segnala.
 - **Batteria sotto il 40% senza alimentatore:** le operazioni lunghe vengono saltate.
 - **Clic nella finestra:** durante il lavoro la selezione con il mouse è disattivata, così un clic non mette in pausa lo script. In Windows Terminal dipende dal terminale: meglio non cliccare.

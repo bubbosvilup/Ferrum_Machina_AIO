@@ -11,7 +11,7 @@
 | M05 | Esecuzione nativa e risoluzione parametri | Consolidata su origin/main a 7e58697; collaudo manuale positivo salvo whoami R2, con test console positivo e verifica manuale pendente |
 | M06 | Esportazione TXT della lavorazione | Approvata dopo esclusione del rumore degli spostamenti, consolidata su origin/main a f02ffea |
 | M07 | Comandi e procedure personalizzate | M07, R2, R3 consolidate in main; R4 (kit chiavetta, lavorazioni 8 MiB, revisione) compilata in cross-build e testata su console Linux, build/test Windows e collaudo manuale pendenti al proprietario |
-| M08 | Tagliando PC | Comando 1.1.0 e procedura 1.4.0 per Windows 10/11 in [Arsenal](../../Arsenal/tools/tagliando/README.md); collaudo su PC reali pendente al proprietario |
+| M08 | Tagliando PC | Comando 1.1.1 e procedura 1.5.0 per Windows 10/11 in [Arsenal](../../Arsenal/tools/tagliando/README.md); collaudo su PC reali pendente al proprietario |
 | M08b | Automazione delle lavorazioni | Obiettivo: ridurre il tempo del tecnico davanti al PC. Due flussi distinti con moduli condivisi: vedere [piano](AUTOMAZIONE_LAVORAZIONI.md). Moduli scritti: Update Manager, Debloat, Allestimento, Tagliando, Collaudo rapido, Report finale. Manca la regia dei due flussi; collaudo su PC reali in corso dal proprietario |
 | M09 | Collaudo multipiattaforma e distribuzione portable | Non iniziata |
 

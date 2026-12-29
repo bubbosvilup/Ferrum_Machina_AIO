@@ -4,7 +4,7 @@
 # Chrome: se winget fallisce (tipico: hash dell'MSI di Google cambiato prima del catalogo), ripiego sull'MSI
 # Enterprise ufficiale di Google, installato solo se la firma Authenticode e' valida e intestata a Google LLC.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.3.0'
+$FMVersion = '1.4.0'
 
 $FMGroups = [ordered]@{
     'base'     = 'DOTAZIONE STANDARD (preselezionata)'
@@ -12,8 +12,8 @@ $FMGroups = [ordered]@{
 }
 
 # Due liste: Base (Presets = 'B', preselezionata) e Opzionali. User = si installa solo per l'utente corrente.
-# Acrobat Reader: solo l'installer offline ufficiale a 64 bit da winget (nessuna offerta aggiuntiva come
-# Photoshop Express o McAfee, presenti invece negli installer web di Adobe).
+# Acrobat Reader: installer offline ufficiale a 64 bit da winget. Si porta dietro Adobe Express Photos:
+# lo si vieta prima con il criterio documentato da Adobe e lo si toglie se compare comunque.
 $FMApps = @(
     @{ Key = 'acrobat';     Name = 'Adobe Acrobat Reader (64 bit)';    Id = 'Adobe.Acrobat.Reader.64-bit';       Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
     @{ Key = '7zip';        Name = '7-Zip';                            Id = '7zip.7zip';                         Source = 'winget';  Group = 'base';     Presets = 'B'; User = $false }
@@ -375,6 +375,59 @@ function Set-FMAwake {
 }
 function Clear-FMAwake { try { [void][FMSetup.Power]::SetThreadExecutionState([uint32]2147483648) } catch { $null = $_ } }
 
+# Windows Installer crea da solo un punto di ripristino a ogni programma e puo' impiegarci ore: lo si evita durante il lavoro
+# e alla fine si rimette il criterio com'era.
+function Set-FMNoCheckpoint {
+    $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
+    $old = $null
+    try { $old = (Get-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop).LimitSystemRestoreCheckpointing } catch { $null = $_ }
+    try {
+        if (-not (Test-Path -LiteralPath $k)) { New-Item -Path $k -Force | Out-Null }
+        New-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -PropertyType DWord -Value 1 -Force | Out-Null
+    } catch { $null = $_ }
+    return $old
+}
+function Reset-FMCheckpoint([object]$Old) {
+    $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
+    try {
+        if ($null -eq $Old) { Remove-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop }
+        else { Set-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -Value $Old -ErrorAction Stop }
+    } catch { $null = $_ }
+}
+
+# Criterio documentato da Adobe: niente Adobe Express Photos, ne' ora ne' con gli aggiornamenti di Acrobat.
+function Set-FMAdobePolicy {
+    $k = 'HKLM:\SOFTWARE\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown'
+    try {
+        if (-not (Test-Path -LiteralPath $k)) { New-Item -Path $k -Force | Out-Null }
+        New-ItemProperty -LiteralPath $k -Name bDisableHarmonyInstallationFeature -PropertyType DWord -Value 1 -Force | Out-Null
+    } catch { Write-Warning "Blocco di Adobe Express non impostato: $($_.Exception.Message)" }
+}
+
+function Get-FMAdobeApps {
+    return @(Get-AppxPackage -AllUsers -ErrorAction SilentlyContinue | Where-Object { "$($_.Publisher) $($_.Name)" -match 'Adobe' -and $_.Name -match 'Express|Harmony' -and $_.Name -notmatch 'PhotoshopExpress' })
+}
+function Get-FMAdobePrograms {
+    foreach ($k in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall', 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall')) {
+        Get-ItemProperty -Path "$k\*" -ErrorAction SilentlyContinue | Where-Object { "$($_.DisplayName)" -match '^Adobe Express' }
+    }
+}
+
+# Toglie Adobe Express. Restituisce i nomi di cio' che resta.
+function Remove-FMAdobeExpress {
+    foreach ($a in @(Get-FMAdobeApps)) {
+        Write-Host "    Tolgo $($a.Name), arrivato con Acrobat" -ForegroundColor Yellow
+        try { Remove-AppxPackage -Package $a.PackageFullName -AllUsers -ErrorAction Stop } catch { $null = $_ }
+    }
+    try { Get-AppxProvisionedPackage -Online -ErrorAction Stop | Where-Object { $_.DisplayName -match 'Adobe' -and $_.DisplayName -match 'Express|Harmony' -and $_.DisplayName -notmatch 'PhotoshopExpress' } | ForEach-Object { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction Stop | Out-Null } } catch { $null = $_ }
+    foreach ($d in @(Get-FMAdobePrograms)) {
+        if ([string]$d.PSChildName -notmatch '^\{[0-9A-Fa-f-]{36}\}$') { continue }
+        Write-Host "    Tolgo $($d.DisplayName), arrivato con Acrobat" -ForegroundColor Yellow
+        try { $p = Start-Process -FilePath (Join-Path $env:windir 'System32\msiexec.exe') -ArgumentList @('/x', $d.PSChildName, '/qn', '/norestart') -PassThru; [void]$p.WaitForExit(600000) } catch { $null = $_ }
+    }
+    return @(@(Get-FMAdobeApps | ForEach-Object { [string]$_.Name }) + @(Get-FMAdobePrograms | ForEach-Object { [string]$_.DisplayName }) | Select-Object -Unique)
+}
+
 # Prodotti McAfee installati: confrontati prima e dopo, per accorgersi se un programma se li porta dietro.
 function Get-FMMcAfee {
     $names = New-Object 'System.Collections.Generic.List[string]'
@@ -399,6 +452,7 @@ function Get-FMReportHtml([object]$Run) {
     else { & $add '<p class="b ok">Completato.</p>' }
     & $add ('<table><tr><td>Programmi a posto</td><td class="b">' + $ok.Count + ' su ' + $Run.Planned + '</td></tr><tr><td>Riavvio</td><td>' + $(if (@($Run.Results | Where-Object { $_.Reboot }).Count) { 'Necessario' } else { 'Non richiesto' }) + '</td></tr></table>')
     if (@($Run.McAfee).Count) { & $add ('<p class="b fail">Durante le installazioni è comparso: ' + (& $e ($Run.McAfee -join ', ')) + '. Rilanciare il Debloat.</p>') }
+    if (@($Run.Adobe).Count) { & $add ('<p class="b warn">Arrivato con Acrobat e da togliere a mano, da Impostazioni &gt; App: ' + (& $e ($Run.Adobe -join ', ')) + '.</p>') }
     if ($ko.Count) {
         & $add '<h2>Da installare a mano</h2><table><tr><th>Programma</th><th>Motivo</th></tr>'
         foreach ($x in $ko) { & $add ('<tr><td>' + (& $e $x.Name) + '</td><td>' + (& $e $x.Note) + '</td></tr>') }
@@ -450,7 +504,7 @@ function Invoke-FMAllestimento {
 
 function Start-FMSetup([bool]$Auto) {
     $results = New-Object 'System.Collections.Generic.List[object]'
-    $run = [pscustomobject]@{ Computer = [string]$env:COMPUTERNAME; Started = (Get-Date); Status = 'incorso'; Planned = @($FMApps | Where-Object { $_.Presets -eq 'B' }).Count; Results = $results; McAfee = @() }
+    $run = [pscustomobject]@{ Computer = [string]$env:COMPUTERNAME; Started = (Get-Date); Status = 'incorso'; Planned = @($FMApps | Where-Object { $_.Presets -eq 'B' }).Count; Results = $results; McAfee = @(); Adobe = @() }
     if (-not (Wait-FMInternet $Auto)) {
         if ($Auto) { $run.Status = 'nessuna connessione a Internet'; [void](Save-FMReport $run) }
         Write-Warning 'Nessuna connessione a Internet: collegare il PC e rilanciare.'; return }
@@ -509,34 +563,41 @@ function Start-FMSetup([bool]$Auto) {
     }
     $run.Planned = $results.Count + $selected.Count + [int]$upgrade
     $mcafee = @(Get-FMMcAfee)
-    $retry = New-Object 'System.Collections.Generic.List[object]'
-    $n = 0
-    foreach ($s in $selected) {
-        $n++
-        Write-Host ("`n[{0}/{1}] {2}" -f $n, $selected.Count, $s.Name) -ForegroundColor Cyan
-        $r = Invoke-FMOne $winget $s $common
-        $results.Add($r)
-        if (Test-FMRetry $r) { $retry.Add($s) }
-        [void](Save-FMReport $run)
-    }
-    if ($Auto -and $retry.Count) {
-        Write-Host "`nRiprovo i programmi non riusciti..." -ForegroundColor Cyan
-        if (@($results | Where-Object { $FMNetCodes -contains $_.Code }).Count) { Start-Sleep -Seconds 60; [void](Wait-FMInternet $true) }
-        foreach ($s in $retry) {
-            Write-Host ('  ' + $s.Name) -ForegroundColor Cyan
+    $acrobat = [bool](@($selected | Where-Object { $_.Key -eq 'acrobat' }).Count -or @($items | Where-Object { $_.Key -eq 'acrobat' -and $_.Installed }).Count)
+    if ($acrobat) { Set-FMAdobePolicy }
+    $cp = Set-FMNoCheckpoint
+    try {
+        $retry = New-Object 'System.Collections.Generic.List[object]'
+        $n = 0
+        foreach ($s in $selected) {
+            $n++
+            Write-Host ("`n[{0}/{1}] {2}" -f $n, $selected.Count, $s.Name) -ForegroundColor Cyan
             $r = Invoke-FMOne $winget $s $common
-            for ($k = 0; $k -lt $results.Count; $k++) { if ($results[$k].Name -eq $s.Name) { $results[$k] = $r } }
+            $results.Add($r)
+            if (Test-FMRetry $r) { $retry.Add($s) }
             [void](Save-FMReport $run)
         }
-    }
-    if ($upgrade) {
-        Write-Host "`nAggiornamento dei programmi gia presenti..." -ForegroundColor Cyan
-        $code = Invoke-FMWinget $winget (@('upgrade', '--all', '--silent', '--accept-package-agreements', '--accept-source-agreements') + $common)
-        $o = Get-FMOutcome $code
-        if ($o.Outcome -eq 'Gia presente') { $o = [pscustomobject]@{ Outcome = 'Installato'; Note = 'tutto gia aggiornato'; Reboot = $false } }
-        $outcome = if ($o.Outcome -eq 'Installato') { 'Aggiornato' } else { $o.Outcome }
-        $results.Add([pscustomobject]@{ Name = 'Aggiornamento programmi presenti'; Outcome = $outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code })
-    }
+        if ($Auto -and $retry.Count) {
+            Write-Host "`nRiprovo i programmi non riusciti..." -ForegroundColor Cyan
+            if (@($results | Where-Object { $FMNetCodes -contains $_.Code }).Count) { Start-Sleep -Seconds 60; [void](Wait-FMInternet $true) }
+            foreach ($s in $retry) {
+                Write-Host ('  ' + $s.Name) -ForegroundColor Cyan
+                $r = Invoke-FMOne $winget $s $common
+                for ($k = 0; $k -lt $results.Count; $k++) { if ($results[$k].Name -eq $s.Name) { $results[$k] = $r } }
+                [void](Save-FMReport $run)
+            }
+        }
+        if ($upgrade) {
+            Write-Host "`nAggiornamento dei programmi gia presenti..." -ForegroundColor Cyan
+            $code = Invoke-FMWinget $winget (@('upgrade', '--all', '--silent', '--accept-package-agreements', '--accept-source-agreements') + $common)
+            $o = Get-FMOutcome $code
+            if ($o.Outcome -eq 'Gia presente') { $o = [pscustomobject]@{ Outcome = 'Installato'; Note = 'tutto gia aggiornato'; Reboot = $false } }
+            $outcome = if ($o.Outcome -eq 'Installato') { 'Aggiornato' } else { $o.Outcome }
+            $results.Add([pscustomobject]@{ Name = 'Aggiornamento programmi presenti'; Outcome = $outcome; Note = $o.Note; Reboot = $o.Reboot; Code = $code })
+        }
+
+        if ($acrobat) { $run.Adobe = @(Remove-FMAdobeExpress) }
+    } finally { Reset-FMCheckpoint $cp }
 
     $run.McAfee = @(Get-FMMcAfee | Where-Object { $mcafee -notcontains $_ })
     $run.Status = 'finito'
@@ -553,6 +614,7 @@ function Start-FMSetup([bool]$Auto) {
     if ($failed.Count) { Write-Host 'Per gli errori: verificare la connessione e rilanciare l''Allestimento; i programmi gia installati vengono saltati.' -ForegroundColor Yellow }
     if (@($results | Where-Object { $_.Reboot }).Count) { Write-Warning 'Alcune installazioni richiedono il riavvio del PC.' }
     if ($run.McAfee.Count) { Write-Warning ('Durante le installazioni e'' comparso: ' + ($run.McAfee -join ', ') + '. Rilanciare il Debloat.') }
+    if ($run.Adobe.Count) { Write-Warning ('Arrivato con Acrobat, da togliere a mano da Impostazioni > App: ' + ($run.Adobe -join ', ')) }
     if ($file) { Write-Host "Report: $file" }
 }
 

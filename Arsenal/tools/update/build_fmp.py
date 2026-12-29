@@ -14,7 +14,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Update_Manager.ps1"
 OUT = ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp"
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 
 
 def main():
@@ -30,9 +30,9 @@ def main():
         "title": "Update Manager - aggiornamenti di Windows fino in fondo, riavvii compresi",
         "description": (
             "Cerca, scarica e installa gli aggiornamenti con Windows Update, riavvia il PC da solo e ricomincia finché non "
-            "resta nulla, senza bisogno di accedere. Due modi: PC da preparare (anche i driver) o PC del cliente (driver "
-            "solo segnalati); c'è anche il solo controllo. Una conferma all'inizio, poi si possono chiudere la finestra e "
-            "togliere la chiavetta. Nuove versioni di Windows, BIOS e firmware vengono solo segnalati. Limiti contro i "
+            "resta nulla, senza bisogno di accedere. Installa tutto quello che Windows propone: facoltativi, driver, BIOS e "
+            "nuove versioni compresi. C'è anche il solo controllo. Una conferma all'inizio, poi si possono chiudere la finestra e "
+            "togliere la chiavetta. Il passaggio da Windows 10 a 11 viene solo segnalato. Limiti contro i "
             "riavvii infiniti; alla fine elimina le attività pianificate temporanee e lascia un report HTML sul Desktop "
             "pubblico. Windows PowerShell 5.1."
         ),
@@ -52,6 +52,7 @@ def main():
         "sources": [
             "https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-search",
             "https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdateinstaller-install",
+            "https://learn.microsoft.com/en-us/windows/win32/wua_sdk/opt-in-to-microsoft-update",
             "https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nn-wuapi-iinstallationbehavior",
             "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
             "https://learn.microsoft.com/en-us/windows/win32/taskschd/boottrigger",

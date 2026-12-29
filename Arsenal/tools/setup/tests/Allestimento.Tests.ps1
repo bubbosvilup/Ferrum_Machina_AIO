@@ -72,6 +72,13 @@ function Read-FMKey { return (Read-Host 'tasto') }
 function Set-FMAwake { }
 function Clear-FMAwake { }
 function Get-FMMcAfee { $script:mcCalls++; if ($script:mcCalls -gt 1) { return $script:mcAfter } }
+function Get-AppxPackage { [CmdletBinding()] param([switch]$AllUsers) return @($script:store) }
+function Remove-AppxPackage { [CmdletBinding()] param($Package, [switch]$AllUsers) $script:order.Add("tolto $Package"); if (-not $script:stuck) { $script:store = @($script:store | Where-Object { $_.PackageFullName -ne $Package }) } }
+function Get-AppxProvisionedPackage { [CmdletBinding()] param([switch]$Online) return @() }
+function Get-FMAdobePrograms { }
+function Set-FMAdobePolicy { $script:order.Add('blocco Adobe') }
+function Set-FMNoCheckpoint { $script:order.Add('MSI senza ripristino'); return $null }
+function Reset-FMCheckpoint([object]$Old) { $script:order.Add('criterio rimesso') }
 function Save-FMReport([object]$Run) { $script:run = $Run; $script:html = Get-FMReportHtml $Run; $script:reports++; return 'r.html' }
 function Start-Process {
     param($FilePath, $ArgumentList, [switch]$NoNewWindow, [switch]$PassThru)
@@ -85,6 +92,7 @@ function Start-Process {
             ($doc | ConvertTo-Json -Depth 6) | Set-Content -LiteralPath $file -Encoding UTF8
         }
         'install' {
+            $script:order.Add("installo $($ArgumentList[2])")
             $id = $ArgumentList[2]
             if ($script:codes.ContainsKey($id)) { $q = $script:codes[$id]; $code = $q[0]; if ($q.Count -gt 1) { $script:codes[$id] = @($q[1..($q.Count - 1)]) } }
         }
@@ -99,6 +107,7 @@ function Start-Process {
     return $p
 }
 function Reset-World {
+    $script:order = New-Object 'System.Collections.Generic.List[string]'; $script:store = @(); $script:stuck = $false
     $script:out = New-Object 'System.Collections.Generic.List[string]'
     $script:answers = New-Object 'System.Collections.Generic.List[string]'
     $script:calls = New-Object 'System.Collections.Generic.List[string]'
@@ -223,6 +232,18 @@ Invoke-FMAllestimento
 $lo = $script:FMResults | Where-Object Name -eq 'LibreOffice'
 Assert ($lo.Outcome -eq 'Errore' -and $lo.Note -match '45 minuti' -and $script:killed -eq 1) 'installazione bloccata: interrotta una volta e avanti'
 Assert ($script:html -match 'McAfee Security Scan Plus' -and @($script:out | Where-Object { $_ -like 'WARN *McAfee*' }).Count -eq 1) 'McAfee comparso: segnalato'
+
+# --- Adobe Express: vietato prima di Acrobat, tolto se compare comunque; Photoshop Express e altre app non si toccano
+Reset-World; $script:answers.Add('1')
+$script:store = @(@('AdobeInc.AdobeExpressPhotos', 'CN=Adobe Inc.'), @('AdobeSystemsIncorporated.AdobePhotoshopExpress', 'CN=Adobe'), @('Altro.ExpressVPN', 'CN=Altro')) | ForEach-Object { [pscustomobject]@{ Name = $_[0]; PackageFullName = "$($_[0])_1"; Publisher = $_[1] } }
+Invoke-FMAllestimento; $o = $script:order
+Assert ($o.IndexOf('blocco Adobe') -ge 0 -and $o.IndexOf('blocco Adobe') -lt $o.IndexOf('installo Adobe.Acrobat.Reader.64-bit')) 'Adobe Express vietato prima di installare Acrobat'
+Assert (@($o -like 'tolto *').Count -eq 1 -and $o.Contains('tolto AdobeInc.AdobeExpressPhotos_1') -and -not $script:run.Adobe.Count) 'Adobe Express tolto, le altre app no'
+Assert ($o[1] -eq 'MSI senza ripristino' -and $o[$o.Count - 1] -eq 'criterio rimesso') 'nessun punto di ripristino degli installer'
+Reset-World; $script:answers.Add('1'); $script:stuck = $true; $script:store = @([pscustomobject]@{ Name = 'AdobeInc.AdobeExpressPhotos'; PackageFullName = 'x'; Publisher = 'Adobe' })
+Invoke-FMAllestimento; Assert ($script:html -match 'da togliere a mano.*AdobeExpressPhotos') 'Adobe Express resistente: segnalato'
+Reset-World; foreach ($a in @('2', 'N', '2', 'I', 'S')) { $script:answers.Add($a) }; $script:store = @([pscustomobject]@{ Name = 'AdobeInc.AdobeExpressPhotos'; PackageFullName = 'x'; Publisher = 'Adobe' })
+Invoke-FMAllestimento; Assert (-not $script:order.Contains('blocco Adobe') -and $script:store.Count -eq 1) 'senza Acrobat: Adobe non si tocca'
 
 # --- Automatico: catalogo guasto riparato
 Reset-World; foreach ($c in -1978335217, -1978335217) { $script:searchCodes.Add($c) }; $script:answers.Add('1')

@@ -37,7 +37,7 @@ Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il mot
 
 ## Modo automatico (1 e 2)
 
-- Prova sempre a creare il punto di ripristino. Se la Protezione sistema è spenta prosegue e lo scrive nel report.
+- Non crea punti di ripristino, che possono durare ore: blocca anche quelli che Windows Installer crea da solo, e alla fine rimette l'impostazione com'era. Con `3` si può chiedere.
 - Rimuove le AppX per tutti gli utenti, poi gli MSI (`msiexec /x {GUID} /qn /norestart`), poi gli EXE.
 - EXE: solo senza finestre, con la `QuietUninstallString` del produttore o con l'opzione silenziosa di Inno Setup (`unins000.exe` con il suo `.dat`) e NSIS (firma `NullsoftInst` nel file). Tutto il resto, comprese le firme non valide, finisce in "Da togliere a mano".
 - Un disinstallatore fermo da 10 minuti non viene chiuso: si passa oltre e il report lo segnala.
