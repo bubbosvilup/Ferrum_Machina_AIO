@@ -23,6 +23,29 @@ foreach ($s in $FMSteps) { Assert ([bool](Get-Command $s.Run -ErrorAction Silent
 Assert (@($FMSteps.Id | Select-Object -Unique).Count -eq $FMSteps.Count) 'id operazioni univoci'
 Assert ($cmd -notmatch '/ResetBase''|Set-MpPreference|Set-Service|takeown') 'nessuna azione vietata'
 
+# 0b. Attesa dei programmi con processi veri: codice letto, figli rimasti aperti ignorati, limite rispettato senza chiudere
+if (Test-Path '/bin/sh') {
+    $fakeWin = Join-Path ([IO.Path]::GetTempPath()) ('fmwin_' + [guid]::NewGuid().ToString('N'))
+    [void][IO.Directory]::CreateDirectory($fakeWin)
+    [void][IO.Directory]::CreateDirectory("$fakeWin/System32")
+    foreach ($x in @(@('codice.sh', "exit 7"), @('figlio.sh', "sleep 20 >/dev/null 2>&1 &`nexit 0"), @('lento.sh', "sleep 4"))) {
+        [IO.File]::WriteAllText("$fakeWin/System32/$($x[0])", "#!/bin/sh`n$($x[1])`n"); & chmod +x "$fakeWin/System32/$($x[0])"
+    }
+    $env:windir = $fakeWin
+    Assert ((Invoke-FMTool 'codice.sh' @('a')) -eq 7) 'codice di uscita letto'
+    $t0 = Get-Date; [void](Invoke-FMTool 'figlio.sh' @('a')); Assert (((Get-Date) - $t0).TotalSeconds -lt 10) 'i processi figli non bloccano'
+    # Limite in minuti: con 0 scade subito.
+    $msg = ''; try { [void](Invoke-FMTool 'lento.sh' @('a') 0) } catch { $msg = [string]$_.Exception.Message }
+    Assert ($msg -match 'ancora al lavoro' -and $FMBusy) 'limite superato: segnalato'
+    Assert ([bool](Get-Process -Name 'lento.sh' -ErrorAction SilentlyContinue)) 'limite superato: programma non chiuso'
+    $FMBusy = $false
+    $env:windir = 'C:\Windows'
+    Remove-Item -LiteralPath $fakeWin -Recurse -Force
+}
+Assert (@([regex]::Matches($cmd, "'dism\.exe' @\([^)]*\)") | Where-Object { $_.Value -notmatch '/NoRestart' }).Count -eq 0) 'DISM non chiede mai di riavviare'
+Assert ($cmd -notmatch 'Start-Process[^\r\n]*-Wait\b') 'nessuna attesa sui processi figli'
+[void](Set-FMConsole -1); Assert ([bool]('FMTagliando.Con' -as [type])) 'accesso alla console compilato'
+
 # 1. Pulizia su cartelle vere
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("fmtag_" + [guid]::NewGuid().ToString('N'))
 $script:past = (Get-Date).AddDays(-30)
@@ -100,6 +123,12 @@ try {
     Assert ((Get-FMDismResult (-2146498529) 'x').Note -match '0x800F081F.*Internet') 'dism sorgente mancante'
     Assert ((Get-FMDismResult 87 'x').FMStatus -eq 'fail') 'dism altro errore'
 
+    function Test-Path { param([string]$LiteralPath, [Parameter(Position = 0)][string]$Path, [string]$PathType) if ($LiteralPath -eq $FMCbsPending) { return $script:cbs }; if ($LiteralPath) { return (Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath) }; return (Microsoft.PowerShell.Management\Test-Path -Path $Path) }
+    $script:cbs = $true
+    $r1 = Invoke-FMSfc ([pscustomobject]@{ Advice = (New-Object 'System.Collections.Generic.List[string]') })
+    Assert ($r1.FMStatus -eq 'warn' -and $r1.Note -match '^Saltato') 'SFC saltato con riparazione in attesa di riavvio'
+    $script:cbs = $false
+
     # 5. Piano secondo il PC
     function NewPc([hashtable]$H = @{}) {
         $p = [ordered]@{ Computer = 'PC-<PROVA>'; Model = 'HP Test'; Os = '10'; Build = 19045; Caption = 'Windows 10 Home'; Ram = 8; Cores = 4; Size = 250GB; Free = 100GB; DiskKind = 'SSD'
@@ -125,6 +154,10 @@ try {
 
     # 6. Sessioni complete simulate
     $script:answers = New-Object 'System.Collections.Generic.Queue[string]'
+    function Read-FMKey { if (-not $script:answers.Count) { [Console]::WriteLine('FALLITO: risposte finite'); exit 1 }; $script:keys++; return $script:answers.Dequeue() }
+    function Clear-FMKeys { }
+    $script:low = $false; function Test-FMLowBattery { return $script:low }
+    function Set-FMConsole([int64]$Mode) { $script:con += "$Mode;"; if ($Mode -lt 0) { return [int64]487 }; return [int64]-1 }
     function Read-Host([string]$Prompt) { $script:screen += "$Prompt`n"; if (-not $script:answers.Count) { throw "Risposte finite: $Prompt" }; return $script:answers.Dequeue() }
     function Get-FMPc { return $script:pc }
     function Get-FMSizes { return $script:sizes }
@@ -133,37 +166,54 @@ try {
     function Set-FMAwake([bool]$On) { $script:awake = $On }
     function Start-Process { param($FilePath) $script:opened = $FilePath }
     $script:ran = New-Object 'System.Collections.Generic.List[string]'
-    $script:boom = ''; $script:restoreFail = $false
+    $script:boom = ''; $script:busyOn = ''; $script:midway = ''; $script:partial = ''; $script:restoreFail = $false
     foreach ($s in $FMSteps) {
-        Set-Item "function:$($s.Run)" ([scriptblock]::Create("param(`$Ctx) `$script:ran.Add('$($s.Id)'); 'rumore'; if (`$script:boom -eq '$($s.Id)') { throw 'errore <finto>' }; if ('$($s.Id)' -eq 'ripristino' -and `$script:restoreFail) { return (New-FMResult 'fail' 'no') }; return (New-FMResult 'ok' 'fatto')"))
+        Set-Item "function:$($s.Run)" ([scriptblock]::Create("param(`$Ctx) `$script:ran.Add('$($s.Id)'); 'rumore'; if (`$script:busyOn -eq '$($s.Id)') { `$script:FMBusy = `$true }; if (`$script:midway -eq '$($s.Id)') { `$script:partial = [IO.File]::ReadAllText(@(Get-ChildItem `$tmp -Filter 'FM_Tagliando_*.html')[0].FullName) }; if (`$script:boom -eq '$($s.Id)') { throw 'errore <finto>' }; if ('$($s.Id)' -eq 'ripristino' -and `$script:restoreFail) { return (New-FMResult 'fail' 'no') }; return (New-FMResult 'ok' 'fatto')"))
     }
     function Run([object]$Pc, [hashtable]$Sizes, [string[]]$Say) {
-        $script:pc = $Pc; $script:sizes = $Sizes; $script:free = 95GB; $script:screen = ''; $script:opened = ''; $script:ran.Clear(); $script:answers.Clear()
+        $script:pc = $Pc; $script:sizes = $Sizes; $script:free = 95GB; $script:screen = ''; $script:opened = ''; $script:keys = 0; $script:con = ''; $script:ran.Clear(); $script:answers.Clear()
         foreach ($x in $Say) { $script:answers.Enqueue($x) }
         Start-FMSession
         Assert ($script:answers.Count -eq 0) "risposte tutte usate ($($Say -join ' '))"
     }
     Run (NewPc) $sz @('q'); Assert ($script:ran.Count -eq 0) 'Q: nessuna operazione'
-    Run (NewPc) $sz @('2', 'n'); Assert ($script:ran.Count -eq 0) 'conferma negata'
-    Run (NewPc) $sz @('x', '4', '1', 's'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,trim') 'veloce; scelte errate richieste di nuovo'
-    Assert ((Test-Path $script:opened) -and $script:awake -eq $false) 'report aperto, sospensione ripristinata'
+    # Con 1 e 2 una sola domanda, anche nei casi difficili.
+    Run (NewPc) $sz @('x', '4', "`r", '2'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,trim') 'veloce; tasti errati ignorati'
+    Assert (@([regex]::Matches($script:screen, 'Premi ')).Count -eq 1) 'domanda mostrata una volta sola'
+    Assert ((Test-Path $script:opened) -and $script:awake -eq $false -and $script:con -eq '-1;487;') 'report aperto, sospensione e console ripristinate'
     $html = [IO.File]::ReadAllText($script:opened)
     Assert ($html.Contains('PC-&lt;PROVA&gt;') -and -not $html.Contains('<PROVA>')) 'HTML protetto'
     Assert ($html.Contains('5,0 GB') -or $html.Contains('5.0 GB')) 'guadagno nel report'
-    Assert ($html.Contains('ESU') -and $html -notmatch 'fatto<finto') 'consiglio Windows 10'
+    Assert ($html.Contains('ESU') -and -not $html.Contains('non ancora finito')) 'consiglio Windows 10, report concluso'
     Run (NewPc) $sz @('q'); Assert ($script:screen.Contains('Ultimo Tagliando') -and $script:screen.Contains('prima 40 s, dopo quel Tagliando 25 s')) 'confronto avvio al rilancio'
-    Run (NewPc) $full @('2', 'n', 's', 's'); Assert ($script:ran.Contains('windowsold') -and -not $script:ran.Contains('cestino')) 'domande su Cestino e Windows.old'
-    Run (NewPc) $sz @('3', 'd 2', '99', '1-8', '2', 'a', 's'); Assert (($script:ran -join ',') -eq 'temporanei,effetti,trim') "scelgo io: $($script:ran -join ',')"
+    Run (NewPc) $full @('1'); $html = [IO.File]::ReadAllText($script:opened)
+    Assert (-not $script:ran.Contains('windowsold') -and -not $script:ran.Contains('cestino')) 'automatico: mai Cestino o Windows.old'
+    Assert ($html.Contains('Il Cestino occupa') -and $html.Contains('Windows.old')) 'Cestino e Windows.old segnalati nel report'
+    Run (NewPc @{ Pending = $true; DiskAlarm = $true; OnBattery = $true }) $full @('1')
+    Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,trim' -and $script:screen.Contains('FERMATI') -and $script:screen.Contains('alimentatore')) 'disco guasto: avvisi, solo operazioni leggere'
+    Run (NewPc @{ DiskAlarm = $true }) $sz @('q'); Assert ($script:ran.Count -eq 0) 'disco guasto: uscita'
+    Run (NewPc) $full @('3', 'd 2', '99', '1-10', '2', '5', 'a', 's'); Assert (($script:ran -join ',') -eq 'temporanei,cestino,effetti,trim') "scelgo io: $($script:ran -join ',')"
     Run (NewPc) $sz @('3', 'q'); Assert ($script:ran.Count -eq 0) 'uscita dall''elenco'
+    Run (NewPc) $sz @('3', 'a', 'n'); Assert ($script:ran.Count -eq 0) 'elenco: conferma negata'
     $script:boom = 'sfc'
-    Run (NewPc) $sz @('2', 's'); Assert ($script:ran[-1] -eq 'trim' -and $script:screen.Contains('NON RIUSCITO')) 'un errore non ferma il resto'
+    Run (NewPc) $sz @('1'); Assert ($script:ran[-1] -eq 'trim' -and $script:screen.Contains('NON RIUSCITO')) 'un errore non ferma il resto'
     Assert ([IO.File]::ReadAllText($script:opened).Contains('errore &lt;finto&gt;')) 'errore nel report'
-    $script:boom = ''; $script:restoreFail = $true
-    Run (NewPc) $sz @('1', 's', 'n'); Assert (($script:ran -join ',') -eq 'ripristino' -and -not $script:opened) 'senza ripristino ci si puo'' fermare'
-    Run (NewPc) $sz @('1', 's', 's'); Assert ($script:ran.Count -eq 4) 'senza ripristino si puo'' continuare'
+    # DISM bloccato: le altre operazioni lunghe si saltano, le leggere proseguono e il PC resta sveglio.
+    $script:boom = 'dism'; $script:busyOn = 'dism'
+    Run (NewPc) $sz @('1'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,chkdsk,dism,trim') "operazione bloccata: $($script:ran -join ',')"
+    Assert ($script:awake -eq $true -and $script:screen.Contains('ancora in corso') -and -not $script:screen.Contains('ULTIMO PASSO')) 'operazione bloccata: niente invito a riavviare'
+    $script:boom = ''; $script:busyOn = ''
+    Run (NewPc) $sz @('1'); Assert ($script:ran.Contains('sfc') -and $script:awake -eq $false) 'rilancio dopo il blocco: riparte pulito'
+    $script:low = $true
+    Run (NewPc) $sz @('1'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,trim' -and $script:screen.Contains('batteria quasi scarica') -and -not $script:screen.Contains('Tutte le operazioni sono riuscite')) 'batteria scarica: niente operazioni lunghe'
+    $script:low = $false; $script:restoreFail = $true
+    Run (NewPc) $sz @('2'); Assert ($script:ran.Count -eq 4 -and $script:keys -eq 1 -and [IO.File]::ReadAllText($script:opened).Contains('Non riuscito')) 'automatico: senza ripristino prosegue e lo scrive'
+    Run (NewPc) $sz @('3', 'a', 's', 'n'); Assert (($script:ran -join ',') -eq 'ripristino' -and -not $script:opened) 'scelgo io: senza ripristino ci si puo'' fermare'
     $script:restoreFail = $false
-    Run (NewPc @{ DiskAlarm = $true }) $sz @('n'); Assert ($script:ran.Count -eq 0 -and $script:screen.Contains('FERMATI')) 'disco guasto: stop'
-    Run (NewPc @{ Pending = $true }) $sz @('n'); Assert ($script:ran.Count -eq 0) 'riavvio in sospeso: stop'
+    # Lavoro interrotto a meta': sul Desktop resta il report parziale.
+    Get-ChildItem $tmp -Filter 'FM_Tagliando_*.html' | Remove-Item
+    $script:midway = 'trim'; Run (NewPc) $sz @('2'); $script:midway = ''
+    Assert ($script:partial.Contains('non ancora finito') -and $script:partial.Contains('in corso') -and $script:partial.Contains('File temporanei')) 'report parziale durante il lavoro'
     Run (NewPc @{ Os = '' }) $sz @(); Assert ($script:ran.Count -eq 0) 'sistema non supportato'
     $st = Read-FMState; $st.Scheme = $FMPowerSaver; Save-FMState $st; $script:scheme = $FMBalanced
     Run (NewPc) $sz @('4'); Assert ($script:scheme -eq $FMPowerSaver -and $script:ran.Count -eq 0) 'annulla dal menu'
