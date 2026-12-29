@@ -2,6 +2,7 @@
 # Uso: pwsh -NoProfile -File tools/setup/tests/Allestimento.Tests.ps1 [Windows/Configurazione/FM_Allestimento.fmp]
 param([string]$Package = (Join-Path $PSScriptRoot '..\..\..\Windows\Configurazione\FM_Allestimento.fmp'))
 $ErrorActionPreference = 'Stop'
+if (-not $env:ProgramData) { $env:ProgramData = [IO.Path]::GetTempPath() }
 $pkg = Get-Content -Raw -LiteralPath $Package | ConvertFrom-Json
 $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseInput($pkg.commands[0].command, [ref]$tokens, [ref]$errors)
@@ -66,12 +67,19 @@ function Start-Sleep { param($Seconds) $script:slept += $Seconds }
 function Test-FMHost { return $true }
 function Test-FMInternet { return $script:online }
 function Get-Command { [CmdletBinding()] param([Parameter(Position = 0)]$Name, $CommandType) if ($script:wingetPath) { [pscustomobject]@{ Source = $script:wingetPath } } }
-function Add-AppxPackage { [CmdletBinding()] param([switch]$RegisterByFamilyName, $MainPackage, $Path) if ($Path) { $script:appx += $Path; if ($Path -like '*.msixbundle' -and $script:bundleOk) { $script:wingetPath = 'w.exe' }; return }; $script:registered++; throw 'non registrabile' }
+function Add-AppxPackage { [CmdletBinding()] param([switch]$RegisterByFamilyName, $MainPackage, $Path, $DependencyPath, [switch]$ForceApplicationShutdown) if ($Path) { if ($script:needDeps -and -not $DependencyPath) { throw 'manca VCLibs' }; $script:deps = @($DependencyPath); $script:appx += $Path; if ($Path -like '*.msixbundle' -and $script:bundleOk) { $script:wingetPath = 'w.exe' }; return }; $script:registered++; throw 'non registrabile' }
 function Clear-FMKeys { }
 function Read-FMKey { return (Read-Host 'tasto') }
 function Set-FMAwake { }
 function Clear-FMAwake { }
 function Get-FMMcAfee { $script:mcCalls++; if ($script:mcCalls -gt 1) { return $script:mcAfter } }
+function Get-AppxPackage { [CmdletBinding()] param([switch]$AllUsers) return @($script:store) }
+function Remove-AppxPackage { [CmdletBinding()] param($Package, [switch]$AllUsers) $script:order.Add("tolto $Package"); if (-not $script:stuck) { $script:store = @($script:store | Where-Object { $_.PackageFullName -ne $Package }) } }
+function Get-AppxProvisionedPackage { [CmdletBinding()] param([switch]$Online) return @() }
+function Get-FMAdobePrograms { }
+function Set-FMAdobePolicy { $script:order.Add('blocco Adobe') }
+function Set-FMNoCheckpoint { $script:order.Add('MSI senza ripristino'); return $null }
+function Reset-FMCheckpoint([object]$Old) { $script:order.Add('criterio rimesso') }
 function Save-FMReport([object]$Run) { $script:run = $Run; $script:html = Get-FMReportHtml $Run; $script:reports++; return 'r.html' }
 function Start-Process {
     param($FilePath, $ArgumentList, [switch]$NoNewWindow, [switch]$PassThru)
@@ -85,6 +93,7 @@ function Start-Process {
             ($doc | ConvertTo-Json -Depth 6) | Set-Content -LiteralPath $file -Encoding UTF8
         }
         'install' {
+            $script:order.Add("installo $($ArgumentList[2])")
             $id = $ArgumentList[2]
             if ($script:codes.ContainsKey($id)) { $q = $script:codes[$id]; $code = $q[0]; if ($q.Count -gt 1) { $script:codes[$id] = @($q[1..($q.Count - 1)]) } }
         }
@@ -99,6 +108,7 @@ function Start-Process {
     return $p
 }
 function Reset-World {
+    $script:order = New-Object 'System.Collections.Generic.List[string]'; $script:store = @(); $script:stuck = $false
     $script:out = New-Object 'System.Collections.Generic.List[string]'
     $script:answers = New-Object 'System.Collections.Generic.List[string]'
     $script:calls = New-Object 'System.Collections.Generic.List[string]'
@@ -106,9 +116,9 @@ function Reset-World {
     $script:wingetPath = 'C:\Users\tecnico\AppData\Local\Microsoft\WindowsApps\winget.exe'
     $script:installed = @('Google.Chrome'); $script:codes = @{}; $script:upgradeCode = -1978335189
     $script:FMResults = $null; $script:hang = @(); $script:killed = 0; $script:appx = @(); $script:bundleOk = $false
-    $script:searchCodes = New-Object 'System.Collections.Generic.List[int]'; $script:mcCalls = 0; $script:mcAfter = @(); $script:reports = 0; $script:run = $null; $script:html = ''
+    $script:searchCodes = New-Object 'System.Collections.Generic.List[int]'; $script:mcCalls = 0; $script:mcAfter = @(); $script:reports = 0; $script:needDeps = $false; $script:deps = @(); $script:oldWinget = $false; $script:run = $null; $script:html = ''
 }
-function Get-FMWingetVersionText { param($Winget) 'v1.9.25200' }
+function Get-FMWingetVersionText { param($Winget) if ($script:oldWinget -and $Winget -ne 'w.exe') { return 'v1.2.10691' }; 'v1.9.25200' }
 function Save-FMDownload { param($Url, $Path) $script:downloads += $Url; if ($script:downloadFails) { throw 'rete giu' }; Set-Content -LiteralPath $Path -Value 'msi' }
 function Test-FMSigner { param($Path, $Signer) $script:signers += $Signer; return $script:signatureOk }
 function Invoke-FMMsi { param($Path) $script:msiRuns += $Path; return $script:msiCode }
@@ -224,6 +234,18 @@ $lo = $script:FMResults | Where-Object Name -eq 'LibreOffice'
 Assert ($lo.Outcome -eq 'Errore' -and $lo.Note -match '45 minuti' -and $script:killed -eq 1) 'installazione bloccata: interrotta una volta e avanti'
 Assert ($script:html -match 'McAfee Security Scan Plus' -and @($script:out | Where-Object { $_ -like 'WARN *McAfee*' }).Count -eq 1) 'McAfee comparso: segnalato'
 
+# --- Adobe Express: vietato prima di Acrobat, tolto se compare comunque; Photoshop Express e altre app non si toccano
+Reset-World; $script:answers.Add('1')
+$script:store = @(@('AdobeInc.AdobeExpressPhotos', 'CN=Adobe Inc.'), @('AdobeSystemsIncorporated.AdobePhotoshopExpress', 'CN=Adobe'), @('Altro.ExpressVPN', 'CN=Altro')) | ForEach-Object { [pscustomobject]@{ Name = $_[0]; PackageFullName = "$($_[0])_1"; Publisher = $_[1] } }
+Invoke-FMAllestimento; $o = $script:order
+Assert ($o.IndexOf('blocco Adobe') -ge 0 -and $o.IndexOf('blocco Adobe') -lt $o.IndexOf('installo Adobe.Acrobat.Reader.64-bit')) 'Adobe Express vietato prima di installare Acrobat'
+Assert (@($o -like 'tolto *').Count -eq 1 -and $o.Contains('tolto AdobeInc.AdobeExpressPhotos_1') -and -not $script:run.Adobe.Count) 'Adobe Express tolto, le altre app no'
+Assert ($o[1] -eq 'MSI senza ripristino' -and $o[$o.Count - 1] -eq 'criterio rimesso') 'nessun punto di ripristino degli installer'
+Reset-World; $script:answers.Add('1'); $script:stuck = $true; $script:store = @([pscustomobject]@{ Name = 'AdobeInc.AdobeExpressPhotos'; PackageFullName = 'x'; Publisher = 'Adobe' })
+Invoke-FMAllestimento; Assert ($script:html -match 'da togliere a mano.*AdobeExpressPhotos') 'Adobe Express resistente: segnalato'
+Reset-World; foreach ($a in @('2', 'N', '2', 'I', 'S')) { $script:answers.Add($a) }; $script:store = @([pscustomobject]@{ Name = 'AdobeInc.AdobeExpressPhotos'; PackageFullName = 'x'; Publisher = 'Adobe' })
+Invoke-FMAllestimento; Assert (-not $script:order.Contains('blocco Adobe') -and $script:store.Count -eq 1) 'senza Acrobat: Adobe non si tocca'
+
 # --- Automatico: catalogo guasto riparato
 Reset-World; foreach ($c in -1978335217, -1978335217) { $script:searchCodes.Add($c) }; $script:answers.Add('1')
 Invoke-FMAllestimento
@@ -237,6 +259,18 @@ Assert ($script:downloads -contains $FMAppInstallerUrl -and $script:signers -con
 Reset-World; Reset-Direct; $script:wingetPath = $null; $script:bundleOk = $true; $script:signatureOk = $false; $script:answers.Add('1')
 Invoke-FMAllestimento
 Assert ($script:appx.Count -eq 0 -and $script:run.Status -match 'winget' -and $script:html -match 'Non eseguito') 'App Installer con firma non valida: scartato, nessuna domanda'
+
+# Windows 10 appena installato: mancano i componenti, scaricati e verificati solo quelli del processore giusto
+function Expand-Archive { param($LiteralPath, $DestinationPath) foreach ($a in 'x64', 'arm64') { [void][IO.Directory]::CreateDirectory("$DestinationPath/$a"); [IO.File]::WriteAllText("$DestinationPath/$a/VCLibs_$a.appx", 'x'); [IO.File]::WriteAllText("$DestinationPath/$a/leggimi.txt", 'x') } }
+Reset-World; Reset-Direct; $script:wingetPath = $null; $script:bundleOk = $true; $script:needDeps = $true; $script:answers.Add('1')
+$oldArch = $env:PROCESSOR_ARCHITECTURE; $env:PROCESSOR_ARCHITECTURE = 'AMD64'; Invoke-FMAllestimento; $env:PROCESSOR_ARCHITECTURE = $oldArch
+Assert ($script:run.Status -eq 'finito' -and $script:downloads -contains $FMAppInstallerDeps -and $script:deps.Count -eq 1 -and $script:deps[0] -match 'VCLibs_x64\.appx$') "Windows 10 pulito: componenti aggiunti ($($script:deps -join ','))"
+Assert (@(Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'fm-allestimento-*' -ErrorAction SilentlyContinue).Count -eq 0) 'cartella temporanea rimossa'
+# winget di fabbrica troppo vecchio: aggiornato prima di cominciare; se non riesce si prova comunque con quello che c'e'
+Reset-World; Reset-Direct; $script:oldWinget = $true; $script:bundleOk = $true; $script:answers.Add('1'); Invoke-FMAllestimento
+Assert ($script:downloads -contains $FMAppInstallerUrl -and $script:wingetPath -eq 'w.exe' -and $script:run.Status -eq 'finito') 'winget vecchio aggiornato'
+Reset-World; Reset-Direct; $script:oldWinget = $true; $script:signatureOk = $false; $script:answers.Add('1'); Invoke-FMAllestimento
+Assert ($script:run.Status -eq 'finito' -and $script:appx.Count -eq 0) 'winget vecchio non aggiornabile: si va avanti'
 
 # --- Automatico: offline, aspetta e poi lo scrive nel report
 Reset-World; Reset-Direct; $script:online = $false; $script:answers.Add('1')

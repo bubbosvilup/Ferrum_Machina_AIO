@@ -160,47 +160,49 @@ function New-World {
 function Say([string[]]$A) { foreach ($x in $A) { $script:answers.Enqueue($x) } }
 function Pos([string]$Name) { $all = @(Get-FMCandidates @($db.entries) @($script:world)); $act = @($all | Where-Object { $_.Item.Enabled }); for ($i = 0; $i -lt $act.Count; $i++) { if ($act[$i].Item.Name -eq $Name) { return $i + 1 } }; return 0 }
 
-# 6a. Uscita immediata: nessuna modifica.
-New-World; Say @('q', 'n')
-Start-FMSession
-Assert ($script:changes.Count -eq 0) 'Q: nessuna modifica'
-Assert ($null -eq $script:savedReport) 'Q + n: nessun report'
+function Clear-FMKeys { }
+function Read-FMKey { return (Read-Host 'tasto') }
+# 6a. Uscita immediata: nessuna modifica e nessun report.
+New-World; Say @('q'); Start-FMSession
+Assert ($script:changes.Count -eq 0 -and $null -eq $script:savedReport) 'Q: nessuna modifica'
 
-# 6b. Avanti con la preselezione: spegne solo Spotify, report salvato.
-New-World; Say @('a', 's', 's')
-Start-FMSession
-Assert (($script:changes -join ',') -eq 'Spotify=False') "A: spento solo l'elemento sicuro ($($script:changes -join ','))"
+# 6b. Un tasto solo: spegne solo Spotify e salva il report, senza altre domande. I tasti a caso si ignorano.
+New-World; Say @('x', '', '1'); Start-FMSession
+Assert (($script:changes -join ',') -eq 'Spotify=False' -and $script:answers.Count -eq 0) "1: spento solo l'elemento sicuro ($($script:changes -join ','))"
 Assert ($script:savedReport -match 'Spento\s+Spotify') 'report con la modifica'
 Assert ($script:savedReport -match 'DA LASCIARE' -and $script:savedReport -match 'NON CLASSIFICATI') 'report con i gruppi'
+New-World; $script:world = @($script:world | Where-Object { $_.Name -ne 'Spotify' }); Say @('1'); Start-FMSession
+Assert ($script:changes.Count -eq 0 -and $script:savedReport) 'niente da spegnere: resta il report'
 
-# 6c. Conferma negata: nessuna modifica, poi uscita.
-New-World; Say @('a', 'n', 'q', 'n')
-Start-FMSession
+# 6c. Scelta a mano, conferma negata.
+New-World; Say @('2', 'a', 'n', 'q'); Start-FMSession
 Assert ($script:changes.Count -eq 0) 'conferma negata: nessuna modifica'
 
-# 6d. Elemento da lasciare scelto a mano: serve la seconda conferma.
-New-World; $p = Pos 'OneDrive'; Say @("$p", 'a', 's', 'n', 'q', 'n')
-Start-FMSession
-Assert ($script:changes.Count -eq 0) 'seconda conferma negata: nessuna modifica'
-New-World; $p = Pos 'OneDrive'; Say @("$p", 'a', 's', 's', 'n')
-Start-FMSession
-Assert (($script:changes | Sort-Object) -join ',' -eq 'OneDrive=False,Spotify=False') "seconda conferma: spenti OneDrive e Spotify ($($script:changes -join ','))"
+# 6d. Elemento da lasciare scelto a mano: una sola conferma, con avviso.
+New-World; $p = Pos 'OneDrive'; Say @('2', "$p", 'a', 's'); Start-FMSession
+Assert ((($script:changes | Sort-Object) -join ',') -eq 'OneDrive=False,Spotify=False' -and $script:answers.Count -eq 0) "spenti OneDrive e Spotify ($($script:changes -join ','))"
 
 # 6e. L'antivirus non si seleziona; N deseleziona tutto.
-New-World; $p = Pos 'AvastUI.exe'; Say @("$p", 'n', 'a', 'n')
-Start-FMSession
+New-World; $p = Pos 'AvastUI.exe'; Say @('2', "$p", 'n', 'a'); Start-FMSession
 Assert ($script:changes.Count -eq 0) 'antivirus non selezionabile, N azzera la selezione'
 
 # 6f. R riattiva un elemento spento (Steam), poi uscita.
-New-World; Say @('r', '1', 'q', 's')
-Start-FMSession
+New-World; Say @('2', 'r', '1', 'q'); Start-FMSession
 Assert (($script:changes -join ',') -eq 'Steam=True') "R: Steam riattivato ($($script:changes -join ','))"
 Assert ($script:savedReport -match 'Riattivato\s+Steam') 'report con la riattivazione'
 
 # 6g. Dettagli e scelta non valida non modificano nulla.
-New-World; Say @('d 1', '', '99', 'xyz', 'q', 'n')
-Start-FMSession
+New-World; Say @('2', 'd 1', '', '99', 'xyz', 'q'); Start-FMSession
 Assert ($script:changes.Count -eq 0) 'D e scelte non valide: nessuna modifica'
+
+# 6h. Update Manager al lavoro: non si comincia.
+$env:ProgramData = Join-Path ([IO.Path]::GetTempPath()) ('fmav_' + [guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory("$env:ProgramData/FerrumMachina/UpdateManager"); [IO.File]::WriteAllText((Join-Path $env:ProgramData 'FerrumMachina\UpdateManager\motore.ps1'), 'x')
+function Test-FMHost { return $true }
+$script:task = $true; function Get-ScheduledTask { param($TaskName, $ErrorAction) if (-not $script:task) { throw 'assente' }; return [pscustomobject]@{ State = 'Ready' } }
+New-World; Invoke-FMAvvio; Assert ($script:changes.Count -eq 0 -and $null -eq $script:savedReport) 'aggiornamenti in corso: non parte'
+$script:task = $false; New-World; Say @('1'); Invoke-FMAvvio; Assert ($script:changes.Count -eq 1) 'residuo di un lavoro vecchio: non blocca'
+Remove-Item -LiteralPath $env:ProgramData -Recurse -Force
 
 # 7. Database online (informativo: dipende dalla rete)
 Remove-Item Function:\Get-FMRemoteText

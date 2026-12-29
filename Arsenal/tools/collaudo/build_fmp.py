@@ -11,7 +11,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Collaudo.ps1"
 OUT = ROOT / "Windows" / "Diagnostica" / "FM_Collaudo_Rapido.fmp"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def main():

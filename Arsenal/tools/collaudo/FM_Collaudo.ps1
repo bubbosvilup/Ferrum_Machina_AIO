@@ -1,11 +1,12 @@
-# FM Collaudo rapido 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Collaudo rapido 1.1 - Windows PowerShell 5.1 - Windows 10/11
 # Prova veloce prima della consegna: controlli, processore e memoria sotto sforzo, report. Nessuna domanda e nessuna modifica al PC.
 # Trova i difetti evidenti: non certifica la stabilita' e non sostituisce un test lungo della memoria.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.1.0'
 $FMCpuSeconds = 180
 $FMRamSeconds = 120
 $FMDays = 7
+$FMByHand = 'tastiera, touchpad, schermo, audio, microfono, webcam, porte USB, Wi-Fi e Bluetooth'
 $FMDeviceText = @{ 1 = 'non configurato'; 10 = 'non si avvia'; 14 = 'serve un riavvio'; 18 = 'driver da reinstallare'; 28 = 'driver mancante'; 31 = 'driver non caricato'; 39 = 'driver danneggiato'; 43 = 'segnala un guasto'; 52 = 'firma del driver non valida' }
 
 # Il carico gira in thread propri con una scadenza interna: finisce da solo anche se la finestra viene messa in pausa.
@@ -192,6 +193,29 @@ function Test-FMInternet([object]$Run) {
     return (New-FMItem 'warn' 'Internet' 'Non raggiungibile' 'Controllare cavo, Wi-Fi e driver di rete.')
 }
 
+# Ora e fuso sbagliati, frequenti sui PC nuovi, bloccano siti, posta e aggiornamenti.
+function Get-FMWebDate {
+    $q = [Net.WebRequest]::Create('http://www.msftconnecttest.com/connecttest.txt'); $q.Timeout = 8000
+    $r = $q.GetResponse()
+    try { return [datetime]::ParseExact($r.Headers['Date'], 'r', [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::AssumeUniversal).ToUniversalTime() } finally { $r.Close() }
+}
+function Test-FMClock([object]$Run) {
+    $zone = [TimeZoneInfo]::Local
+    if ($zone.Id -ne 'W. Europe Standard Time') { return (New-FMItem 'warn' 'Data e ora' "Fuso orario non italiano: $($zone.DisplayName)" 'Impostazioni > Data/ora > Fuso orario: scegliere Roma.') }
+    try { $diff = [int][math]::Abs(([datetime]::UtcNow - (Get-FMWebDate)).TotalMinutes) } catch { return (New-FMItem 'ok' 'Data e ora' 'Fuso italiano; ora non confrontata con Internet') }
+    if ($diff -ge 3) { return (New-FMItem 'warn' 'Data e ora' "Orologio sbagliato di $diff minuti" 'Impostazioni > Data/ora > Sincronizza ora. Se si ripete, controllare la batteria della scheda madre.') }
+    return (New-FMItem 'ok' 'Data e ora' 'Corrette')
+}
+
+# Windows 11 cifra il disco da solo con l'account Microsoft: senza la chiave di ripristino i dati si possono perdere.
+function Test-FMEncryption([object]$Run) {
+    $v = @()
+    try { $v = @(Get-FMCim 'Win32_EncryptableVolume' 'root/cimv2/Security/MicrosoftVolumeEncryption' "DriveLetter='$env:SystemDrive'") } catch { $null = $_ }
+    if ($v.Count -and [int]$v[0].ProtectionStatus -eq 1) { return (New-FMItem 'ok' 'Cifratura del disco (BitLocker)' 'Attiva' 'Prima di consegnare verificare che il cliente abbia la chiave di ripristino: account.microsoft.com/devices/recoverykey') }
+    if ($v.Count -and @(1, 2) -contains [int]$v[0].ConversionStatus) { return (New-FMItem 'ok' 'Cifratura del disco (BitLocker)' 'Pronta ma non attiva: si attiva quando il cliente accede con un account Microsoft') }
+    return (New-FMItem 'ok' 'Cifratura del disco (BitLocker)' 'Non attiva')
+}
+
 function Test-FMActivation([object]$Run) {
     $lic = @(Get-FMCim 'SoftwareLicensingProduct' 'root/cimv2' "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND PartialProductKey IS NOT NULL")
     if (@($lic | Where-Object { [int]$_.LicenseStatus -eq 1 }).Count) { return (New-FMItem 'ok' 'Attivazione di Windows' 'Attivato') }
@@ -343,9 +367,12 @@ function Get-FMReportHtml([object]$Run) {
     & $add ('</style></head><body><main><h1>Collaudo rapido del PC</h1><p class="sub">' + (& $e "$($Run.Computer) - $($Run.Model)") + '<br>' + (& $e $Run.Started.ToString('dd/MM/yyyy HH:mm')) + '</p>')
     & $add ('<p class="b ' + $v.Css + '">' + (& $e $v.Text) + '</p><table><tr><th>Controllo</th><th>Esito</th><th>Dettagli</th></tr>')
     foreach ($i in $Run.Items) {
-        & $add ('<tr><td>' + (& $e $i.Title) + '</td><td class="b n ' + $css[$i.Status] + '">' + $label[$i.Status] + '</td><td>' + (& $e $i.Value) + $(if ($i.Advice) { '<div class="a">' + (& $e $i.Advice) + '</div>' }) + '</td></tr>')
+        & $add ('<tr><td>' + (& $e $i.Title) + '</td><td class="b n ' + $css[$i.Status] + '">' + $label[$i.Status] + '</td><td>' + (& $e $i.Value) + $(if ($i.Advice -and $i.Status -ne 'ok') { '<div class="a">' + (& $e $i.Advice) + '</div>' }) + '</td></tr>')
     }
-    & $add ('</table><footer>Prova veloce: trova i difetti evidenti, non garantisce la stabilità nel tempo.<br>Ferrum Machina, Collaudo rapido ' + $FMVersion + '</footer></main></body></html>')
+    & $add '</table>'
+    $tips = @($Run.Items | Where-Object { $_.Status -eq 'ok' -and $_.Advice })
+    if ($tips.Count) { & $add '<h2>Consigli</h2><ul>'; foreach ($i in $tips) { & $add ('<li>' + (& $e "$($i.Title): $($i.Advice)") + '</li>') }; & $add '</ul>' }
+    & $add ('<p class="sub">Da provare a mano: ' + $FMByHand + '.</p><footer>Prova veloce: trova i difetti evidenti, non garantisce la stabilità nel tempo.<br>Ferrum Machina, Collaudo rapido ' + $FMVersion + '</footer></main></body></html>')
     return $sb.ToString()
 }
 
@@ -387,7 +414,9 @@ function Start-FMSession {
         , @('dischi', 'Test-FMDisk')
         , @('dispositivi e driver', 'Test-FMDevices')
         , @('Internet', 'Test-FMInternet')
+        , @('data e ora', 'Test-FMClock')
         , @('attivazione di Windows', 'Test-FMActivation')
+        , @('cifratura del disco', 'Test-FMEncryption')
         , @('antivirus', 'Test-FMAntivirus')
         , @('errori recenti', 'Test-FMHistory')
         , @('processore sotto sforzo', 'Test-FMCpu')
@@ -419,6 +448,7 @@ function Start-FMSession {
     $v = Get-FMVerdict $run
     Write-Host "`n========== $($v.Text) ==========" -ForegroundColor $v.Color
     foreach ($i in @($run.Items | Where-Object { $_.Advice })) { Write-Host "  - $($i.Title): $($i.Advice)" }
+    Write-Host "`nDa provare a mano, lo script non puo': $FMByHand."
     $file = Save-FMReport $run
     if ($file) { Write-Host "`nReport sul Desktop: $file" -ForegroundColor Green }
 }
@@ -435,8 +465,15 @@ function Test-FMHost {
     return $true
 }
 
+# Update Manager riavvia il PC da solo: finche' lavora non si comincia altro.
+function Test-FMUpdating {
+    if (-not (Test-Path -LiteralPath (Join-Path $env:ProgramData 'FerrumMachina\UpdateManager\motore.ps1'))) { return $false }
+    try { return [bool](Get-ScheduledTask -TaskName 'FerrumMachina Update Manager' -ErrorAction Stop) } catch { return $false }
+}
+
 function Invoke-FMCollaudo {
     if (-not (Test-FMHost)) { return }
+    if (Test-FMUpdating) { Write-Warning 'Update Manager sta ancora lavorando e puo'' riavviare il PC: aspettare che finisca, poi rilanciare. Per vedere a che punto e'', aprire Update Manager.'; return }
     # Senza il modulo di carico (per esempio bloccato dai criteri del PC) restano i controlli veloci.
     if (-not ('FMCollaudo.Load' -as [type])) { try { Add-Type -TypeDefinition $FMSource } catch { Write-Warning "Prove sotto sforzo non disponibili: $($_.Exception.Message)" } }
     Start-FMSession

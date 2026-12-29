@@ -51,8 +51,9 @@ function Test-Path { param($LiteralPath, $PathType) if ($script:present.Contains
 function New-ItemProperty { $script:log.Add('New-ItemProperty') }
 function Set-ItemProperty { $script:log.Add('Set-ItemProperty') }
 function Remove-ItemProperty { $script:log.Add('Remove-ItemProperty') }
-$script:noRestore = $false
-function Checkpoint-Computer { $script:log.Add('Checkpoint-Computer'); if ($script:noRestore) { throw 'disattivato' } }
+function Checkpoint-Computer { $script:log.Add('Checkpoint-Computer') }
+function Set-FMNoCheckpoint { $script:log.Add('MSI senza ripristino'); return 7 }
+function Reset-FMCheckpoint([object]$Old) { $script:log.Add("criterio rimesso $Old") }
 function Start-Sleep { }
 function Test-FMExePath { return $null }
 function Clear-FMKeys { }
@@ -137,24 +138,37 @@ function Get-Log { return (($script:log | Where-Object { $_ -notlike 'H: *' }) -
 New-World; $script:kinds = @{ 'WildTangent' = 'NSIS' }
 $script:answers.Enqueue('1'); Start-FMSession; $L = Get-Log
 Assert (@($script:log -match '^Q: ').Count -eq 1) 'automatico: una sola domanda'
-Assert ($L.IndexOf('Checkpoint-Computer') -ge 0 -and $L.IndexOf('Checkpoint-Computer') -lt $L.IndexOf('Remove-Appx')) 'punto di ripristino prima delle rimozioni'
+Assert ($L -notmatch 'Checkpoint-Computer') 'automatico: mai il punto di ripristino'
+Assert ($L.IndexOf('MSI senza ripristino') -ge 0 -and $L.IndexOf('MSI senza ripristino') -lt $L.IndexOf('MCPR') -and $L.IndexOf('criterio rimesso 7') -gt $L.LastIndexOf('Start-Process')) 'nemmeno quelli di Windows Installer; criterio rimesso alla fine'
 Assert ($L -match 'Remove-AppxPackage king.com' -and $L -match 'Remove-AppxPackage Microsoft.BingNews') 'PC nuovo: app consigliate tolte, anche con avvertenza'
 Assert ($L -match 'msiexec.exe \| /x \{11111111-2222-3333-4444-555555555555\} /qn /norestart') 'MSI senza finestre'
 Assert ($L -match 'WildTangent Games\\App\\Uninstall.exe \| /S') 'NSIS silenzioso'
 Assert ($L -notmatch 'mcuihost|WebExperience|WindowsStore') 'finestra McAfee, Widget e Store non toccati'
-Assert (@($script:log -match '^MCPR').Count -eq 1 -and $L.IndexOf('MCPR') -gt $L.IndexOf('Checkpoint') -and $L.IndexOf('MCPR') -lt $L.IndexOf('Remove-Appx')) 'McAfee per primo, dopo il punto di ripristino'
+Assert (@($script:log -match '^MCPR').Count -eq 1 -and $L.IndexOf('MCPR') -lt $L.IndexOf('Remove-Appx')) 'McAfee per primo'
 Assert ($script:run.Reboot -and $script:html -match 'Microsoft Defender attivo') 'dopo McAfee: riavvio e controllo Defender'
-Assert ($script:run.Status -eq 'finito' -and $script:run.Restore -and @($script:run.Results | Where-Object Outcome -ne 'Rimosso').Count -eq 0) 'PC nuovo: tutto rimosso'
+Assert ($script:run.Status -eq 'finito' -and @($script:run.Results | Where-Object Outcome -ne 'Rimosso').Count -eq 0) 'PC nuovo: tutto rimosso'
 Assert ($script:html -match 'Widget' -and $script:html -match 'Lasciati: da valutare' -and $script:html -notmatch 'Da togliere a mano') 'report: Widget tra i lasciati'
 Assert (@($script:log -match '^Report').Count -eq $script:run.Results.Count + 1) 'report aggiornato dopo ogni rimozione'
 
-# --- Scenario 6: automatico, PC del cliente -> voci con avvertenza lasciate, anche senza punto di ripristino
-New-World; $script:noRestore = $true
-$script:answers.Enqueue('2'); Start-FMSession 3>$null; $L = Get-Log; $script:noRestore = $false
+# --- Scenario 6: automatico, PC del cliente -> voci con avvertenza lasciate
+New-World
+$script:answers.Enqueue('2'); Start-FMSession 3>$null; $L = Get-Log
 Assert (@($script:log -match '^Q: ').Count -eq 1) 'cliente: una sola domanda'
 Assert ($L -match 'Remove-AppxPackage Microsoft.BingNews' -and $L -match 'WebAdvisor') 'cliente: voci sicure tolte'
 Assert ($L -match 'king.com' -and $L -match 'WildTangent' -and $L -match 'MCPR') 'cliente: tolti anche giochi e McAfee'
-Assert (-not $script:run.Restore -and $script:html -match 'Non creato' -and $script:html -match 'widget e il meteo') 'report cliente: ripristino e motivi'
+Assert ($L -notmatch 'Checkpoint-Computer' -and $script:html -notmatch 'ipristino' -and $script:html -match 'widget e il meteo') 'cliente: nessun ripristino, report con i motivi'
+
+# --- Scenario 6b: PC senza bloatware -> una domanda, e il report resta comunque
+function Disable-FMAds { $script:log.Add('PUBBLICITA'); return $true }
+foreach ($k in 's', 'n') {
+    New-World; $script:desktop = @(); $script:appxInstalled.Clear(); $script:appxProv.Clear(); $script:html = ''
+    $script:answers.Enqueue($k); Start-FMSession; $L = Get-Log
+    Assert (@($script:log -match '^Q: ').Count -eq 1 -and $script:html -match 'Completato' -and ($L -match 'PUBBLICITA') -eq ($k -eq 's') -and ($script:html -match 'app automatiche') -eq ($k -eq 's')) "PC pulito, risposta $k"
+}
+# --- Scenario 6c: scelta a mano -> anche qui un report
+New-World; $script:html = ''; foreach ($a in @('3', 'P', 'A', 's', 'n', '')) { $script:answers.Enqueue($a) }
+Start-FMSession; $script:answers.Clear()
+Assert ($script:html -match 'Scelto dal tecnico' -and $script:run.Status -eq 'finito' -and -not $script:run.Ads) 'scelta a mano: report salvato'
 
 # --- Scenario 7: disinstallatore che vuole la finestra, bloccato o con firma non valida -> segnalato, mai avviato o chiuso
 New-World; $script:kinds = @{}

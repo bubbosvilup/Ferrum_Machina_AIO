@@ -26,25 +26,25 @@ function With([string]$Engine, [scriptblock]$Do) { $defs = Get-Defs (Get-Content
 # --- Report veri dei moduli
 $updOk = With 'update/FM_Update_Manager.ps1' {
     . Set-FMConstants
-    function Get-FMSummary { return [pscustomobject]@{ Ok = @([pscustomobject]@{ title = 'KB1 & <b>'; kind = 'windows' }); Ko = @(); Manual = @(); Optional = @() } }
+    function Get-FMSummary { return [pscustomobject]@{ Ok = @([pscustomobject]@{ title = 'KB1 & <b>'; kind = 'windows' }); Ko = @(); Manual = @() } }
     Get-FMReportHtml ([pscustomobject]@{ computer = 'PC1'; model = 'HP'; windows = 'Windows 11'; started = '2026-12-29 10:00:00'; finished = '2026-12-29 11:00:00'; status = 'finito'; reason = ''; build_before = '26100.1'; build_after = '26200.2'; reboots = 2; no_driver = @() })
 }
 $updBad = With 'update/FM_Update_Manager.ps1' {
     . Set-FMConstants
     function Get-FMItemReason { return 'errore di rete' }
-    function Get-FMSummary { return [pscustomobject]@{ Ok = @(); Ko = @([pscustomobject]@{ title = 'KB9'; kind = 'windows' }); Manual = @([pscustomobject]@{ title = 'BIOS HP'; why = @($FMSkip.Keys)[0] }); Optional = @() } }
+    function Get-FMSummary { return [pscustomobject]@{ Ok = @(); Ko = @([pscustomobject]@{ title = 'KB9'; kind = 'windows' }); Manual = @([pscustomobject]@{ title = 'BIOS HP'; why = @($FMSkip.Keys)[0] }) } }
     Get-FMReportHtml ([pscustomobject]@{ computer = 'PC1'; model = 'HP'; windows = 'Windows 11'; started = '2026-12-29 10:00:00'; finished = '2026-12-29 11:00:00'; status = 'finito'; reason = ''; build_before = '1'; build_after = '2'; reboots = 0; no_driver = @('Lettore impronte') })
 }
 $debText = {
     param($Status, $Ko)
     $r = @([pscustomobject]@{ Name = 'Candy Crush'; Kind = 'AppX'; Outcome = 'Rimosso'; Note = '' }); if ($Ko) { $r += [pscustomobject]@{ Name = 'McAfee LiveSafe'; Kind = 'Desktop'; Outcome = 'Ancora presente'; Note = 'serve il codice' } }
-    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Model = 'HP'; Os = '11'; Started = (Get-Date); Status = $Status; Results = $r; Planned = 2; Mode = @($FMModes.Keys)[0]; Restore = $true; Reboot = $false; Defender = ''; Left = @(); Unknown = @(); Database = '0.7.0' })
+    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Model = 'HP'; Os = '11'; Started = (Get-Date); Status = $Status; Results = $r; Planned = 2; Mode = @($FMModes.Keys)[0]; Reboot = $false; Defender = ''; Left = @(); Unknown = @(); Database = '0.7.0' })
 }
 $debOk = With 'debloat/FM_Debloat_Modern.ps1' ([scriptblock]::Create("& { $debText } 'finito' `$false"))
 $debKo = With 'debloat/FM_Debloat_Modern.ps1' ([scriptblock]::Create("& { $debText } 'finito' `$true"))
 $debCut = With 'debloat/FM_Debloat_Modern.ps1' ([scriptblock]::Create("& { $debText } 'incorso' `$false"))
 $setText = { param($Bad) $r = @([pscustomobject]@{ Name = '7-Zip'; Outcome = 'Installato'; Note = ''; Reboot = $false }); if ($Bad) { $r += [pscustomobject]@{ Name = 'VLC'; Outcome = 'Errore'; Note = 'codice 5'; Reboot = $false } }
-    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Started = (Get-Date); Status = 'finito'; Results = $r; Planned = 2; McAfee = $(if ($Bad) { @('McAfee WebAdvisor') } else { @() }) }) }
+    Get-FMReportHtml ([pscustomobject]@{ Computer = 'PC1'; Started = (Get-Date); Status = 'finito'; Results = $r; Planned = 2; McAfee = $(if ($Bad) { @('McAfee WebAdvisor') } else { @() }); Adobe = @() }) }
 $setOk = With 'setup/FM_Allestimento.ps1' ([scriptblock]::Create("& { $setText } `$false"))
 $setKo = With 'setup/FM_Allestimento.ps1' ([scriptblock]::Create("& { $setText } `$true"))
 $tagText = { param($Done, $Bad) $r = @([pscustomobject]@{ Title = 'File temporanei'; Status = 'ok'; Note = 'Eliminati 5 file' }); if ($Bad) { $r += [pscustomobject]@{ Title = 'Ripara i file di sistema (SFC)'; Status = 'warn'; Note = 'Saltato, serve prima un riavvio' } }
@@ -105,10 +105,10 @@ foreach ($t in "'Memoria RAM'", "'Antivirus'", "'Scheda video'", '"Volume {0}', 
 # 2. Ricerca
 Put $desk "FM_Debloat_PC_1_$(Stamp 200).html" $debKo; Put $desk "FM_Debloat_PC_1_$(Stamp 100).html" $debOk
 Put $desk "FM_Aggiornamenti_PC1_$(Stamp 300).html" $updOk; Put $desk "FM_Allestimento_PC1_$(Stamp 60).html" $setOk
-Put $desk "FM_Collaudo_PC1_$(Stamp 30).html" $colOk
+Put $desk "FM_Collaudo_PC1_$(Stamp 30).html" $colOk; Put $desk "FM_Avvio_PC1_$(Stamp 40).txt" ($avv -replace '(?m)^Non riuscito.*\r?\n', '')
 Put $desk "FM_Tagliando_PC1_$(Stamp 14400).html" $tagKo; Put $desk 'FM_Foto_20261229_101010.html' 'x'; Put $desk 'FM_Debloat_PC1_99999999_999999.html' 'x'; Put $desk 'vacanze.html' 'x'
 $f = @(Find-FMReports @($desk, $user) $now)
-Assert ($f.Count -eq 5) "trovati solo report validi e recenti: $($f.Count)"
+Assert ($f.Count -eq 6) "trovati solo report validi e recenti: $($f.Count)"
 $pc = O @{ Computer = 'PC-<X>'; Model = 'HP & C'; Windows = 'Windows 11'; Boot = $now.AddMinutes(-50) }
 
 # 3. Verdetti
@@ -117,7 +117,7 @@ Assert ($r.Css -eq 'ok' -and $r.Verdict -match '^PRONTO' -and $r.Flow -eq 'Prepa
 Assert (@($r.Modules | Where-Object Key -eq 'Debloat')[0].Old.Count -eq 1) 'esecuzione precedente nel dettaglio, senza pesare sul verdetto'
 $html = Get-FMReportHtml $r
 Assert ($html.Contains('PC-&lt;X&gt;') -and $html.Contains('KB1 &amp; &lt;b&gt;') -and $html.Contains('Esecuzione precedente')) 'foglio protetto'
-Assert ((@($r.Modules | ForEach-Object Key) -join ',') -eq 'Aggiornamenti,Debloat,Allestimento,Collaudo') 'ordine dei lavori'
+Assert ((@($r.Modules | ForEach-Object Key) -join ',') -eq 'Aggiornamenti,Debloat,Allestimento,Avvio,Collaudo') 'ordine dei lavori'
 $script:pending = $true; $x = New-FMFinal $f $pc $now; Assert ($x.Css -eq 'warn' -and $x.Verdict -match 'resta una cosa') 'riavvio in sospeso'; $script:pending = $false
 $fr = @(Find-FMReports @($desk) $now); Put $desk "FM_Debloat_PC_1_$(Stamp 100).html" $debOk.Replace('Non richiesto', 'Necessario')
 Assert ((New-FMFinal $fr $pc $now).Css -eq 'ok') 'riavvio chiesto e gia'' fatto'
@@ -125,10 +125,10 @@ $pc.Boot = $now.AddMinutes(-500); Assert (@((New-FMFinal $fr $pc $now).Todo | Wh
 $pc.Boot = $now.AddMinutes(-50); Put $desk "FM_Debloat_PC_1_$(Stamp 100).html" $debOk
 $script:updating = $true; Assert ((New-FMFinal $f $pc $now).Css -eq 'fail') 'aggiornamenti ancora in corso'; $script:updating = $false
 $x = New-FMFinal @($f | Where-Object { $_.Key -ne 'Aggiornamenti' -and $_.Key -ne 'Debloat' }) $pc $now
-Assert ($x.Todo.Count -eq 1 -and $x.Todo[0].Where -eq 'Aggiornamenti di Windows' -and $x.Notes.Count -eq 1) 'passo saltato segnalato, debloat solo annotato'
+Assert ((@($x.Todo | ForEach-Object Where) -join ',') -eq 'Aggiornamenti di Windows,Programmi superflui' -and $x.Notes.Count -eq 0) 'passi saltati segnalati'
 Put $user "FM_Tagliando_PC1_$(Stamp 10).html" $tagOk; Put $user "FM_Radiografia_PC1_$(Stamp 400).json" $rad; Put $user "FM_Radiografia_PC1_$(Stamp 400).html" '<html>'; Put $user "FM_Avvio_PC1_$(Stamp 350).txt" $avv
 $g = @(Find-FMReports @($user) $now); $x = New-FMFinal $g $pc $now
-Assert ($x.Flow -eq 'Tagliando PC' -and $x.Css -eq 'fail' -and $x.Advice.Count -eq 2 -and $x.Todo.Count -eq 5) "tagliando: $(@($x.Todo | ForEach-Object Text) -join ' | ')"
+Assert ($x.Flow -eq 'Tagliando PC' -and $x.Css -eq 'fail' -and $x.Advice.Count -eq 2 -and $x.Todo.Count -eq 6) "tagliando: $(@($x.Todo | ForEach-Object Text) -join ' | ')"
 Put $user "FM_Collaudo_PC1_$(Stamp 5).html" 'troncato'; $x = New-FMFinal @(Find-FMReports @($user) $now) $pc $now
 Assert (@($x.Todo | Where-Object { $_.Text -match 'non leggibile' }).Count -eq 1) 'report rovinato segnalato, gli altri restano'
 [IO.File]::Delete((Join-Path $user "FM_Collaudo_PC1_$(Stamp 5).html"))
@@ -148,8 +148,8 @@ function Save-FMReport([object]$R) { $script:last = $R; if ($script:full) { thro
 $script:full = $true; $err = ''; try { Start-FMSession } catch { $err = [string]$_ }
 Assert ($err -match 'disco pieno' -and @(Get-ChildItem $desk -Filter 'FM_Debloat_PC_1*').Count -eq 2) 'foglio non salvato: i report singoli restano al loro posto'
 $script:full = $false; Start-FMSession; $n1 = $script:last.Modules.Count
-Assert ($script:opened -and @(Get-ChildItem (Get-FMArchive)).Count -eq 9) "report spostati nell'archivio: $(@(Get-ChildItem (Get-FMArchive)).Count)"
-Assert ((@(Get-ChildItem $desk).Name -notmatch '^FM_(Debloat_PC_|Aggior|Alle|Colla)').Count -eq 5 -and @(Get-ChildItem $user).Count -eq 0) "sul Desktop restano il foglio e i file non riuniti: $(@(Get-ChildItem $desk).Name -join ', ')"
+Assert ($script:opened -and @(Get-ChildItem (Get-FMArchive)).Count -eq 10) "report spostati nell'archivio: $(@(Get-ChildItem (Get-FMArchive)).Count)"
+Assert ((@(Get-ChildItem $desk).Name -notmatch '^FM_(Debloat_PC_|Aggior|Alle|Colla|Avvio)').Count -eq 5 -and @(Get-ChildItem $user).Count -eq 0) "sul Desktop restano il foglio e i file non riuniti: $(@(Get-ChildItem $desk).Name -join ', ')"
 if ($Keep) { Get-ChildItem $desk -Filter 'FM_Report_*' | Copy-Item -Destination (Join-Path $Keep 'r1.html') }
 Start-FMSession; Assert ($script:last.Modules.Count -eq $n1) 'rilancio: ritrova tutto nell''archivio'
 Remove-Item (Get-FMArchive) -Recurse; $script:screen = ''; $script:opened = ''; Start-FMSession

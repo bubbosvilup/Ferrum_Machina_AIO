@@ -7,7 +7,7 @@ Installa i programmi di base sui PC nuovi tramite **winget** (Gestione pacchetti
 | File | Contenuto |
 | --- | --- |
 | `Windows/Configurazione/FM_Allestimento.fmp` | Comando `fm-win-setup-apps` |
-| `Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp` | Procedura `std-win-new-pc-setup`: Update Manager, Debloat Modern, Controllo avvio, Allestimento, Collaudo rapido, Report finale. Autosufficiente: include tutti i comandi |
+| `Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp` | Procedura `std-win-new-pc-setup`: Update Manager, Debloat Modern, Allestimento, Controllo avvio, Collaudo rapido, Report finale. Autosufficiente: include tutti i comandi |
 
 Per la catena completa basta importare `FM_Preparazione_PC_Nuovo.fmp`. Ogni passo va avviato dal tecnico.
 
@@ -26,12 +26,15 @@ Lanciare da FM come amministratore. La domanda arriva subito, a tasto singolo:
 **In automatico (1):**
 
 - aspetta la connessione fino a 10 minuti;
-- se winget manca, registra App Installer o lo scarica da Microsoft controllando la firma;
+- se winget manca, registra App Installer o lo scarica da Microsoft controllando la firma. Su Windows 10 appena installato aggiunge i componenti mancanti (circa 100 MB);
+- se winget è più vecchio della 1.6, come spesso sui PC di fabbrica, lo aggiorna;
 - se il catalogo di winget è guasto (`0x8A15000F`, tipico dei PC appena accesi), lo ripara;
 - interrompe un'installazione ferma da 45 minuti e passa alla successiva;
 - alla fine riprova una volta i programmi non riusciti;
 - salva sul Desktop pubblico `FM_Allestimento_<PC>_<data>.html`, riscritto dopo ogni programma. `FM_Chiudi.cmd` lo copia sulla chiavetta;
-- confronta i prodotti McAfee installati prima e dopo: se ne compare uno, lo segnala. Acrobat usa l'installer offline di Adobe, senza le offerte di quello web.
+- confronta i prodotti McAfee installati prima e dopo: se ne compare uno, lo segnala. Acrobat usa l'installer offline di Adobe, senza le offerte di quello web;
+- Adobe Express Photos arriva con Acrobat: prima di installarlo imposta il criterio di Adobe `bDisableHarmonyInstallationFeature`, che resta attivo, e alla fine toglie Adobe Express se c'è. Se resiste, lo segnala;
+- evita i punti di ripristino che Windows Installer crea a ogni programma, poi rimette l'impostazione com'era.
 
 **Scelta manuale (2):** numeri o intervalli (`1,4,7-9`), `B` dotazione standard, `N` nessuno, `A` aggiorna anche i programmi presenti, `I` installa, `Q` esce. Opzionali: Firefox, Brave, Thunderbird, PDF24, Notepad++, Paint.NET, IrfanView, TeamViewer, Zoom, Teams, WhatsApp, Telegram, .NET 8, Java 8, Steam, Epic Games, Google Drive, iTunes, Malwarebytes.
 

@@ -22,7 +22,7 @@ PACKAGES = [
         "engine": "FM_Sicurezza_Pre_Intervento.ps1",
         "out": ROOT / "Windows" / "OperazioniCritiche" / "FM_Sicurezza_Pre_Intervento.fmp",
         "name": "FM Sicurezza pre-intervento",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "command": {
             "id": "fm-win-pre-intervention-security",
             "title": "Sicurezza pre-intervento - BitLocker e Secure Boot",
@@ -57,7 +57,7 @@ PACKAGES = [
         "engine": "FM_Salvataggio_Dati.ps1",
         "out": ROOT / "Windows" / "Configurazione" / "FM_Salvataggio_Dati.fmp",
         "name": "FM Salvataggio dati",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "command": {
             "id": "fm-win-user-data-backup",
             "title": "Salvataggio dati cliente - driver, cartelle, browser, posta",

@@ -1,4 +1,4 @@
-# FM Update Manager 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Update Manager 1.2 - Windows PowerShell 5.1 - Windows 10/11
 # Porta Windows Update fino in fondo da solo: cerca, scarica, installa, riavvia e ricomincia finche' non resta nulla.
 # Il lavoro lo fa un'attivita' pianificata temporanea (SYSTEM): questa finestra mostra solo l'avanzamento e si puo' chiudere.
 param([switch]$Lavora, [switch]$Mostra)
@@ -7,30 +7,29 @@ $FMSelf = $PSCommandPath
 
 # Costanti in una funzione: cosi' il motore si puo' ricostruire anche quando il comando viene incollato nella console.
 function Set-FMConstants {
-    $FMVersion = '1.0.2'
+    $FMVersion = '1.2.0'
     $FMTaskWork = 'FerrumMachina Update Manager'
     $FMTaskShow = 'FerrumMachina Update Manager - Avanzamento'
     $FMMutex = 'Global\FerrumMachinaUpdateManager'
     $FMDate = 'yyyy-MM-dd HH:mm:ss'
     # Limiti contro i giri infiniti.
-    $FMMaxRounds = 15
-    $FMMaxReboots = 10
-    $FMMaxStarts = 25
+    $FMMaxRounds = 40
+    $FMMaxReboots = 15
+    $FMMaxStarts = 40
     $FMMaxIdleReboots = 2
-    $FMMaxAttempts = 2
+    $FMMaxAttempts = 3
     $FMMaxHours = 24
     $FMNetMinutes = 60
+    # Finito solo dopo piu' ricerche vuote di fila, distanziate: Windows propone gli aggiornamenti a ondate.
+    $FMQuietRounds = 3
+    $FMQuietMinutes = 5
     $FMMinFree = 5GB
     $FMActive = @('avvio', 'lavoro', 'riavvio')
 
     # Motivi per cui un aggiornamento viene segnalato e non installato.
     $FMSkip = @{
-        versione = 'Nuova versione di Windows: farla a mano, da Impostazioni'
-        firmware = 'BIOS o firmware: farlo a mano, con alimentatore e chiave BitLocker a portata'
+        windows11 = 'Passaggio da Windows 10 a Windows 11: da decidere e fare a mano'
         risposte = 'Chiede risposte a schermo: installarlo da Impostazioni'
-        facoltativo = 'Facoltativo o anteprima: non necessario'
-        drvfacolt = 'Driver facoltativo: il dispositivo ne ha già uno'
-        drvsolo = 'Driver disponibile: solo segnalato'
     }
     $FMSession = $null
 }
@@ -102,6 +101,7 @@ function Get-FMCodeText([string]$Hex) {
         '^0x800F0922$' { return 'installazione annullata da Windows: spesso manca spazio nella partizione di avvio' }
         '^0x80240020$' { return 'richiede un utente davanti al PC' }
         '^0x8024200B$' { return 'il programma di installazione non è riuscito (spesso un driver)' }
+        '^0x80310000$' { return 'BitLocker non si sospende: BIOS non toccato per sicurezza' }
         '^0x80070005$' { return 'accesso negato: possibile blocco dell''antivirus' }
         default { return 'errore di Windows Update' }
     }
@@ -184,7 +184,7 @@ function New-FMState([int]$Mode, [object]$Pc) {
         format = 'fm-update-manager'; schema = 1; version = $FMVersion; run = [guid]::NewGuid().ToString('N'); engine = ''; status = 'avvio'; mode = $Mode
         computer = [string]$Pc.Computer; model = [string]$Pc.Model; windows = [string]$Pc.Caption; build_before = [string]$Pc.Build; build_after = ''
         lcid = [int]$Pc.Lcid; started = $now; updated = $now; finished = ''; boot = ''; phase = 'Preparazione'; detail = ''; current = 0; total = 0
-        rounds = 0; reboots = 0; idle_reboots = 0; starts = 0; errors = 0; reason = ''; report = ''
+        rounds = 0; quiet = 0; dirty = $false; reboots = 0; idle_reboots = 0; starts = 0; errors = 0; reason = ''; report = ''
         items = @(); left = @(); no_driver = @()
     }
 }
@@ -199,7 +199,7 @@ function Read-FMStateFile([string]$File) {
         if (@('avvio', 'lavoro', 'riavvio', 'finito', 'fermato') -cnotcontains [string]$j.status -or @(1, 2) -notcontains [int]$j.mode) { return $null }
         if ($null -eq (ConvertFrom-FMStamp ([string]$j.started))) { return $null }
         # Struttura completa: un file parziale non deve far saltare i limiti.
-        foreach ($n in @('rounds', 'reboots', 'idle_reboots', 'starts', 'errors')) { if ($null -eq $j.$n -or [int]$j.$n -lt 0) { return $null } }
+        foreach ($n in @('rounds', 'quiet', 'reboots', 'idle_reboots', 'starts', 'errors')) { if ($null -eq $j.$n -or [int]$j.$n -lt 0) { return $null } }
         foreach ($n in @('items', 'left', 'no_driver')) { $j.$n = @($j.$n | Where-Object { $_ }) }
         return $j
     } catch { return $null }
@@ -284,19 +284,65 @@ function ConvertTo-FMUpdate([object]$U) {
     elseif ($cats -contains '3689bdc8-b205-4af4-8d4a-a63924c5e9d5') { $kind = 'versione' }
     elseif ($cats -contains 'e0789628-ce08-4437-be74-2495b842f43b') { $kind = 'definizioni' }
     if ($kind -eq 'driver' -and [string]$U.Title -match '\b(firmware|bios|uefi)\b') { $kind = 'firmware' }
-    $ask = $false
+    $ask = $false; $pending = $false
+    try { $pending = [bool]$U.RebootRequired } catch { $null = $_ }
     try { $ask = [bool]$U.InstallationBehavior.CanRequestUserInput } catch { $null = $_ }
     return [pscustomobject]@{
         Key = "$($U.Identity.UpdateID):$($U.Identity.RevisionNumber)"; Title = [string]$U.Title; Kb = (@($U.KBArticleIDs | ForEach-Object { "KB$_" }) -join ', ')
-        Size = [double]$U.MaxDownloadSize; Kind = $kind; Optional = [bool]$U.BrowseOnly; Input = $ask; HardwareId = [string]$U.DriverHardwareID; Raw = $U
+        Size = [double]$U.MaxDownloadSize; Kind = $kind; Pending = $pending; Input = $ask; Raw = $U
     }
 }
 
-function Find-FMUpdates([object]$State) {
-    $s = (Get-FMSession $State.lcid).CreateUpdateSearcher()
-    $r = $s.Search('IsInstalled=0 and IsHidden=0')
+function Search-FMUpdates([object]$State, [string]$Criteria) {
+    $r = (Get-FMSession $State.lcid).CreateUpdateSearcher().Search($Criteria)
     if ([int]$r.ResultCode -gt 3) { throw 'ricerca non riuscita' }
     return @($r.Updates | ForEach-Object { ConvertTo-FMUpdate $_ })
+}
+
+# Senza DeploymentAction Windows restituisce solo gli aggiornamenti con azione "Installation":
+# i facoltativi vanno chiesti a parte. Se il PC non accetta il secondo criterio resta valida la prima ricerca.
+function Find-FMUpdates([object]$State) {
+    $all = @(Search-FMUpdates $State 'IsInstalled=0 and IsHidden=0'); $script:FMOptionalKo = $false
+    try { $more = @(Search-FMUpdates $State "IsInstalled=0 and IsHidden=0 and DeploymentAction='OptionalInstallation'") }
+    catch { $c = Get-FMErrorCode $_; if (Test-FMNetCode $c) { throw }; $more = @(); $script:FMOptionalKo = $true; Write-FMLog "Ricerca dei facoltativi non riuscita: $(Format-FMCode $c)" }
+    foreach ($u in $more) { if (@($all | ForEach-Object { $_.Key }) -cnotcontains $u.Key) { $all += $u } }
+    return $all
+}
+
+# Come l'opzione "Ricevi aggiornamenti per altri prodotti Microsoft". Non si tocca se comanda un server aziendale.
+function Enable-FMMicrosoftUpdate {
+    if (Get-FMRegValue 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' 'WUServer') { return }
+    try {
+        $m = New-Object -ComObject Microsoft.Update.ServiceManager
+        $m.ClientApplicationID = 'Ferrum Machina Update Manager'
+        [void]$m.AddService2('7971f918-a847-4430-9279-4a52d1efe18d', 7, '')
+    } catch { Write-FMLog "Altri prodotti Microsoft non attivati: $($_.Exception.Message)" }
+}
+
+# Con l'orologio sbagliato, frequente sui PC nuovi, le connessioni sicure vengono rifiutate.
+function Sync-FMClock {
+    try {
+        Start-Service -Name W32Time -ErrorAction Stop
+        & (Join-Path $env:windir 'System32\w32tm.exe') /resync /force | Out-Null
+    } catch { Write-FMLog "Ora non sincronizzata: $($_.Exception.Message)" }
+}
+
+# Chiede allo Store di aggiornare le app: ci pensa Windows in sottofondo mentre si lavora agli aggiornamenti.
+function Start-FMStoreUpdate {
+    try {
+        Get-CimInstance -Namespace 'root/cimv2/mdm/dmmap' -ClassName 'MDM_EnterpriseModernAppManagement_AppManagement01' -ErrorAction Stop | Invoke-CimMethod -MethodName UpdateScanMethod -ErrorAction Stop | Out-Null
+        Write-FMLog 'Aggiornamento delle app dello Store avviato'
+    } catch { Write-FMLog "App dello Store non aggiornate: $($_.Exception.Message)" }
+}
+
+# Cambiando il BIOS, BitLocker puo' chiedere la chiave di ripristino: lo si sospende fino al prossimo riavvio, poi torna da solo.
+function Test-FMEncrypted {
+    try { return [bool]@(Get-CimInstance -Namespace 'root/cimv2/Security/MicrosoftVolumeEncryption' -ClassName 'Win32_EncryptableVolume' -Filter "DriveLetter='$env:SystemDrive'" -ErrorAction Stop | Where-Object { [int]$_.ProtectionStatus -eq 1 }).Count } catch { return $false }
+}
+function Suspend-FMBitLocker {
+    if (-not (Test-FMEncrypted)) { return $true }
+    try { Suspend-BitLocker -MountPoint $env:SystemDrive -RebootCount 1 -ErrorAction Stop | Out-Null; Write-FMLog 'BitLocker sospeso fino al prossimo riavvio'; return $true }
+    catch { Write-FMLog "BitLocker non sospeso: $($_.Exception.Message)"; return $false }
 }
 
 function New-FMUpdateList([object]$Update) {
@@ -331,7 +377,8 @@ function Install-FMUpdate([object]$State, [object]$Update) {
 
 function Test-FMRebootNeeded {
     try { if ((New-Object -ComObject Microsoft.Update.SystemInfo).RebootRequired) { return $true } } catch { $null = $_ }
-    return (Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending')
+    foreach ($k in @('Component Based Servicing\RebootPending', 'WindowsUpdate\Auto Update\RebootRequired')) { if (Test-Path -LiteralPath "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\$k") { return $true } }
+    return $false
 }
 
 # --- Lettura del PC ---------------------------------------------------------------------------------
@@ -379,20 +426,17 @@ function Get-FMPc {
     $svc = Get-Service -Name wuauserv -ErrorAction SilentlyContinue
     return [pscustomobject]@{
         Computer = [string]$env:COMPUTERNAME; Model = ("$($cs.Manufacturer) $($cs.Model)").Trim(); Os = $label; Caption = ([string]$os.Caption -replace '^Microsoft ', '')
-        Build = (Get-FMBuild); Lcid = [int](Get-UICulture).LCID; Free = (Get-FMFree); Battery = (Get-FMBattery); DiskAlarm = (Test-FMDiskAlarm); BootLock = (Test-FMBootLock)
+        Build = (Get-FMBuild); Lcid = [int](Get-UICulture).LCID; Free = (Get-FMFree); Battery = (Get-FMBattery); DiskAlarm = (Test-FMDiskAlarm); BootLock = (Test-FMBootLock); Encrypted = (Test-FMEncrypted)
         Pending = (Test-FMRebootNeeded); ServiceOff = [bool](-not $svc -or [string]$svc.StartType -eq 'Disabled')
         Wsus = [string](Get-FMRegValue 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' 'WUServer')
     }
 }
 
 # --- Scelta degli aggiornamenti ----------------------------------------------------------------------
-# '' = da installare; altrimenti la chiave del motivo in $FMSkip. Mode: 1 = con driver, 2 = driver solo segnalati.
-function Get-FMSkipReason([object]$Update, [int]$Mode, [string[]]$MissingIds) {
-    if ($Update.Kind -eq 'versione' -or $Update.Kind -eq 'firmware') { return $Update.Kind }
-    if ($Update.Kind -eq 'driver' -and $Mode -ne 1) { return 'drvsolo' }
+# Si installa tutto quello che Windows propone. '' = da installare; altrimenti la chiave del motivo in $FMSkip.
+function Get-FMSkipReason([object]$Update, [string]$Windows) {
+    if ($Update.Kind -eq 'versione' -and $Windows -match 'Windows 10' -and $Update.Title -match 'Windows 11') { return 'windows11' }
     if ($Update.Input) { return 'risposte' }
-    if ($Update.Kind -eq 'driver') { if ($Update.Optional -and $MissingIds -notcontains $Update.HardwareId) { return 'drvfacolt' }; return '' }
-    if ($Update.Optional) { return 'facoltativo' }
     return ''
 }
 
@@ -403,11 +447,10 @@ function Get-FMAttempts([object]$State, [string]$Key) {
 }
 
 function Select-FMUpdates([object]$State, [object[]]$Found) {
-    $ids = @(Get-FMNoDriver | ForEach-Object { $_.Ids })
     $todo = New-Object 'System.Collections.Generic.List[object]'
     $left = New-Object 'System.Collections.Generic.List[object]'
     foreach ($u in $Found) {
-        $why = Get-FMSkipReason $u $State.mode $ids
+        $why = Get-FMSkipReason $u $State.windows
         if ($why) { $left.Add([pscustomobject]@{ title = $u.Title; kb = $u.Kb; kind = $u.Kind; why = $why }); continue }
         if ((Get-FMAttempts $State $u.Key) -ge $FMMaxAttempts) {
             # Installato piu' volte ma ancora proposto: non e' un successo.
@@ -420,7 +463,7 @@ function Select-FMUpdates([object]$State, [object[]]$Found) {
     $gotDefs = [bool]@($State.items | Where-Object { $_.kind -eq 'definizioni' -and $_.ok }).Count
     if ($gotDefs -and -not @($todo | Where-Object { $_.Kind -ne 'definizioni' }).Count) { $todo.Clear() }
     $State.left = $left.ToArray()
-    return @($todo | Sort-Object -Property @{ Expression = { if ($_.Kind -eq 'driver') { 1 } else { 0 } } })
+    return @($todo | Sort-Object -Property @{ Expression = { switch ($_.Kind) { 'driver' { 1 } 'versione' { 2 } 'firmware' { 3 } default { 0 } } } })
 }
 
 function Set-FMItem([object]$State, [object]$Update, [object]$Result) {
@@ -451,7 +494,15 @@ function Test-FMLimits([object]$State) {
 }
 
 # Ripete un'operazione quando manca Internet, con attese crescenti e un limite complessivo.
-function Invoke-FMOnline([object]$State, [scriptblock]$Action) {
+# $Single: riguarda un solo aggiornamento. Se Internet c'e' ma quel file non arriva, si rinuncia a quello e si va avanti.
+function Test-FMInternet {
+    try {
+        $q = [Net.WebRequest]::Create('http://www.msftconnecttest.com/connecttest.txt'); $q.Timeout = 8000
+        $r = $q.GetResponse()
+        try { return ((New-Object IO.StreamReader($r.GetResponseStream())).ReadToEnd() -eq 'Microsoft Connect Test') } finally { $r.Close() }
+    } catch { return $false }
+}
+function Invoke-FMOnline([object]$State, [scriptblock]$Action, [bool]$Single = $false) {
     $phase = $State.phase; $detail = $State.detail; $cur = $State.current; $tot = $State.total
     $waited = 0; $step = 60
     while ($true) {
@@ -459,6 +510,7 @@ function Invoke-FMOnline([object]$State, [scriptblock]$Action) {
         try { $r = & $Action; if ($r -and $r.PSObject.Properties['Ok'] -and -not $r.Ok) { $code = $r.Code } }
         catch { $code = Get-FMErrorCode $_; if (-not (Test-FMNetCode $code)) { throw } }
         if (-not (Test-FMNetCode $code)) { return $r }
+        if ($Single -and $waited -ge 180 -and (Test-FMInternet)) { return [pscustomobject]@{ Ok = $false; Code = $code; Reboot = $false } }
         if ($waited -ge $FMNetMinutes * 60) { Stop-FMRun "Internet assente da più di $FMNetMinutes minuti" }
         Set-FMPhase $State 'Attendo Internet' "nuovo tentativo tra $([int]($step / 60)) min ($(Format-FMCode $code))"
         for ($i = 0; $i -lt $step; $i += 10) { Wait-FMSeconds 10; if (Test-FMStop) { Stop-FMRun 'Fermato dal tecnico' } }
@@ -467,11 +519,12 @@ function Invoke-FMOnline([object]$State, [scriptblock]$Action) {
     }
 }
 
-function Wait-FMPower([object]$State) {
+# Il BIOS si aggiorna solo con l'alimentatore collegato; per il resto basta il 30% di batteria.
+function Wait-FMPower([object]$State, [bool]$Mains) {
     for ($i = 0; ; $i++) {
         $b = Get-FMBattery
-        if ($b -lt 0 -or $b -ge 30) { return }
-        if ($i -ge 60) { Stop-FMRun 'Batteria scarica: collegare l''alimentatore e rilanciare' }
+        if ($b -lt 0 -or ($b -ge 30 -and -not $Mains)) { return }
+        if ($i -ge 60) { Stop-FMRun 'Il portatile va a batteria: collegare l''alimentatore e rilanciare' }
         if ($i -eq 0) { Set-FMPhase $State 'Attendo l''alimentatore' "batteria al $b%" $State.current $State.total }
         if (Test-FMStop) { Stop-FMRun 'Fermato dal tecnico' }
         Wait-FMSeconds 60
@@ -490,9 +543,19 @@ function Invoke-FMReboot([object]$State, [bool]$Worked) {
     if ($State.reboots -ge $FMMaxReboots) { Stop-FMRun "Raggiunto il limite di $FMMaxReboots riavvii" }
     $State.reboots++
     $State.idle_reboots = if ($Worked) { 0 } else { $State.idle_reboots + 1 }
-    $State.status = 'riavvio'; $State.boot = Get-FMBoot
+    $State.status = 'riavvio'; $State.boot = Get-FMBoot; $State.quiet = 0; $State.dirty = $false
     Set-FMPhase $State 'Riavvio' "numero $($State.reboots), poi continuo da solo"
     Invoke-FMShutdown
+}
+
+# Nulla da installare: riavvio di verifica se si e' installato qualcosa, poi altre ricerche distanziate prima di dire finito.
+function Test-FMFinished([object]$State) {
+    if ($State.dirty -and $State.reboots -lt $FMMaxReboots) { Invoke-FMReboot $State $true; return 'riavvio' }
+    $State.quiet++
+    if ($State.quiet -ge $FMQuietRounds) { return 'finito' }
+    Set-FMPhase $State 'Verifico' "nessun altro aggiornamento, ricontrollo tra $FMQuietMinutes minuti ($($State.quiet) di $($FMQuietRounds - 1))"
+    for ($i = 0; $i -lt $FMQuietMinutes * 60; $i += 10) { Wait-FMSeconds 10; if (Test-FMStop) { Stop-FMRun 'Fermato dal tecnico' } }
+    return 'ancora'
 }
 
 # Un giro completo. Restituisce 'finito', 'riavvio' o 'ancora'.
@@ -503,18 +566,28 @@ function Invoke-FMRound([object]$State) {
     $State.rounds++
     Set-FMPhase $State 'Cerco aggiornamenti' "ricerca numero $($State.rounds)"
     $found = @(Invoke-FMOnline $State { [pscustomobject]@{ List = @(Find-FMUpdates $State) } })[0].List
+    # Non riusciti che Windows non propone piu': li ha installati o sostituiti con altri, non sono piu' un problema.
+    $keys = @($found | ForEach-Object { $_.Key })
+    if (-not $script:FMOptionalKo) { $State.items = @($State.items | Where-Object { $_.ok -or $keys -ccontains $_.key }) }
     $todo = @(Select-FMUpdates $State $found)
-    if (-not $todo.Count) { return 'finito' }
-    $n = 0; $reboot = $false; $worked = $false
+    # Gia' installati, da Windows o da noi, ma in attesa di un riavvio: prima si riavvia, poi si ricomincia.
+    if ($State.idle_reboots -lt $FMMaxIdleReboots -and @($found | Where-Object { $_.Pending -and -not (Get-FMSkipReason $_ $State.windows) }).Count) { Invoke-FMReboot $State $false; return 'riavvio' }
+    if (-not $todo.Count) { return (Test-FMFinished $State) }
+    $State.quiet = 0
+    $n = 0; $reboot = $false; $worked = $false; $again = $false; $kind = ''
     foreach ($u in $todo) {
+        # Nuova versione di Windows e BIOS partono solo da un PC pulito, senza altro in attesa di riavvio.
+        if ($u.Kind -ne $kind -and @('versione', 'firmware') -contains $u.Kind -and ($reboot -or ($worked -and (Test-FMRebootNeeded)))) { $reboot = $true; break }
+        $kind = $u.Kind
         $n++
         Test-FMLimits $State
-        Wait-FMPower $State
+        Wait-FMPower $State ($u.Kind -eq 'firmware')
         try {
             Set-FMPhase $State 'Scarico' $u.Title $n $todo.Count
-            $r = Invoke-FMOnline $State { Save-FMUpdate $State $u }
+            $r = Invoke-FMOnline $State { Save-FMUpdate $State $u } $true
             if ($r.Ok) {
                 Set-FMPhase $State 'Installo' $u.Title $n $todo.Count
+                if ($u.Kind -eq 'firmware' -and -not (Suspend-FMBitLocker)) { throw (New-Object Runtime.InteropServices.COMException('BitLocker non sospeso', -2144272384)) }
                 $r = Install-FMUpdate $State $u
             }
         } catch [OperationCanceledException] { throw }
@@ -526,10 +599,13 @@ function Invoke-FMRound([object]$State) {
             $reboot = $true; break
         }
         Set-FMItem $State $u $r
-        if ($r.Ok) { $worked = $true; $State.idle_reboots = 0; if ($r.Reboot) { $reboot = $true } }
+        if ($r.Ok) { $worked = $true; $State.idle_reboots = 0; if ($u.Kind -ne 'definizioni') { $State.dirty = $true }; if ($r.Reboot) { $reboot = $true } }
+        elseif ((Get-FMAttempts $State $u.Key) -lt $FMMaxAttempts) { $again = $true }
         Save-FMState $State
     }
     if ($reboot -or ($worked -and (Test-FMRebootNeeded))) { Invoke-FMReboot $State $worked; return 'riavvio' }
+    # Un aggiornamento non riuscito spesso passa dopo un riavvio.
+    if ($again -and $State.idle_reboots -lt $FMMaxIdleReboots) { Invoke-FMReboot $State $worked; return 'riavvio' }
     return 'ancora'
 }
 
@@ -564,6 +640,7 @@ function Invoke-FMWork {
         if ($state.status -ceq 'riavvio' -and $state.boot -ceq (Get-FMBoot)) { Set-FMPhase $state 'Riavvio' 'il precedente è stato annullato'; Invoke-FMShutdown; return }
         $state.status = 'lavoro'
         Set-FMPhase $state $(if ($state.starts -gt 1) { 'Riprendo' } else { 'Inizio' }) ''
+        if ($state.starts -eq 1) { Sync-FMClock; Enable-FMMicrosoftUpdate; Start-FMStoreUpdate }
         while ($true) {
             try {
                 $r = Invoke-FMRound $state
@@ -578,6 +655,8 @@ function Invoke-FMWork {
                 $state.errors++
                 Write-FMLog "Errore $hex : $($_.Exception.Message)"
                 $script:FMSession = $null
+                # Prima di arrendersi si riavvia: spesso Windows Update si sblocca. Non serve se e' spento o vietato.
+                if ($state.errors -ge 3 -and $state.idle_reboots -lt $FMMaxIdleReboots -and $state.reboots -lt $FMMaxReboots -and @('0x80070422', '0x80240025', '0x8024002E', '0x80070070') -notcontains $hex) { $state.errors = 0; Invoke-FMReboot $state $false; return }
                 if ($state.errors -ge 3) { Complete-FMRun $state 'fermato' "$(Get-FMCodeText $hex) ($hex)"; return }
                 Set-FMPhase $state 'Attendo' "errore $hex, riprovo tra due minuti"
                 Wait-FMSeconds 120
@@ -593,7 +672,7 @@ function Get-FMSummary([object]$State) {
     $items = @($State.items)
     $ko = @($items | Where-Object { -not $_.ok })
     return [pscustomobject]@{ Ok = @($items | Where-Object { $_.ok }); Ko = $ko
-        Manual = @($State.left | Where-Object { @('versione', 'firmware', 'risposte', 'drvsolo') -contains $_.why }); Optional = @($State.left | Where-Object { @('facoltativo', 'drvfacolt') -contains $_.why }) }
+        Manual = @($State.left) }
 }
 
 function Get-FMReportHtml([object]$State) {
@@ -627,10 +706,9 @@ function Get-FMReportHtml([object]$State) {
     }
     if ($s.Ok.Count) {
         & $add '<h2>Installati</h2><table><tr><th>Aggiornamento</th><th>Tipo</th></tr>'
-        foreach ($i in $s.Ok) { & $add ('<tr><td>' + (& $e $i.title) + '</td><td>' + $(switch ($i.kind) { 'driver' { 'Driver' } 'definizioni' { 'Antivirus' } default { 'Windows' } }) + '</td></tr>') }
+        foreach ($i in $s.Ok) { & $add ('<tr><td>' + (& $e $i.title) + '</td><td>' + $(switch ($i.kind) { 'driver' { 'Driver' } 'firmware' { 'BIOS o firmware' } 'versione' { 'Nuova versione di Windows' } 'definizioni' { 'Antivirus' } default { 'Windows' } }) + '</td></tr>') }
         & $add '</table>'
     }
-    if ($s.Optional.Count) { & $add ('<p class="sub">Facoltativi non installati: ' + $s.Optional.Count + '.</p>') }
     & $add ('<footer>Ferrum Machina, Update Manager ' + $FMVersion + '</footer></main></body></html>')
     return $sb.ToString()
 }
@@ -732,12 +810,12 @@ function Resume-FMSession([object]$State) {
 
 function Show-FMSearch([object]$Pc) {
     Write-Host "`nCerco gli aggiornamenti, può richiedere qualche minuto..."
-    $probe = [pscustomobject]@{ lcid = $Pc.Lcid; mode = 1; items = @(); left = @() }
+    $probe = [pscustomobject]@{ lcid = $Pc.Lcid; windows = $Pc.Caption; items = @(); left = @() }
     try { $todo = @(Select-FMUpdates $probe @(Find-FMUpdates $probe)) }
     catch { $hex = Format-FMCode (Get-FMErrorCode $_); Write-Warning "Ricerca non riuscita: $(Get-FMCodeText $hex) ($hex)"; return }
     if ($todo.Count) {
         Write-Host "`nDA INSTALLARE ($($todo.Count))" -ForegroundColor Yellow
-        foreach ($u in $todo) { Write-Host "  - $($u.Title)$(if ($u.Kind -eq 'driver') { ' [driver]' })" }
+        foreach ($u in $todo) { Write-Host "  - $($u.Title)$(if ($u.Kind -eq 'driver' -or $u.Kind -eq 'firmware') { " [$($u.Kind)]" })" }
     } else { Write-Host "`nNessun aggiornamento da installare." -ForegroundColor Green }
     if (@($probe.left).Count) { Write-Host "`nALTRI" -ForegroundColor Yellow; foreach ($l in $probe.left) { Write-Host "  - $($l.title)`n    $($FMSkip[[string]$l.why])" -ForegroundColor DarkGray } }
     $nd = @(Get-FMNoDriver)
@@ -760,6 +838,7 @@ function Start-FMSession {
     if ($pc.Os -eq '10') { Write-Host '  Windows 10: senza programma ESU arrivano solo antivirus, driver e poco altro.' -ForegroundColor Yellow }
     if ($pc.Pending) { Write-Host '  Windows aspetta già un riavvio: il lavoro comincerà da lì.' -ForegroundColor Yellow }
     if ($pc.BootLock) { Write-Host '  BitLocker chiede un PIN o una chiavetta all''accensione: a ogni riavvio il PC si ferma ad aspettarti.' -ForegroundColor Red }
+    elseif ($pc.Encrypted) { Write-Host '  Disco cifrato (BitLocker): prima di aggiornare anche il BIOS assicurati che il cliente abbia la chiave di ripristino.' -ForegroundColor Yellow }
     if ($pc.Battery -ge 0) { Write-Host "  Il portatile va a batteria ($($pc.Battery)%): collegare l'alimentatore." -ForegroundColor Red }
     if ($pc.DiskAlarm) {
         Write-Host "`nFERMATI: un disco segnala un guasto. Prima fai FM Salvataggio dati." -ForegroundColor Red
@@ -767,21 +846,20 @@ function Start-FMSession {
     }
     while ($true) {
         Write-Host "`nCOSA FACCIAMO?" -ForegroundColor Yellow
-        Write-Host '  1  PC DA PREPARARE   aggiornamenti e driver'
-        Write-Host '  2  PC DEL CLIENTE    aggiornamenti; i driver vengono solo segnalati'
-        Write-Host '  3  SOLO CONTROLLO    elenca cosa manca, senza installare'
+        Write-Host '  1  AGGIORNA TUTTO    Windows, facoltativi, driver, BIOS e nuove versioni, riavvii compresi'
+        Write-Host '  2  SOLO CONTROLLO    elenca cosa manca, senza installare'
         Write-Host '  Q  ESCI'
         Clear-FMKeys
         $a = "$(Read-Host 'Scelta')".Trim().ToUpperInvariant()
         if ($a -eq 'Q') { Write-Host 'Nessuna modifica.'; return }
-        if ($a -eq '3') { Show-FMSearch $pc; continue }
-        if ($a -eq '1' -or $a -eq '2') { break }
-        Write-Host 'Scrivere 1, 2, 3 o Q.' -ForegroundColor Yellow
+        if ($a -eq '2') { Show-FMSearch $pc; continue }
+        if ($a -eq '1') { break }
+        Write-Host 'Scrivere 1, 2 o Q.' -ForegroundColor Yellow
     }
-    Write-Host "`nIl PC si riavvierà da solo, anche più volte, e riprenderà senza bisogno di accedere." -ForegroundColor Yellow
+    Write-Host "`nIl PC si riavvierà da solo, anche più volte, e riprenderà senza bisogno di accedere. Tenere collegato l'alimentatore." -ForegroundColor Yellow
     Write-Host 'Le licenze Microsoft degli aggiornamenti vengono accettate in automatico. Chiudere i programmi aperti: i lavori non salvati si perdono.'
     if (-not (Read-FMYesNo 'Parto? Premi S o N:')) { Write-Host 'Nessuna modifica.'; return }
-    Start-FMRun ([int]$a) $pc
+    Start-FMRun 1 $pc
 }
 
 function Test-FMHost {

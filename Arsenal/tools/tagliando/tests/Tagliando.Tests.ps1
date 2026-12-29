@@ -139,8 +139,8 @@ try {
     }
     $sz = @{ temporanei = 1GB; cacheupdate = 2GB; cestino = [double]0; windowsold = [double]0 }
     function Sel($Plan) { return (@($Plan | Where-Object Selected | ForEach-Object Id) -join ',') }
-    Assert ((Sel (New-FMPlan (NewPc) $sz 1)) -eq 'ripristino,temporanei,cacheupdate,trim') "veloce: $(Sel (New-FMPlan (NewPc) $sz 1))"
-    Assert ((Sel (New-FMPlan (NewPc) $sz 2)) -eq 'ripristino,temporanei,cacheupdate,chkdsk,dism,sfc,componenti,trim') 'completo'
+    Assert ((Sel (New-FMPlan (NewPc) $sz 1)) -eq 'temporanei,cacheupdate,trim') "veloce: $(Sel (New-FMPlan (NewPc) $sz 1))"
+    Assert ((Sel (New-FMPlan (NewPc) $sz 2)) -eq 'temporanei,cacheupdate,chkdsk,dism,sfc,componenti,trim') 'completo'
     $hdd = @{ Weak = $true; DiskKind = 'HDD'; Volumes = @([pscustomobject]@{ Letter = 'C'; Kind = 'HDD'; System = $true }) }
     Assert ((Sel (New-FMPlan (NewPc $hdd) $sz 2)) -match 'effetti,background,defrag$') 'HDD modesto su Windows 10'
     Assert ((Sel (New-FMPlan (NewPc ($hdd + @{ Os = '11' })) $sz 2)) -notmatch 'background') 'background solo su Windows 10'
@@ -178,7 +178,7 @@ try {
     }
     Run (NewPc) $sz @('q'); Assert ($script:ran.Count -eq 0) 'Q: nessuna operazione'
     # Con 1 e 2 una sola domanda, anche nei casi difficili.
-    Run (NewPc) $sz @('x', '4', "`r", '2'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,trim') 'veloce; tasti errati ignorati'
+    Run (NewPc) $sz @('x', '4', "`r", '2'); Assert (($script:ran -join ',') -eq 'temporanei,cacheupdate,trim') 'veloce; tasti errati ignorati'
     Assert (@([regex]::Matches($script:screen, 'Premi ')).Count -eq 1) 'domanda mostrata una volta sola'
     Assert ((Test-Path $script:opened) -and $script:awake -eq $false -and $script:con -eq '-1;487;') 'report aperto, sospensione e console ripristinate'
     $html = [IO.File]::ReadAllText($script:opened)
@@ -190,9 +190,9 @@ try {
     Assert (-not $script:ran.Contains('windowsold') -and -not $script:ran.Contains('cestino')) 'automatico: mai Cestino o Windows.old'
     Assert ($html.Contains('Il Cestino occupa') -and $html.Contains('Windows.old')) 'Cestino e Windows.old segnalati nel report'
     Run (NewPc @{ Pending = $true; DiskAlarm = $true; OnBattery = $true }) $full @('1')
-    Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,trim' -and $script:screen.Contains('FERMATI') -and $script:screen.Contains('alimentatore')) 'disco guasto: avvisi, solo operazioni leggere'
+    Assert (($script:ran -join ',') -eq 'temporanei,cacheupdate,trim' -and $script:screen.Contains('FERMATI') -and $script:screen.Contains('alimentatore')) 'disco guasto: avvisi, solo operazioni leggere'
     Run (NewPc @{ DiskAlarm = $true }) $sz @('q'); Assert ($script:ran.Count -eq 0) 'disco guasto: uscita'
-    Run (NewPc) $full @('3', 'd 2', '99', '1-10', '2', '5', 'a', 's'); Assert (($script:ran -join ',') -eq 'temporanei,cestino,effetti,trim') "scelgo io: $($script:ran -join ',')"
+    Run (NewPc) $full @('3', 'd 2', '99', '1-10', '2', '5', 'a', 's'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cestino,effetti,trim') "scelgo io: $($script:ran -join ',')"
     Run (NewPc) $sz @('3', 'q'); Assert ($script:ran.Count -eq 0) 'uscita dall''elenco'
     Run (NewPc) $sz @('3', 'a', 'n'); Assert ($script:ran.Count -eq 0) 'elenco: conferma negata'
     $script:boom = 'sfc'
@@ -200,15 +200,15 @@ try {
     Assert ([IO.File]::ReadAllText($script:opened).Contains('errore &lt;finto&gt;')) 'errore nel report'
     # DISM bloccato: le altre operazioni lunghe si saltano, le leggere proseguono e il PC resta sveglio.
     $script:boom = 'dism'; $script:busyOn = 'dism'
-    Run (NewPc) $sz @('1'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,chkdsk,dism,trim') "operazione bloccata: $($script:ran -join ',')"
+    Run (NewPc) $sz @('1'); Assert (($script:ran -join ',') -eq 'temporanei,cacheupdate,chkdsk,dism,trim') "operazione bloccata: $($script:ran -join ',')"
     Assert ($script:awake -eq $true -and $script:screen.Contains('ancora in corso') -and -not $script:screen.Contains('ULTIMO PASSO')) 'operazione bloccata: niente invito a riavviare'
     $script:boom = ''; $script:busyOn = ''
     Run (NewPc) $sz @('1'); Assert ($script:ran.Contains('sfc') -and $script:awake -eq $false) 'rilancio dopo il blocco: riparte pulito'
     $script:low = $true
-    Run (NewPc) $sz @('1'); Assert (($script:ran -join ',') -eq 'ripristino,temporanei,cacheupdate,trim' -and $script:screen.Contains('batteria quasi scarica') -and -not $script:screen.Contains('Tutte le operazioni sono riuscite')) 'batteria scarica: niente operazioni lunghe'
+    Run (NewPc) $sz @('1'); Assert (($script:ran -join ',') -eq 'temporanei,cacheupdate,trim' -and $script:screen.Contains('batteria quasi scarica') -and -not $script:screen.Contains('Tutte le operazioni sono riuscite')) 'batteria scarica: niente operazioni lunghe'
     $script:low = $false; $script:restoreFail = $true
-    Run (NewPc) $sz @('2'); Assert ($script:ran.Count -eq 4 -and $script:keys -eq 1 -and [IO.File]::ReadAllText($script:opened).Contains('Non riuscito')) 'automatico: senza ripristino prosegue e lo scrive'
-    Run (NewPc) $sz @('3', 'a', 's', 'n'); Assert (($script:ran -join ',') -eq 'ripristino' -and -not $script:opened) 'scelgo io: senza ripristino ci si puo'' fermare'
+    Run (NewPc) $sz @('2'); Assert ($script:ran.Count -eq 3 -and $script:keys -eq 1 -and -not $script:ran.Contains('ripristino')) 'automatico: mai il punto di ripristino'
+    Run (NewPc) $sz @('3', '1', 'a', 's', 'n'); Assert (($script:ran -join ',') -eq 'ripristino' -and -not $script:opened) 'scelgo io: senza ripristino ci si puo'' fermare'
     $script:restoreFail = $false
     # Lavoro interrotto a meta': sul Desktop resta il report parziale.
     Get-ChildItem $tmp -Filter 'FM_Tagliando_*.html' | Remove-Item

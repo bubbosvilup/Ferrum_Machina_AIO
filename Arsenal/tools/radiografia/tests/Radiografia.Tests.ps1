@@ -168,7 +168,8 @@ function Get-FMActivePowerScheme { 'GUID combinazione risparmio energia: 381b422
 function Get-NetAdapter { [CmdletBinding()] param([switch]$Physical) [pscustomobject]@{ Name = 'Wi-Fi'; Status = 'Up'; LinkSpeed = '866.7 Mbps'; InterfaceDescription = 'Realtek RTL8822CE' } }
 function netsh.exe { "Nome                   : Wi-Fi`r`n    SSID                   : CasaRossi`r`n    Segnale                : $(if ($script:W.Kind -eq 'sick') { 31 } else { 88 })%`r`n" }
 function Test-FMHost { return $true }
-function Read-Host { param([Parameter(Position = 0)]$Prompt) return $script:OutDir }
+function Read-Host { param([Parameter(Position = 0)]$Prompt) throw "domanda inattesa: $Prompt" }
+function Get-FMReportFolder { return $script:OutDir }
 function Start-Process { [CmdletBinding()] param([string]$FilePath) $script:W.Started.Add($FilePath) }
 function Write-Host { param([Parameter(Position = 0)]$Object, $ForegroundColor, [switch]$NoNewline) if ($env:FM_TEST_VERBOSE) { [Console]::WriteLine([string]$Object) } }
 function Write-Warning { param([Parameter(Position = 0)]$Message) [Console]::WriteLine('WARN ' + [string]$Message) }

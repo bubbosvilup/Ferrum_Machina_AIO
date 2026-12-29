@@ -24,7 +24,7 @@ La base di conoscenza (circa 60 eventi, 30 codici di schermata blu, codici di Ge
 
 ## Report
 
-Il report si salva come `FM_Radiografia_<PC>_<data>.html` e `.json`. La cartella si sceglie all'avvio; premendo Invio usa il Desktop. Il report si apre poi nel browser.
+Il report si salva come `FM_Radiografia_<PC>_<data>.html` e `.json` sul Desktop, senza domande. Il report si apre poi nel browser.
 
 - **Vista Cliente:** linguaggio semplice e consigli. **Vista Tecnico:** dettagli, ID degli eventi e tabelle.
 - Filtro "Solo problemi", ricerca, sezioni comprimibili, navigazione rapida.

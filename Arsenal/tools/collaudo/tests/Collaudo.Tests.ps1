@@ -78,6 +78,15 @@ $script:cim['MSStorageDriver_FailurePredictStatus'] = @(O @{ PredictFailure = $t
 Assert ((Test-FMDevices $run).Status -eq 'ok') 'driver a posto'
 $script:cim['Win32_PnPEntity'] = @((O @{ Name = 'Spento'; ConfigManagerErrorCode = 22 }), (O @{ Name = ''; DeviceID = 'PCI\X'; ConfigManagerErrorCode = 28 }))
 $x = Test-FMDevices $run; Assert ($x.Status -eq 'warn' -and $x.Value -eq 'PCI\X (driver mancante)') "driver mancante: $($x.Value)"
+$rome = [TimeZoneInfo]::Local.Id
+function Get-FMWebDate { return [datetime]::UtcNow.AddMinutes($script:drift) }
+$script:drift = 0; $x = Test-FMClock $run; Assert ($(if ($rome -eq 'W. Europe Standard Time') { $x.Status -eq 'ok' } else { $x.Status -eq 'warn' -and $x.Value -match 'Fuso' })) 'fuso orario'
+$clock = [scriptblock]::Create(${function:Test-FMClock}.ToString().Replace("'W. Europe Standard Time'", '$zone.Id'))
+Assert ((& $clock $run).Status -eq 'ok') 'ora corretta'; $script:drift = 90; Assert ((& $clock $run).Value -match 'sbagliato di (89|90) minuti') 'ora sbagliata'; $script:drift = 0
+foreach ($c in @(@(1, 1, 'ok', 'Attiva'), @(0, 1, 'ok', 'Pronta'), @(0, 0, 'ok', 'Non attiva'))) { $script:cim['Win32_EncryptableVolume'] = @(O @{ ProtectionStatus = $c[0]; ConversionStatus = $c[1] }); $x = Test-FMEncryption $run; Assert ($x.Status -eq $c[2] -and $x.Value -match "^$($c[3])") "cifratura: $($c[3])" }
+$script:cim['Win32_EncryptableVolume'] = @(O @{ ProtectionStatus = 1; ConversionStatus = 1 }); $h = Get-FMReportHtml (O @{ Computer = 'P'; Model = 'M'; Started = (Get-Date); Phase = ''; Done = $true; Items = @(Test-FMEncryption $run) })
+Assert ($h.Contains('SUPERATO') -and -not $h.Contains('DA CONTROLLARE') -and $h -match '<h2>Consigli</h2><ul><li>Cifratura.*chiave di ripristino.*</li></ul>') 'disco cifrato: consiglio, non un difetto'
+$script:cim['Win32_EncryptableVolume'] = @(); Assert ((Test-FMEncryption $run).Status -eq 'ok') 'cifratura non disponibile'
 $script:cim['SoftwareLicensingProduct'] = @(O @{ LicenseStatus = 5 }); Assert ((Test-FMActivation $run).Status -eq 'crit') 'non attivato'
 $script:cim['SoftwareLicensingProduct'] = @(O @{ LicenseStatus = 1 }); Assert ((Test-FMActivation $run).Status -eq 'ok') 'attivato'
 Assert ((Test-FMAntivirus $run).Status -eq 'crit') 'nessun antivirus'
@@ -114,12 +123,12 @@ $script:ev = @(); $script:web = 'Microsoft Connect Test'; $script:disks = @($goo
 $script:cim = @{ Win32_ComputerSystem = @(O @{ Manufacturer = 'HP'; Model = 'A&B' }); Win32_OperatingSystem = @(O @{ FreePhysicalMemory = 4000000 }); SoftwareLicensingProduct = @(O @{ LicenseStatus = 1 }); AntiVirusProduct = @(O @{ displayName = 'Defender'; productState = 397568 }) }
 $script:con = ''; Start-FMSession
 $last = $script:saves[$script:saves.Count - 1]
-Assert ($script:saves.Count -eq 10 -and $script:con -eq '-1;487;' -and $script:awake -eq $false) 'report prima di ogni prova, console e sospensione ripristinate'
-Assert ($script:saves[6].Contains('ferma a: processore sotto sforzo')) 'interruzione: il report dice a che punto era'
+Assert ($script:saves.Count -eq 12 -and $script:con -eq '-1;487;' -and $script:awake -eq $false) 'report prima di ogni prova, console e sospensione ripristinate'
+Assert ($script:saves[8].Contains('ferma a: processore sotto sforzo')) 'interruzione: il report dice a che punto era'
 Assert ($last.Contains('PC-&lt;X&gt;') -and $last.Contains('A&amp;B') -and -not $last.Contains('ferma a')) 'report finale protetto'
-Assert ($script:screen.Contains('[9/9]') -and $last.Contains('Memoria sotto sforzo') -and $last.Contains('Processore sotto sforzo')) 'tutte le prove'
+Assert ($script:screen.Contains('[11/11]') -and $last.Contains('Memoria sotto sforzo') -and $last.Contains('Processore sotto sforzo')) 'tutte le prove'
 $script:cim['AntiVirusProduct'] = 'accesso negato'; $script:saves.Clear(); Start-FMSession
-Assert ($script:saves[9].Contains('Controllo non riuscito: accesso negato') -and $script:saves[9].Contains('DA CONTROLLARE')) 'un controllo rotto non ferma il resto'
+Assert ($script:saves[11].Contains('Controllo non riuscito: accesso negato') -and $script:saves[11].Contains('DA CONTROLLARE')) 'un controllo rotto non ferma il resto'
 $r = O @{ Done = $true; Phase = ''; Items = @(O @{ Status = 'ok' }) }
 Assert ((Get-FMVerdict $r).Css -eq 'ok') 'superato'; $r.Items = @((O @{ Status = 'warn' }), (O @{ Status = 'crit' })); Assert ((Get-FMVerdict $r).Css -eq 'fail') 'non superato'
 Remove-Item -LiteralPath $tmp -Recurse -Force

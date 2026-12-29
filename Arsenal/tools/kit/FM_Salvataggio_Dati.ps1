@@ -1,11 +1,11 @@
-# FM Salvataggio dati 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Salvataggio dati 1.1 - Windows PowerShell 5.1 - Windows 10/11
 # Copia su chiavetta o disco esterno, a scelta, i dati del cliente prima di una reinstallazione:
 # driver di terze parti, cartelle personali (con rilevamento dei contenuti reali), preferiti ed
 # estensioni dei browser e profilo di posta. Sola lettura sul PC di origine: copia, non sposta.
 # Le password non vengono mai decifrate: Firefox le trasferisce col profilo; per Chrome/Edge lo
 # script apre l'esportazione integrata del browser (chiede l'identita' Windows), che il tecnico reimporta.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.1.0'
 
 # __FM_COMMON__
 
@@ -37,13 +37,29 @@ function Copy-FMTree([string]$Source, [string]$Dest, [string[]]$Extra) {
     return ($LASTEXITCODE -lt 8)   # robocopy: 0-7 = ok, >=8 = errore
 }
 
+# File che non si e' riusciti a copiare: elencati alla fine, mai taciuti.
+$script:FMMissed = New-Object 'System.Collections.Generic.List[string]'
+
+# Un programma aperto tiene bloccati i suoi archivi: si chiede di chiuderlo prima di copiare.
+function Wait-FMClosed([hashtable]$Programs) {
+    $open = @($Programs.Keys | Where-Object { @(Get-Process -Name $_ -ErrorAction SilentlyContinue).Count } | ForEach-Object { $Programs[$_] } | Sort-Object)
+    if ($open.Count) { [void](Read-Host "Chiudere $($open -join ', '), altrimenti alcuni file restano fuori. Poi premere Invio") }
+}
+
+# Nome libero nella cartella: due archivi con lo stesso nome non si sovrascrivono.
+function Get-FMFreeName([string]$Dir, [string]$Name) {
+    $to = Join-Path $Dir $Name; $n = 1
+    while (Test-Path -LiteralPath $to) { $n++; $to = Join-Path $Dir ('{0}_{1}{2}' -f [IO.Path]::GetFileNameWithoutExtension($Name), $n, [IO.Path]::GetExtension($Name)) }
+    return $to
+}
+
 function Copy-FMFiles([string]$SourceDir, [string]$DestDir, [string[]]$Names) {
     $ok = 0
     foreach ($n in $Names) {
         $src = Join-Path $SourceDir $n
         if (Test-Path -LiteralPath $src -PathType Leaf) {
             New-Item -ItemType Directory -Path $DestDir -Force | Out-Null
-            try { Copy-Item -LiteralPath $src -Destination (Join-Path $DestDir $n) -Force; $ok++ } catch { }
+            try { Copy-Item -LiteralPath $src -Destination (Join-Path $DestDir $n) -Force -ErrorAction Stop; $ok++ } catch { $script:FMMissed.Add($src) }
         }
     }
     return $ok
@@ -72,7 +88,7 @@ function Backup-FMFolder([string]$Source, [string]$Dest, [string]$Name, [System.
     if (Copy-FMTree $Source (Join-Path $Dest $Name) @()) {
         $m = Measure-FMFolder $Source
         $Log.Add(("{0}: {1} file, {2}" -f $Name, $m.Count, (Format-FMSize $m.Bytes)))
-    } else { $Log.Add("${Name}: non copiata (cartella assente o errore)") }
+    } else { $Log.Add("${Name}: NON copiata del tutto"); $script:FMMissed.Add("$Name ($Source)") }
 }
 
 # --- Browser: profilo (preferiti, estensioni, archivio password cifrato) + elenchi leggibili ---
@@ -80,6 +96,7 @@ function Backup-FMBrowsers([string]$Dest, [System.Collections.Generic.List[strin
     $root = Join-Path $Dest 'Browser'
     $chromeFiles = @('Bookmarks', 'Favicons', 'Login Data', 'Web Data', 'Preferences', 'Secure Preferences', 'History')
     $openExport = $false
+    Wait-FMClosed @{ chrome = 'Chrome'; msedge = 'Edge'; firefox = 'Firefox' }
     foreach ($b in @(
         @{ Name = 'Chrome'; Base = Join-Path $env:LOCALAPPDATA 'Google\Chrome\User Data'; Local = 'Local State'; Chromium = $true },
         @{ Name = 'Edge';   Base = Join-Path $env:LOCALAPPDATA 'Microsoft\Edge\User Data';  Local = 'Local State'; Chromium = $true },
@@ -162,13 +179,14 @@ function Backup-FMOutlook([string]$Dest, [System.Collections.Generic.List[string
         $Log.Add("Outlook: $(@($accounts | Sort-Object -Unique).Count) account elencati (senza password)")
     }
     $psts = @(Get-ChildItem -LiteralPath $env:LOCALAPPDATA -Recurse -Include '*.pst', '*.ost' -File -ErrorAction SilentlyContinue) +
-            @(Get-ChildItem -LiteralPath (Join-Path $env:USERPROFILE 'Documents') -Recurse -Include '*.pst' -File -ErrorAction SilentlyContinue)
+            @(@((Join-Path $env:USERPROFILE 'Documents'), [Environment]::GetFolderPath('MyDocuments')) | Where-Object { $_ } | Select-Object -Unique | ForEach-Object { Get-ChildItem -LiteralPath $_ -Recurse -Include '*.pst' -File -ErrorAction SilentlyContinue })
     if ($psts.Count) {
         $tot = ($psts | Measure-Object Length -Sum).Sum
         $Log.Add(("Outlook: trovati {0} archivi PST/OST ({1})" -f $psts.Count, (Format-FMSize ([double]$tot))))
         if (Read-FMYesNo ("Copiare anche gli archivi PST/OST ({0})? (s/n)" -f (Format-FMSize ([double]$tot)))) {
             $pdir = Join-Path $dir 'Archivi'; New-Item -ItemType Directory -Path $pdir -Force | Out-Null
-            foreach ($f in $psts) { try { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $pdir $f.Name) -Force } catch { } }
+            Wait-FMClosed @{ OUTLOOK = 'Outlook' }
+            foreach ($f in $psts) { try { Copy-Item -LiteralPath $f.FullName -Destination (Get-FMFreeName $pdir $f.Name) -ErrorAction Stop } catch { $script:FMMissed.Add($f.FullName) } }
             Write-Host 'Nota: gli .ost si rigenerano da soli; per gli account IMAP/Exchange di solito non serve copiarli.' -ForegroundColor DarkCyan
         }
     }
@@ -248,6 +266,11 @@ function Invoke-FMSalvataggio {
     $dest = Join-Path $root ('FM-Salvataggio\{0}_{1}' -f (ConvertTo-FMSafeName $env:USERNAME), (Get-Date -Format 'yyyyMMdd-HHmm'))
     Write-Host ''
     Write-Host "Destinazione: $dest"
+    $need = [double](@($items | Where-Object { $_.Selected -and $_.Kind -eq 'folder' }) | Measure-Object Bytes -Sum).Sum
+    $disk = @(Get-FMDestinations | Where-Object { "$root".StartsWith($_.Root, [StringComparison]::OrdinalIgnoreCase) })
+    if ($disk.Count -and $disk[0].Free -lt $need + 500MB) { Write-Warning "Spazio insufficiente: servono almeno $(Format-FMSize ($need + 500MB)), liberi $(Format-FMSize $disk[0].Free). Usare un disco piu' grande o togliere qualcosa."; return }
+    if ($disk.Count -and $disk[0].FileSystem -match '^FAT') { Write-Warning 'Supporto FAT32: i file oltre 4 GB non ci stanno e verranno elencati alla fine.' }
+    $script:FMMissed.Clear()
     if (-not (Read-FMYesNo 'Avviare la copia? (s/n)')) { Write-Host 'Annullato: nessuna copia.'; return }
     New-Item -ItemType Directory -Path $dest -Force | Out-Null
 
@@ -267,10 +290,15 @@ function Invoke-FMSalvataggio {
     $size = (Get-ChildItem -LiteralPath $dest -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
     Set-Content -LiteralPath (Join-Path $dest 'RIEPILOGO.txt') -Encoding UTF8 -Value (@(
         "Salvataggio Ferrum Machina - $env:COMPUTERNAME\$env:USERNAME - $(Get-Date -Format 'dd/MM/yyyy HH:mm')",
-        "Totale copiato: $(Format-FMSize ([double]$size))", '') + $log)
+        "Totale copiato: $(Format-FMSize ([double]$size))", '') + $log + @($script:FMMissed | ForEach-Object { "NON COPIATO: $_" }))
     Write-Host "`n========== RIEPILOGO ==========" -ForegroundColor Cyan
     foreach ($l in $log) { Write-Host (' - ' + $l) }
     Write-Host ("Totale: {0} in {1}" -f (Format-FMSize ([double]$size)), $dest) -ForegroundColor Green
+    if ($script:FMMissed.Count) {
+        Write-Host "`nATTENZIONE, NON COPIATI ($($script:FMMissed.Count)):" -ForegroundColor Red
+        foreach ($m in $script:FMMissed) { Write-Host " - $m" -ForegroundColor Red }
+        Write-Host 'Chiudere i programmi aperti e ripetere, prima di reinstallare.' -ForegroundColor Red
+    }
     Write-Host 'Controllare i dati sul supporto prima di reinstallare. La copia non ha modificato il PC di origine.'
 }
 

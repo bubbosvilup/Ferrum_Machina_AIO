@@ -19,7 +19,7 @@ ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Controllo_Avvio.ps1"
 OUT = ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp"
 DEFAULT_DB = ROOT.parent / "StartupDB" / "database.json"
-PACKAGE_VERSION = "1.0.1"
+PACKAGE_VERSION = "1.1.0"
 MARKER = "__FM_EMBEDDED_DB__"
 COMMAND_ID = "fm-win-startup-check"
 
@@ -50,8 +50,8 @@ def build_command(db_path=DEFAULT_DB):
             f"(copia incorporata {db['version']}, aggiornata online se disponibile, nessun dato inviato): da spegnere "
             "o da lasciare, con il motivo e cosa si perde. Preseleziona solo gli elementi sicuri; componenti di Windows "
             "e antivirus sono bloccati. Spegne con gli stessi interruttori di Gestione attivita' o disattivando "
-            "l'attivita' pianificata: niente viene cancellato o disinstallato e il tasto R riattiva. Conferma s/n, "
-            "riepilogo e report facoltativo sul Desktop. Windows PowerShell 5.1."
+            "l'attivita' pianificata: niente viene cancellato o disinstallato e il tasto R riattiva. Un tasto solo: 1 spegne tutto cio' che e' sicuro, 2 mostra l'elenco; "
+            "report sempre salvato sul Desktop. Windows PowerShell 5.1."
         ),
         "category": "optimization",
         "command": script,

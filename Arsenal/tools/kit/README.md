@@ -28,11 +28,11 @@ Prima di un intervento con riavvii (firmware, BIOS, riparazioni):
 3. Se BitLocker è attivo offre di **sospenderlo per N riavvii** (`Suspend-BitLocker -RebootCount N`): il PC riparte senza chiedere la chiave e BitLocker riprende da solo dopo i riavvii indicati.
 4. Segnala i volumi **senza protettore TPM**, che chiederebbero comunque la chiave: per quelli serve avere pronta la chiave di ripristino, la sospensione non basta.
 
-Non disattiva nulla in modo permanente. Su edizioni senza i cmdlet BitLocker usa `manage-bde` per leggere lo stato e indica il comando manuale. Richiede amministratore.
+Non disattiva nulla in modo permanente. Su edizioni senza i cmdlet BitLocker legge lo stato da WMI e indica il comando manuale. Richiede amministratore.
 
 ## FM Salvataggio dati
 
-Copia i dati del cliente su chiavetta o disco esterno prima di reinstallare. **Sola lettura sull'origine**: copia (robocopy senza `/MIR`), non sposta e non cancella.
+Copia i dati del cliente su chiavetta o disco esterno prima di reinstallare. Controlla lo spazio, chiede di chiudere browser e Outlook se aperti ed **elenca in rosso e nel riepilogo ciò che non è riuscito a copiare**. **Sola lettura sull'origine**: copia (robocopy senza `/MIR`), non sposta e non cancella.
 
 Menu a scelta, con rilevamento dei contenuti reali (le cartelle vuote non vengono preselezionate):
 

@@ -5,7 +5,7 @@ Uso: python3 tools/setup/build_fmp.py
 
 - Windows/Configurazione/FM_Allestimento.fmp: comando singolo.
 - Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp: procedura autosufficiente
-  Update Manager -> Debloat Modern -> Controllo avvio -> Allestimento -> Collaudo rapido -> Report finale (include i sei comandi).
+  Update Manager -> Debloat Modern -> Allestimento -> Controllo avvio -> Collaudo rapido -> Report finale (include i sei comandi).
   Gli altri cinque vengono copiati dai rispettivi pacchetti: rigenerare dopo ogni loro build.
 Il risultato e' deterministico.
 """
@@ -23,8 +23,8 @@ UPDATE = ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp"
 TEST = ROOT / "Windows" / "Diagnostica" / "FM_Collaudo_Rapido.fmp"
 REPORT = ROOT / "Windows" / "Diagnostica" / "FM_Report_Finale.fmp"
 OUT_DIR = ROOT / "Windows" / "Configurazione"
-VERSION = "1.3.0"
-PROC_VERSION = "1.6.0"
+VERSION = "1.5.0"
+PROC_VERSION = "1.8.0"
 ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
 
 
@@ -49,7 +49,7 @@ def main():
             "Un tasto e poi lavora da solo: 1 = installa la dotazione standard (Acrobat Reader, 7-Zip, Chrome, Visual C++, "
             "VLC, LibreOffice, .NET Desktop Runtime 10), 2 = sceglie il tecnico dall'elenco completo. Solo dal catalogo "
             "ufficiale winget e con ID esatto; i programmi presenti vengono saltati. In automatico aspetta la rete, "
-            "ripara il catalogo di winget se guasto, riprova gli errori e salva il report sul Desktop. Se winget non riesce a "
+            "ripara il catalogo di winget se guasto, riprova gli errori e salva il report sul Desktop. Blocca Adobe Express, che arriva con Acrobat. Se winget non riesce a "
             "installare Chrome, usa l'MSI ufficiale di Google con verifica della firma. Windows PowerShell 5.1."
         ),
         "category": "configuration",
@@ -106,22 +106,22 @@ def main():
         "id": "std-win-new-pc-setup",
         "name": "Preparazione PC nuovo",
         "description": (
-            "Sequenza per i PC nuovi da consegnare: 1) Update Manager installa aggiornamenti e driver, "
+            "Sequenza per i PC nuovi da consegnare: 1) Update Manager, tasto 1, installa tutti gli aggiornamenti e i driver, "
             "riavvii compresi, da solo; 2) Debloat Modern, tasto 1, toglie da solo il software promozionale "
-            "riconosciuto da BloatDB; 3) Controllo avvio spegne all'avvio i programmi superflui rimasti (StartupDB); "
-            "4) Allestimento, tasto 1, installa da solo la dotazione standard; 5) Collaudo rapido prova "
+            "riconosciuto da BloatDB; 3) Allestimento, tasto 1, installa da solo la dotazione standard; "
+            "4) Controllo avvio, tasto 1, spegne all'avvio i programmi superflui, anche quelli appena installati; 5) Collaudo rapido prova "
             "il PC per circa 6 minuti e dà un verdetto; 6) Report finale riunisce tutto in un solo foglio. Ogni passo va avviato dal tecnico: "
             "aspettare la fine di Update Manager prima del successivo."
         ),
         "os_family": "Windows",
         "os_versions": ["10", "11"],
-        "command_ids": ["fm-win-update-manager", "fm-win-oem-debloat", "fm-win-startup-check", "fm-win-setup-apps",
+        "command_ids": ["fm-win-update-manager", "fm-win-oem-debloat", "fm-win-setup-apps", "fm-win-startup-check",
                         "fm-win-quick-test", "fm-win-final-report"],
     }
     write(OUT_DIR / "FM_Preparazione_PC_Nuovo.fmp", {
         "format": "ferrum-machina-package", "schema": 1, "name": "FM Preparazione PC nuovo",
         "version": f"{PROC_VERSION}+update.{update_pkg['version']}+debloat.{debloat_pkg['version']}+avvio.{startup_pkg['version']}+allestimento.{VERSION}+collaudo.{test_pkg['version']}+report.{report_pkg['version']}",
-        "commands": [update[0], debloat[0], startup[0], command, test[0], report[0]], "procedures": [procedure]})
+        "commands": [update[0], debloat[0], command, startup[0], test[0], report[0]], "procedures": [procedure]})
 
 
 if __name__ == "__main__":
