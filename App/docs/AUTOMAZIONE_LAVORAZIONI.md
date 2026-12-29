@@ -19,7 +19,7 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 | Allestimento standard senza domande | Allestimento 1.3.0, provato solo in simulazione: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/setup/README.md) |
 | Tagliando completo senza domande | Tagliando 1.1.0, provato solo in simulazione: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/tagliando/README.md) |
 | Mini stress test | Collaudo rapido 1.0.0, provato solo in simulazione (il carico su processore e memoria è stato eseguito davvero, su Linux): nessuna domanda. [Sorgenti](../../Arsenal/tools/collaudo/README.md) |
-| Report unico | Da fare: oggi ogni modulo ha il suo |
+| Report unico | Report finale 1.0.0, provato solo in simulazione: nessuna domanda, ultimo passo di entrambe le procedure. [Sorgenti](../../Arsenal/tools/report/README.md) |
 | Regia dei due flussi | Da fare: oggi il tecnico avvia ogni passo |
 
 ## Dotazione standard della Preparazione

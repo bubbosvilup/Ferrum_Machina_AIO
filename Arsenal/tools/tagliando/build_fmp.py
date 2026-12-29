@@ -4,7 +4,7 @@
 Uso: python3 tools/tagliando/build_fmp.py
 
 Un solo pacchetto autosufficiente: il comando Tagliando e la procedura "Tagliando PC"
-(Radiografia -> Debloat -> Controllo avvio -> Update Manager -> Tagliando). I primi quattro comandi vengono copiati
+(Radiografia -> Debloat -> Controllo avvio -> Update Manager -> Tagliando -> Report finale). Gli altri comandi vengono copiati
 dai rispettivi pacchetti: rigenerare dopo ogni loro build. Il risultato e' deterministico.
 """
 import json
@@ -16,7 +16,8 @@ ROOT = HERE.parent.parent
 ENGINE = HERE / "FM_Tagliando.ps1"
 OUT = ROOT / "Windows" / "Ottimizzazione" / "FM_Tagliando_PC.fmp"
 VERSION = "1.1.0"
-PROC_VERSION = "1.3.0"
+PROC_VERSION = "1.4.0"
+REPORT = ROOT / "Windows" / "Diagnostica" / "FM_Report_Finale.fmp"
 INCLUDED = [
     ("radiografia", ROOT / "Windows" / "Diagnostica" / "FM_Radiografia.fmp", "fm-win-health-xray"),
     ("debloat", ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp", "fm-win-oem-debloat"),
@@ -80,6 +81,12 @@ def main():
         commands.append(found[0])
         versions.append(f"{name}.{pkg['version']}")
     commands.append(command)
+    report_pkg = json.loads(REPORT.read_text(encoding="utf-8-sig"))
+    report = [c for c in report_pkg["commands"] if c["id"] == "fm-win-final-report"]
+    if len(report) != 1:
+        sys.exit("comando fm-win-final-report non trovato")
+    commands.append(report[0])
+    versions.append(f"report.{report_pkg['version']}")
     procedure = {
         "id": "std-win-tagliando-pc",
         "name": "Tagliando PC",
@@ -87,7 +94,7 @@ def main():
             "Lavorazione standard per i PC lenti o da revisionare: 1) Radiografia controlla la salute (sola lettura); "
             "2) Debloat Modern, tasto 2, toglie da solo il software promozionale; 3) Controllo avvio spegne i programmi superflui "
             "all'accensione; 4) Update Manager, modo PC del cliente, installa gli aggiornamenti e segnala i driver, riavvii "
-            "compresi; 5) Tagliando, tasto 1, pulisce, ripara e ottimizza Windows e crea il report prima/dopo. Ogni passo va "
+            "compresi; 5) Tagliando, tasto 1, pulisce, ripara e ottimizza Windows; 6) Report finale riunisce tutto in un solo foglio. Ogni passo va "
             "avviato dal tecnico e si può saltare: aspettare la fine di Update Manager prima del Tagliando."
         ),
         "os_family": "Windows",

@@ -5,8 +5,8 @@ Uso: python3 tools/setup/build_fmp.py
 
 - Windows/Configurazione/FM_Allestimento.fmp: comando singolo.
 - Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp: procedura autosufficiente
-  Update Manager -> Debloat Modern -> Controllo avvio -> Allestimento -> Collaudo rapido (include i cinque comandi).
-  Gli altri quattro vengono copiati dai rispettivi pacchetti: rigenerare dopo ogni loro build.
+  Update Manager -> Debloat Modern -> Controllo avvio -> Allestimento -> Collaudo rapido -> Report finale (include i sei comandi).
+  Gli altri cinque vengono copiati dai rispettivi pacchetti: rigenerare dopo ogni loro build.
 Il risultato e' deterministico.
 """
 import json
@@ -21,9 +21,10 @@ DEBLOAT = ROOT / "Windows" / "Pulizia" / "FM_Debloat_OEM.fmp"
 STARTUP = ROOT / "Windows" / "Ottimizzazione" / "FM_Controllo_Avvio.fmp"
 UPDATE = ROOT / "Windows" / "Configurazione" / "FM_Update_Manager.fmp"
 TEST = ROOT / "Windows" / "Diagnostica" / "FM_Collaudo_Rapido.fmp"
+REPORT = ROOT / "Windows" / "Diagnostica" / "FM_Report_Finale.fmp"
 OUT_DIR = ROOT / "Windows" / "Configurazione"
 VERSION = "1.3.0"
-PROC_VERSION = "1.5.0"
+PROC_VERSION = "1.6.0"
 ID_RE = re.compile(r"^[a-z0-9._-]{1,120}$")
 
 
@@ -97,6 +98,10 @@ def main():
     test = [c for c in test_pkg["commands"] if c["id"] == "fm-win-quick-test"]
     if len(test) != 1:
         sys.exit("comando fm-win-quick-test non trovato")
+    report_pkg = json.loads(REPORT.read_text(encoding="utf-8-sig"))
+    report = [c for c in report_pkg["commands"] if c["id"] == "fm-win-final-report"]
+    if len(report) != 1:
+        sys.exit("comando fm-win-final-report non trovato")
     procedure = {
         "id": "std-win-new-pc-setup",
         "name": "Preparazione PC nuovo",
@@ -105,18 +110,18 @@ def main():
             "riavvii compresi, da solo; 2) Debloat Modern, tasto 1, toglie da solo il software promozionale "
             "riconosciuto da BloatDB; 3) Controllo avvio spegne all'avvio i programmi superflui rimasti (StartupDB); "
             "4) Allestimento, tasto 1, installa da solo la dotazione standard; 5) Collaudo rapido prova "
-            "il PC per circa 6 minuti e dà un verdetto. Ogni passo va avviato dal tecnico: "
+            "il PC per circa 6 minuti e dà un verdetto; 6) Report finale riunisce tutto in un solo foglio. Ogni passo va avviato dal tecnico: "
             "aspettare la fine di Update Manager prima del successivo."
         ),
         "os_family": "Windows",
         "os_versions": ["10", "11"],
         "command_ids": ["fm-win-update-manager", "fm-win-oem-debloat", "fm-win-startup-check", "fm-win-setup-apps",
-                        "fm-win-quick-test"],
+                        "fm-win-quick-test", "fm-win-final-report"],
     }
     write(OUT_DIR / "FM_Preparazione_PC_Nuovo.fmp", {
         "format": "ferrum-machina-package", "schema": 1, "name": "FM Preparazione PC nuovo",
-        "version": f"{PROC_VERSION}+update.{update_pkg['version']}+debloat.{debloat_pkg['version']}+avvio.{startup_pkg['version']}+allestimento.{VERSION}+collaudo.{test_pkg['version']}",
-        "commands": [update[0], debloat[0], startup[0], command, test[0]], "procedures": [procedure]})
+        "version": f"{PROC_VERSION}+update.{update_pkg['version']}+debloat.{debloat_pkg['version']}+avvio.{startup_pkg['version']}+allestimento.{VERSION}+collaudo.{test_pkg['version']}+report.{report_pkg['version']}",
+        "commands": [update[0], debloat[0], startup[0], command, test[0], report[0]], "procedures": [procedure]})
 
 
 if __name__ == "__main__":
