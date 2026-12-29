@@ -1,4 +1,4 @@
-# FM Update Manager 1.1 — sorgenti
+# FM Update Manager 1.2 — sorgenti
 
 `Windows/Configurazione/FM_Update_Manager.fmp` è **generato**: non modificarlo a mano. Il comando `fm-win-update-manager` è incluso anche nelle procedure Preparazione PC nuovo e Tagliando PC.
 
@@ -27,6 +27,10 @@ Il motore viene copiato in `%ProgramData%\FerrumMachina\UpdateManager` ed esegui
 | Passaggio da Windows 10 a 11 | solo segnalato |
 | Aggiornamenti che chiedono risposte | solo segnalati |
 
+All'inizio sincronizza l'orologio, spesso sbagliato sui PC nuovi, e chiede allo Store di aggiornare le app. Quest'ultima parte la completa Windows in sottofondo: non compare nel report e non se ne aspetta la fine.
+
+Finché lavora, Debloat, Allestimento, Controllo avvio, Tagliando e Collaudo non partono: il PC potrebbe riavviarsi.
+
 Quando è finito davvero:
 
 1. se qualcosa aspetta un riavvio, anche installato da Windows per conto suo, riavvia e ricomincia;
@@ -39,8 +43,10 @@ Senza `DeploymentAction` la ricerca di Windows restituisce solo gli aggiornament
 
 - **Riavvii infiniti:** al massimo 15 riavvii, 40 ricerche, 40 ripartenze e 24 ore. Dopo 2 riavvii a vuoto il riavvio in sospeso viene ignorato.
 - **Esecuzioni duplicate:** blocco globale; l'attività non parte due volte.
-- **Connessione persa:** nuovi tentativi per 60 minuti, poi si ferma con un report.
-- **Aggiornamento fallito:** tre tentativi, con un riavvio in mezzo, poi passa agli altri e lo segnala. Lo stesso vale per quelli che si ripresentano dopo l'installazione.
+- **Connessione persa:** nuovi tentativi per 60 minuti, poi si ferma con un report. Se Internet c'è ma un solo file non arriva, dopo 3 minuti lo segna e passa agli altri.
+- **Nuove versioni di Windows e BIOS:** partono solo dopo il riavvio degli aggiornamenti precedenti. Prima del BIOS BitLocker viene sospeso fino al riavvio; se non si riesce, il BIOS non viene toccato.
+- **Windows Update bloccato:** dopo tre errori riavvia e riprova, al massimo due volte.
+- **Aggiornamento fallito:** tre tentativi, con un riavvio in mezzo, poi passa agli altri e lo segnala. Lo stesso vale per quelli che si ripresentano dopo l'installazione. Se Windows non propone più un aggiornamento fallito, perché sostituito, non viene segnalato.
 - **File di ripresa:** cartella scrivibile solo da SYSTEM e amministratori, impronta SHA-256 del motore, scrittura con scambio e copia precedente. Se lo stato non è leggibile non fa nulla ed elimina le attività.
 - **Batteria sotto il 30%, o BIOS da aggiornare a batteria:** aspetta l'alimentatore per un'ora. **Meno di 5 GB liberi:** si ferma.
 - **Pulizia:** alla fine elimina attività e motore. Se non ci riesce, Windows elimina le attività dopo tre giorni. Restano `stato.json` e `registro.txt`.

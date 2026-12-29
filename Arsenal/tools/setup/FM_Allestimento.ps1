@@ -1,10 +1,10 @@
-# FM Allestimento 1.3 - Windows PowerShell 5.1 - Windows 10/11
+# FM Allestimento 1.5 - Windows PowerShell 5.1 - Windows 10/11
 # Installa la dotazione standard sui PC nuovi tramite winget (Gestione pacchetti Windows): un tasto e lavora da solo.
 # Solo pacchetti dal catalogo ufficiale con ID esatto: nessuno script remoto viene scaricato o eseguito.
 # Chrome: se winget fallisce (tipico: hash dell'MSI di Google cambiato prima del catalogo), ripiego sull'MSI
 # Enterprise ufficiale di Google, installato solo se la firma Authenticode e' valida e intestata a Google LLC.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.4.0'
+$FMVersion = '1.5.0'
 
 $FMGroups = [ordered]@{
     'base'     = 'DOTAZIONE STANDARD (preselezionata)'
@@ -84,6 +84,7 @@ $FMNetCodes = @(-1978335224, -1978334969)
 $FMMaxMinutes = 45
 $FMTimeout = -2
 $FMAppInstallerUrl = 'https://aka.ms/getwinget'
+$FMAppInstallerDeps = 'https://github.com/microsoft/winget-cli/releases/latest/download/DesktopAppInstaller_Dependencies.zip'
 $FMSourceUrl = 'https://cdn.winget.microsoft.com/cache/source.msix'
 $FMRetryCodes = @(-1978334974, -1978334975)
 
@@ -125,6 +126,29 @@ function Find-FMWinget {
     return $null
 }
 
+# Scarica App Installer (winget) da Microsoft. Su Windows 10 appena installato mancano anche i componenti che richiede.
+function Install-FMAppInstaller {
+    $dir = Join-Path $env:TEMP ('fm-allestimento-' + [guid]::NewGuid().ToString('N'))
+    try {
+        [void](New-Item -ItemType Directory -Path $dir)
+        $file = Join-Path $dir 'AppInstaller.msixbundle'
+        Save-FMDownload $FMAppInstallerUrl $file
+        if (-not (Test-FMSigner $file 'Microsoft Corporation')) { throw 'firma non valida' }
+        try { Add-AppxPackage -Path $file -ForceApplicationShutdown -ErrorAction Stop; return $true }
+        catch { Write-Host 'Mancano dei componenti: li scarico (circa 100 MB)...' -ForegroundColor Yellow }
+        $zip = Join-Path $dir 'dipendenze.zip'
+        Save-FMDownload $FMAppInstallerDeps $zip
+        Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $dir 'dip') -ErrorAction Stop
+        $arch = switch ($env:PROCESSOR_ARCHITECTURE) { 'ARM64' { 'arm64' } 'x86' { 'x86' } default { 'x64' } }
+        $deps = @(Get-ChildItem -LiteralPath (Join-Path $dir "dip\$arch") -File | Where-Object { @('.appx', '.msix') -contains $_.Extension } | ForEach-Object { $_.FullName })
+        if (-not $deps.Count) { throw 'componenti non trovati' }
+        foreach ($d in $deps) { if (-not (Test-FMSigner $d 'Microsoft Corporation')) { throw 'firma dei componenti non valida' } }
+        Add-AppxPackage -Path $file -DependencyPath $deps -ForceApplicationShutdown -ErrorAction Stop
+        return $true
+    } catch { Write-Host ('App Installer non installato: ' + $_.Exception.Message) -ForegroundColor Yellow; return $false }
+    finally { Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
 function Get-FMWinget {
     $path = Find-FMWinget
     if (-not $path) {
@@ -134,13 +158,7 @@ function Get-FMWinget {
     }
     if (-not $path) {
         Write-Host 'Scarico App Installer da Microsoft...' -ForegroundColor Yellow
-        $file = Join-Path $env:TEMP ('fm-allestimento-' + [guid]::NewGuid().ToString('N') + '.msixbundle')
-        try {
-            Save-FMDownload $FMAppInstallerUrl $file
-            if (-not (Test-FMSigner $file 'Microsoft Corporation')) { throw 'firma non valida' }
-            Add-AppxPackage -Path $file -ErrorAction Stop
-        } catch { Write-Host ('App Installer non installato: ' + $_.Exception.Message) -ForegroundColor Yellow }
-        finally { Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue }
+        [void](Install-FMAppInstaller)
         $path = Find-FMWinget
     }
     return $path
@@ -367,13 +385,32 @@ function Read-FMMode {
     }
 }
 
+# Un clic nella finestra seleziona il testo e blocca lo script (QuickEdit): tolto durante il lavoro e poi rimesso.
+# Restituisce la modalita' precedente; -1 = non modificata.
+$script:FMConsole = [int64]-1
+function Set-FMConsole([int64]$Mode) {
+    try {
+        if (-not ('FMSetup.Con' -as [type])) { Add-Type -Namespace FMSetup -Name Con -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr GetStdHandle(int n); [DllImport("kernel32.dll")] public static extern bool GetConsoleMode(IntPtr h, out uint m); [DllImport("kernel32.dll")] public static extern bool SetConsoleMode(IntPtr h, uint m);' }
+        $h = [FMSetup.Con]::GetStdHandle(-10)
+        if ($Mode -ge 0) { [void][FMSetup.Con]::SetConsoleMode($h, [uint32]($Mode -bor 0x80)); return [int64]-1 }
+        $old = [uint32]0
+        if (-not [FMSetup.Con]::GetConsoleMode($h, [ref]$old)) { return [int64]-1 }
+        if ([FMSetup.Con]::SetConsoleMode($h, [uint32](([int64]$old -band (-bnot [int64]0x40)) -bor 0x80))) { return [int64]$old }
+    } catch { $null = $_ }
+    return [int64]-1
+}
+
 function Set-FMAwake {
     try {
         if (-not ('FMSetup.Power' -as [type])) { Add-Type -Namespace FMSetup -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);' }
         [void][FMSetup.Power]::SetThreadExecutionState([uint32]2147483649)
     } catch { $null = $_ }
+    $script:FMConsole = Set-FMConsole -1
 }
-function Clear-FMAwake { try { [void][FMSetup.Power]::SetThreadExecutionState([uint32]2147483648) } catch { $null = $_ } }
+function Clear-FMAwake {
+    try { [void][FMSetup.Power]::SetThreadExecutionState([uint32]2147483648) } catch { $null = $_ }
+    if ($script:FMConsole -ge 0) { [void](Set-FMConsole $script:FMConsole) }
+}
 
 # Windows Installer crea da solo un punto di ripristino a ogni programma e puo' impiegarci ore: lo si evita durante il lavoro
 # e alla fine si rimette il criterio com'era.
@@ -381,16 +418,19 @@ function Set-FMNoCheckpoint {
     $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
     $old = $null
     try { $old = (Get-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop).LimitSystemRestoreCheckpointing } catch { $null = $_ }
+    # Rimasto da un lavoro interrotto (finestra chiusa, corrente saltata): non e' un criterio del PC.
+    try { if ((Get-ItemProperty -LiteralPath $k -Name FerrumMachina -ErrorAction Stop).FerrumMachina -eq 1) { $old = $null } } catch { $null = $_ }
     try {
         if (-not (Test-Path -LiteralPath $k)) { New-Item -Path $k -Force | Out-Null }
         New-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -PropertyType DWord -Value 1 -Force | Out-Null
+        if ($null -eq $old) { New-ItemProperty -LiteralPath $k -Name FerrumMachina -PropertyType DWord -Value 1 -Force | Out-Null }
     } catch { $null = $_ }
     return $old
 }
 function Reset-FMCheckpoint([object]$Old) {
     $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
     try {
-        if ($null -eq $Old) { Remove-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop }
+        if ($null -eq $Old) { Remove-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop; Remove-ItemProperty -LiteralPath $k -Name FerrumMachina -ErrorAction SilentlyContinue }
         else { Set-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -Value $Old -ErrorAction Stop }
     } catch { $null = $_ }
 }
@@ -489,10 +529,17 @@ function Invoke-FMOne([string]$Winget, [object]$Item, [string[]]$Common) {
     return $r
 }
 
+# Update Manager riavvia il PC da solo: finche' lavora non si comincia altro.
+function Test-FMUpdating {
+    if (-not (Test-Path -LiteralPath (Join-Path $env:ProgramData 'FerrumMachina\UpdateManager\motore.ps1'))) { return $false }
+    try { return [bool](Get-ScheduledTask -TaskName 'FerrumMachina Update Manager' -ErrorAction Stop) } catch { return $false }
+}
+
 function Invoke-FMAllestimento {
     Write-Host ('FM ALLESTIMENTO {0} - programmi di base per PC nuovi (winget)' -f $FMVersion) -ForegroundColor Cyan
     Write-Host ('Utente corrente: ' + [Environment]::UserDomainName + '\' + [Environment]::UserName)
     if (-not (Test-FMHost)) { return }
+    if (Test-FMUpdating) { Write-Warning 'Update Manager sta ancora lavorando e puo'' riavviare il PC: aspettare che finisca, poi rilanciare. Per vedere a che punto e'', aprire Update Manager.'; return }
     $mode = Read-FMMode
     if ($mode -eq 'Q') { Write-Host 'Nessuna installazione eseguita.'; return }
     if ($mode -eq '1') {
@@ -520,6 +567,11 @@ function Start-FMSetup([bool]$Auto) {
     }
     $verText = Get-FMWingetVersionText $winget
     $ver = Get-FMWingetVersion $verText
+    # I PC nuovi escono di fabbrica con un winget vecchio, che spesso non riesce piu' a leggere il catalogo.
+    if ($Auto -and (-not $ver -or $ver -lt (New-Object Version 1, 6, 0))) {
+        Write-Host "winget datato ($verText): lo aggiorno..." -ForegroundColor Yellow
+        if (Install-FMAppInstaller) { $new = Find-FMWinget; if ($new) { $winget = $new; $verText = Get-FMWingetVersionText $winget; $ver = Get-FMWingetVersion $verText } }
+    }
     Write-Host ('winget: {0} ({1})' -f $verText, $winget)
     $common = @()
     if ($ver -and $ver -ge (New-Object Version 1, 4, 0)) { $common += '--disable-interactivity' }

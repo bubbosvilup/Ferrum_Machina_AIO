@@ -223,5 +223,17 @@ $rb = Clear-FMWebAdvisor ([pscustomobject]@{ KeyPath = 'X'; UninstallString = ''
 Assert (-not $rb -and -not (Test-Path $wa) -and (Test-Path $other) -and $script:dead -eq 1) 'WebAdvisor: cartella eliminata, resto intatto'
 Remove-Item -LiteralPath $tmp -Recurse -Force
 
+# --- Criterio di Windows Installer: rimesso com'era, anche dopo un lavoro interrotto (registro simulato)
+$script:reg = @{}
+function Test-Path { return $true }
+function Get-ItemProperty { [CmdletBinding()] param($LiteralPath, $Name) if (-not $script:reg.ContainsKey($Name)) { throw 'assente' }; return [pscustomobject]@{ $Name = $script:reg[$Name] } }
+function New-ItemProperty { param($LiteralPath, $Name, $PropertyType, $Value, [switch]$Force) $script:reg[$Name] = $Value }
+function Set-ItemProperty { [CmdletBinding()] param($LiteralPath, $Name, $Value) $script:reg[$Name] = $Value }
+function Remove-ItemProperty { [CmdletBinding()] param($LiteralPath, $Name) $script:reg.Remove($Name) }
+$o = Set-FMNoCheckpoint; Assert ($script:reg['LimitSystemRestoreCheckpointing'] -eq 1) 'criterio impostato'
+Reset-FMCheckpoint $o; Assert ($script:reg.Count -eq 0) 'criterio tolto alla fine'
+[void](Set-FMNoCheckpoint); $o = Set-FMNoCheckpoint; Reset-FMCheckpoint $o; Assert ($script:reg.Count -eq 0) 'finestra chiusa a meta'': il lavoro dopo ripulisce'
+foreach ($v in 0, 1) { $script:reg = @{ LimitSystemRestoreCheckpointing = $v }; $o = Set-FMNoCheckpoint; Reset-FMCheckpoint $o; Assert ($script:reg.Count -eq 1 -and $script:reg['LimitSystemRestoreCheckpointing'] -eq $v) "criterio gia' presente ($v): rimesso com'era" }
+
 Write-Host ("Test superati: {0}, falliti: {1}" -f $script:pass, $script:fail)
 if ($script:fail) { exit 1 }

@@ -60,7 +60,10 @@ Assert ((Get-FMSystemTool 'pnputil.exe') -match 'pnputil\.exe$') 'strumento di s
 
 # --- Rilevamento robusto fuori da Windows: nessuna eccezione, risultati prudenti
 Assert ((Get-FMSecureBootState) -is [string]) 'Secure Boot: stato come stringa, senza eccezioni'
-Assert (@(Get-FMBitLockerVolumes).Count -ge 0) 'BitLocker: enumerazione senza eccezioni'
+function Get-Command { }
+function Get-CimInstance { param($Namespace, $ClassName, $ErrorAction) return @([pscustomobject]@{ DriveLetter = 'C:'; ProtectionStatus = 1 }, [pscustomobject]@{ DriveLetter = 'D:'; ProtectionStatus = 0 }, [pscustomobject]@{ DriveLetter = $null; ProtectionStatus = 1 }) }
+$bl = @(Get-FMBitLockerVolumes); Remove-Item Function:\Get-Command, Function:\Get-CimInstance
+Assert ($bl.Count -eq 2 -and $bl[0].On -and -not $bl[1].On) 'BitLocker senza cmdlet: stato letto in qualsiasi lingua'
 
 # --- Menu salvataggio: elenco coerente e preselezione delle sole cartelle con contenuti
 $items = New-FMItemList
@@ -77,6 +80,13 @@ Set-Content -LiteralPath (Join-Path $tmp 'a.txt') -Value ('x' * 1000)
 Set-Content -LiteralPath (Join-Path $tmp 'sub\b.txt') -Value ('y' * 2000)
 $m = Measure-FMFolder $tmp
 Assert ($m.Count -eq 2 -and $m.Bytes -ge 3000) "misura cartella: $($m.Count) file, $($m.Bytes) byte"
+[IO.File]::WriteAllText((Join-Path $tmp 'posta.pst'), 'x')
+Assert ((Get-FMFreeName $tmp 'posta.pst') -match 'posta_2\.pst$' -and (Get-FMFreeName $tmp 'altra.pst') -match 'altra\.pst$') 'archivi omonimi: nessuna sovrascrittura'
+$script:FMMissed.Clear(); $lock = [IO.File]::Open((Join-Path $tmp 'posta.pst'), 'Open', 'ReadWrite', 'None')
+function Copy-Item { throw 'file in uso' }
+[void](Copy-FMFiles $tmp (Join-Path $tmp 'dst') @('posta.pst', 'manca.txt')); Remove-Item Function:\Copy-Item
+Assert ($script:FMMissed.Count -eq 1 -and $script:FMMissed[0] -match 'posta\.pst') 'file in uso: segnalato'
+$lock.Close()
 Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
 
 Import-FMPackageCommand (Join-Path $root 'Windows\OperazioniCritiche\FM_Sicurezza_Pre_Intervento.fmp')

@@ -1,9 +1,9 @@
-# FM Controllo avvio 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Controllo avvio 1.1 - Windows PowerShell 5.1 - Windows 10/11
 # Elenca i programmi che partono con Windows e li confronta con StartupDB: da spegnere o da lasciare.
 # Spegne solo cio' che il tecnico conferma, con gli stessi interruttori di Gestione attivita' (reversibile).
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.1'
+$FMVersion = '1.1.0'
 $FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/Ferrum_Machina_AIO/main/StartupDB/database.json'
 $FMDbMaxBytes = 4194304
 $FMEmbeddedDb = '__FM_EMBEDDED_DB__'
@@ -200,7 +200,7 @@ function Get-FMUsers {
     $list = New-Object 'System.Collections.Generic.List[object]'
     foreach ($h in @(Get-ChildItem -Path 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue)) {
         $sid = $h.PSChildName
-        if ($sid -notmatch '^S-1-5-21-[0-9-]+$') { continue }
+        if ($sid -notmatch '^S-1-(5-21|12-1)-[0-9-]+$') { continue }
         $prof = ''
         try { $prof = [string](Get-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$sid" -ErrorAction Stop).ProfileImagePath } catch { $null = $_ }
         $label = if ($prof) { Get-FMFileName $prof } else { $sid }
@@ -463,12 +463,35 @@ function ConvertFrom-FMSelection([string]$Text, [int]$Max) {
     return @($out | Select-Object -Unique)
 }
 
-function Read-FMYesNo([string]$Prompt) {
+# Scarta i tasti rimasti in coda, per esempio un Invio di troppo o la coda di un incolla.
+function Clear-FMKeys { try { $Host.UI.RawUI.FlushInputBuffer() } catch { $null = $_ } }
+function Read-FMKey { return [string]$Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown').Character }
+
+# Una sola domanda a tasto singolo: gli altri tasti vengono ignorati senza ripeterla.
+function Read-FMChoice([string]$Prompt, [string]$Keys) {
+    Clear-FMKeys
+    Write-Host "$Prompt " -NoNewline
     while ($true) {
-        $a = "$(Read-Host $Prompt)".Trim()
-        if ($a -match '^[sS]$') { return $true }
-        if ($a -match '^[nN]$') { return $false }
-        Write-Host 'Rispondere s oppure n.'
+        # Dove il tasto singolo non e' disponibile (per esempio ISE) si risponde con Invio.
+        try { $a = Read-FMKey } catch { $a = "$(Read-Host)".Trim() }
+        $a = $a.ToUpperInvariant()
+        if ($a.Length -eq 1 -and $Keys.Contains($a)) { Write-Host $a; return $a }
+    }
+}
+function Read-FMYesNo([string]$Prompt) { return ((Read-FMChoice $Prompt 'SN') -eq 'S') }
+function Read-FMMode { return (Read-FMChoice 'Premi 1, 2 o Q (1 parte subito):' '12Q') }
+
+function Invoke-FMDisable([object[]]$Chosen, [System.Collections.Generic.List[object]]$Results) {
+    $n = 0
+    foreach ($c in $Chosen) {
+        $n++
+        $r = [pscustomobject]@{ Label = $c.Label; Kind = $c.Item.Kind; Scope = $c.Item.Scope; Outcome = ''; Note = '' }
+        try {
+            if (-not (Set-FMItemState $c.Item $false)) { $r.Outcome = 'Spento'; $c.Item.Enabled = $false; $c.Selected = $false }
+            else { $r.Outcome = 'Non riuscito'; $r.Note = 'risulta ancora acceso' }
+        } catch { $r.Outcome = 'Errore'; $r.Note = $_.Exception.Message }
+        $Results.Add($r)
+        Write-Host ("[{0}/{1}] {2} {3} {4}" -f $n, $Chosen.Count, $r.Outcome, $r.Label, $r.Note) -ForegroundColor $(if ($r.Outcome -eq 'Spento') { 'Green' } else { 'Red' })
     }
 }
 
@@ -604,12 +627,26 @@ function Start-FMSession {
         @($active | Where-Object { $_.Group -eq 'safe' }).Count, @($active | Where-Object { $_.Group -eq 'keep' }).Count, @($active | Where-Object { $_.Group -eq 'unknown' }).Count)
     Write-Host 'Controllati i profili utente con accesso effettuato; gli altri profili non vengono letti.' -ForegroundColor DarkGray
     $results = New-Object 'System.Collections.Generic.List[object]'
-    while ($true) {
+    # Una sola domanda: 1 spegne subito tutto cio' che e' sicuro.
+    $safe = @($active | Where-Object Selected)
+    if ($safe.Count) { Write-Host "`nDA SPEGNERE:" -ForegroundColor Cyan; foreach ($c in $safe) { Write-Host " - $($c.Label)" -ForegroundColor Green } }
+    else { Write-Host "`nNiente da spegnere: tutto a posto." -ForegroundColor Green }
+    $unk = @($active | Where-Object { $_.Group -eq 'unknown' }).Count
+    if ($unk) { Write-Host "Altri $unk programmi non sono nel database: restano accesi, elenco nel report." }
+    Write-Host ''
+    if ($safe.Count) { Write-Host "1 = SPEGNI          tutti e $($safe.Count), si puo' annullare" -ForegroundColor Green } else { Write-Host '1 = FINE            salva solo il report' -ForegroundColor Green }
+    Write-Host '2 = Scelgo io       elenco completo, dettagli e riattivazione'
+    Write-Host 'Q = Esci senza modifiche'
+    $mode = Read-FMMode
+    if ($mode -eq 'Q') { Write-Host 'Nessuna modifica.'; return }
+    if ($mode -eq '1') { Invoke-FMDisable $safe $results }
+    while ($mode -eq '2') {
         if ($active.Count) { Show-FMList $active } else { Write-Host "`nNessun programma acceso all'avvio." -ForegroundColor Green }
         $sel = @($active | Where-Object Selected).Count
         Write-Host "`nSelezionati da spegnere: $sel.  (!) = da lasciare: leggere l'avviso con D" -ForegroundColor Cyan
         Write-Host 'Numeri o intervalli (es. 1,4,7-9) = cambia selezione | P = solo sicuri | N = nessuno'
         Write-Host 'D numero = dettagli | R = riattiva elementi spenti | A = avanti | Q = esci senza modifiche'
+        Clear-FMKeys
         $ans = "$(Read-Host 'Scelta')".Trim()
         if ($ans -match '^[Qq]$') { Write-Host 'Uscita: nessuna altra modifica.'; break }
         if ($ans -match '^[Aa]$') {
@@ -624,20 +661,9 @@ function Start-FMSession {
                 }
             }
             $risky = @($chosen | Where-Object { $_.Group -eq 'keep' }).Count
-            if (-not (Read-FMYesNo 'Sei sicuro? (s/n)')) { Write-Host 'Annullato: nessuna modifica.'; continue }
-            if ($risky -and -not (Read-FMYesNo "Hai scelto $risky elementi DA LASCIARE. Confermi di spegnerli comunque? (s/n)")) { Write-Host 'Annullato: nessuna modifica.'; continue }
-            $n = 0
-            foreach ($c in $chosen) {
-                $n++
-                $r = [pscustomobject]@{ Label = $c.Label; Kind = $c.Item.Kind; Scope = $c.Item.Scope; Outcome = ''; Note = '' }
-                try {
-                    if (-not (Set-FMItemState $c.Item $false)) { $r.Outcome = 'Spento'; $c.Item.Enabled = $false; $c.Selected = $false }
-                    else { $r.Outcome = 'Non riuscito'; $r.Note = 'risulta ancora acceso' }
-                } catch { $r.Outcome = 'Errore'; $r.Note = $_.Exception.Message }
-                $results.Add($r)
-                $color = if ($r.Outcome -eq 'Spento') { 'Green' } else { 'Red' }
-                Write-Host ("[{0}/{1}] {2} {3} {4}" -f $n, $chosen.Count, $r.Outcome, $r.Label, $r.Note) -ForegroundColor $color
-            }
+            if ($risky) { Write-Host "Attenzione: $risky di questi sono DA LASCIARE." -ForegroundColor Red }
+            if (-not (Read-FMYesNo 'Sei sicuro? Premi S o N:')) { Write-Host 'Annullato: nessuna modifica.'; continue }
+            Invoke-FMDisable $chosen $results
             $active = @($all | Where-Object { $_.Item.Enabled })
             break
         }
@@ -665,15 +691,19 @@ function Start-FMSession {
         }
         Write-Host 'Le modifiche valgono dal prossimo accesso a Windows. Nulla e'' stato disinstallato.'
     } else { Write-Host 'Nessuna modifica.' }
-    if (Read-FMYesNo 'Salvare il report sul Desktop? (s/n)') {
-        try { Write-Host "Report: $(Save-FMReport (Get-FMReportText $sys $dbInfo.Source $all $results.ToArray()) $sys.Computer)" -ForegroundColor Green }
-        catch { Write-Warning "Report non salvato: $($_.Exception.Message)" }
-    }
-    Write-Host 'Gli esiti non vengono trasferiti automaticamente a FM: riportarli nella lavorazione se necessario.'
+    try { Write-Host "Report: $(Save-FMReport (Get-FMReportText $sys $dbInfo.Source $all $results.ToArray()) $sys.Computer)" -ForegroundColor Green }
+    catch { Write-Warning "Report non salvato: $($_.Exception.Message)" }
+}
+
+# Update Manager riavvia il PC da solo: finche' lavora non si comincia altro.
+function Test-FMUpdating {
+    if (-not (Test-Path -LiteralPath (Join-Path $env:ProgramData 'FerrumMachina\UpdateManager\motore.ps1'))) { return $false }
+    try { return [bool](Get-ScheduledTask -TaskName 'FerrumMachina Update Manager' -ErrorAction Stop) } catch { return $false }
 }
 
 function Invoke-FMAvvio {
     if (-not (Test-FMHost)) { return }
+    if (Test-FMUpdating) { Write-Warning 'Update Manager sta ancora lavorando e puo'' riavviare il PC: aspettare che finisca, poi rilanciare. Per vedere a che punto e'', aprire Update Manager.'; return }
     Start-FMSession
 }
 

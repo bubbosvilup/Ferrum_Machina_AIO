@@ -1,4 +1,4 @@
-# FM Report finale 1.0 — sorgenti
+# FM Report finale 1.1 — sorgenti
 
 `Windows/Diagnostica/FM_Report_Finale.fmp` è **generato**: non modificarlo a mano. È l'ultimo passo di Preparazione PC nuovo e Tagliando PC.
 
@@ -20,7 +20,6 @@ Sotto il verdetto: cosa resta da fare, consigli, lavori eseguiti. I dettagli si 
 - Per ogni modulo vale l'ultima esecuzione; le precedenti restano nei dettagli. Dopo aver sistemato qualcosa, rilanciare il modulo e poi il Report finale. Le cose fatte a mano, senza rilanciare il modulo, restano elencate.
 - Salvato il foglio, **sposta** i report singoli in `%ProgramData%\FerrumMachina\Report`. `FM_Chiudi.cmd` copia sulla chiavetta anche quelli.
 - La Radiografia è di prima dei lavori: guasti, schermate blu e licenza sono da fare; antivirus e driver video da ricontrollare; la batteria è un consiglio; il resto è nei dettagli.
-- Una Radiografia salvata in una cartella diversa dal Desktop non viene trovata.
 - Dai report si copia solo testo, mai HTML.
 
 I test usano i generatori di report veri degli altri moduli: se uno cambia formato, falliscono.

@@ -1,4 +1,4 @@
-# FM Debloat Modern 3.3.0 — sorgenti
+# FM Debloat Modern 3.4.0 — sorgenti
 
 `Windows/Pulizia/FM_Debloat_OEM.fmp` è **generato**: non modificarlo a mano.
 
@@ -50,8 +50,10 @@ Rigenerare quando cambia il motore o per aggiornare la copia incorporata. Il mot
 - Dopo la rimozione di un antivirus il report dice se Microsoft Defender è attivo.
 - HP Wolf Security, utility del produttore, funzioni hardware e integrazioni di Windows non vengono mai toccati: sono elencati in "Lasciati: da valutare".
 - Report `FM_Debloat_<PC>_<data>.html` sul Desktop pubblico, riscritto dopo ogni rimozione. `FM_Chiudi.cmd` lo copia sulla chiavetta.
+- Spegne le app promozionali che Windows installa da solo e i suggerimenti in Start e Impostazioni, per gli utenti con accesso effettuato: sono interruttori di Impostazioni, si possono riaccendere. Chi crea un nuovo utente dopo li ritrova accesi.
+- Se non c'è bloatware chiede solo se spegnere questi suggerimenti; il report viene salvato comunque.
 - Il riavvio non viene mai avviato dallo script; se serve, è indicato.
 
 ## Modo manuale (3)
 
-Numeri e intervalli, `P` consigliati, `T` tutti, `N` nessuno, `D n` dettagli e fonti, `U` software del produttore non classificato, `V` protetti, `A` avanti, `Q` esci. Poi conferma e punto di ripristino facoltativo, a tasto singolo. Gli EXE senza riga silenziosa aprono il disinstallatore del produttore; una firma non valida chiede conferma. Alla fine ricontrollo dei disinstallatori rimasti aperti e riepilogo.
+Numeri e intervalli, `P` consigliati, `T` tutti, `N` nessuno, `D n` dettagli e fonti, `U` software del produttore non classificato, `V` protetti, `A` avanti, `Q` esci. Poi conferma e punto di ripristino facoltativo, a tasto singolo. Gli EXE senza riga silenziosa aprono il disinstallatore del produttore; una firma non valida chiede conferma. Alla fine ricontrollo dei disinstallatori rimasti aperti, riepilogo e report.

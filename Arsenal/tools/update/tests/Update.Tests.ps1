@@ -91,6 +91,10 @@ function Get-FMNow { return $script:sim.Now }
 function Wait-FMSeconds([int]$Seconds) { $script:sim.Now = $script:sim.Now.AddSeconds($Seconds); if ($script:sim.OnWait) { & $script:sim.OnWait } }
 function Set-FMAwake {}
 function Enable-FMMicrosoftUpdate { $script:sim.Mu++ }
+function Sync-FMClock { $script:sim.Clock++ }
+function Start-FMStoreUpdate { $script:sim.Store++ }
+function Suspend-FMBitLocker { $script:sim.Log.Add('sospeso'); return $script:sim.Suspend }
+function Test-FMInternet { return $script:sim.Web }
 function Get-FMBuild { return "24H2 (26100.$($script:sim.Ubr))" }
 function Get-FMBoot { return "avvio $($script:sim.Boots)" }
 function Get-FMFree { return [double]$script:sim.Free }
@@ -107,7 +111,7 @@ function Find-FMUpdates([object]$State) {
     if ($script:sim.SearchError) { ComError $script:sim.SearchError }
     return @($script:sim.Updates | Where-Object { -not $_.Done -and $script:sim.Boots -ge $_.Wave -and $script:sim.Now -ge $_.After } | ForEach-Object { $_.U.Pending = ($_.Staged -gt $script:sim.Boots); $_.U })
 }
-function Save-FMUpdate([object]$State, [object]$Update) { return [pscustomobject]@{ Ok = $true; Code = [int64]0; Reboot = $false } }
+function Save-FMUpdate([object]$State, [object]$Update) { $x = $script:sim.Updates | Where-Object { $_.U.Key -eq $Update.Key }; if ($x.NoFile) { ComError (-2145107924) }; return [pscustomobject]@{ Ok = $true; Code = [int64]0; Reboot = $false } }
 function Install-FMUpdate([object]$State, [object]$Update) {
     $x = $script:sim.Updates | Where-Object { $_.U.Key -eq $Update.Key }
     $script:sim.Log.Add($Update.Title)
@@ -120,13 +124,13 @@ function Install-FMUpdate([object]$State, [object]$Update) {
 }
 function Upd([string]$Id, [hashtable]$Opt = @{}) {
     $type = if ($Opt.Driver) { 2 } else { 1 }; $cat = if ($Opt.Cat) { $Opt.Cat } else { $sec }; $class = if ($Opt.Bios) { 'Firmware' } else { '' }
-    $h = @{ Wave = 0; After = [datetime]::MinValue; Staged = 0; Reboot = $false; Fail = 0; Ghost = $false; Refuse = $false; Done = $false; OnInstall = $null; U = (ConvertTo-FMUpdate (RawUpdate $Id $type $cat "Agg $Id" $class ([bool]$Opt.Browse))) }
+    $h = @{ Wave = 0; After = [datetime]::MinValue; Staged = 0; Reboot = $false; Fail = 0; Ghost = $false; Refuse = $false; NoFile = $false; Done = $false; OnInstall = $null; U = (ConvertTo-FMUpdate (RawUpdate $Id $type $cat "Agg $Id" $class ([bool]$Opt.Browse))) }
     foreach ($k in $Opt.Keys) { if ($h.ContainsKey($k)) { $h[$k] = $Opt[$k] } }
     return [pscustomobject]$h
 }
 function NewSim([object[]]$Updates, [int]$Mode = 1) {
     Get-ChildItem -LiteralPath $tmp -File | Where-Object { $_.Name -ne 'sorgente.ps1' } | Remove-Item -Force
-    $script:sim = @{ Now = [datetime]'2026-12-28 10:00:00'; Boots = 0; Pending = $false; Sticky = $false; Shutdowns = 0; Mu = 0; Tasks = $true; Searches = 0; Offline = 0; SearchError = 0
+    $script:sim = @{ Now = [datetime]'2026-12-28 10:00:00'; Boots = 0; Pending = $false; Sticky = $false; Shutdowns = 0; Mu = 0; Clock = 0; Store = 0; Suspend = $true; Web = $true; Tasks = $true; Searches = 0; Offline = 0; SearchError = 0
         Free = 100GB; Battery = -1; NoDriver = @(); Ubr = 1; Updates = $Updates; Log = (New-Object 'System.Collections.Generic.List[string]'); OnWait = $null; OnBoot = $null }
     $st = New-FMState $Mode ([pscustomobject]@{ Computer = 'PC-PROVA'; Model = 'Prova & C.'; Caption = 'Windows 11 Home'; Build = (Get-FMBuild); Lcid = 1040 })
     $st.engine = Get-FMHash $script:engine
@@ -147,7 +151,7 @@ try {
     NewSim @((Upd 'driver' @{ Driver = $true }), (Upd 'cumulativo' @{ Reboot = $true }), (Upd 'net' @{ Wave = 1; Reboot = $true }), (Upd 'finale' @{ Wave = 2 }))
     $s = RunPc
     Assert ($s.status -eq 'finito' -and @($s.items).Count -eq 4 -and -not @($s.items | Where-Object { -not $_.ok }).Count) "percorso normale: $($s.status) $($s.reason)"
-    Assert ($s.reboots -eq 3 -and $script:sim.Shutdowns -eq 3 -and $s.starts -eq 4 -and $script:sim.Mu -eq 1) "due riavvii richiesti piu' quello di verifica: $($s.reboots)"
+    Assert ($s.reboots -eq 3 -and $script:sim.Shutdowns -eq 3 -and $s.starts -eq 4 -and $script:sim.Mu -eq 1 -and $script:sim.Clock -eq 1 -and $script:sim.Store -eq 1) "due riavvii richiesti piu' quello di verifica: $($s.reboots)"
     Assert (($script:sim.Log -join ',') -eq 'Agg cumulativo,Agg driver,Agg net,Agg driver,Agg finale,Agg driver') "ordine: $($script:sim.Log -join ',')"
     Assert (-not $script:sim.Tasks) 'attivita'' temporanee eliminate alla fine'
     Assert ($script:sim.Searches -eq 7 -and $s.rounds -eq $script:sim.Searches) "tre ricerche vuote dopo l'ultimo riavvio: $($script:sim.Searches)"
@@ -171,6 +175,20 @@ try {
     # Fallisce, ma passa dopo il riavvio
     NewSim @((Upd 'timido' @{ Fail = -2145116149 })); $script:sim.OnBoot = { $script:sim.Updates[0].Fail = 0 }; $s = RunPc
     Assert ($s.status -eq 'finito' -and $s.items[0].ok -and $s.items[0].attempts -eq 2) 'non riuscito: riprovato dopo un riavvio'
+    # BIOS e nuova versione mai sopra un riavvio in sospeso; BitLocker sospeso prima del BIOS
+    NewSim @((Upd 'bios' @{ Driver = $true; Bios = $true }), (Upd 'cu' @{ Reboot = $true }), (Upd 'ver' @{ Cat = '3689bdc8-b205-4af4-8d4a-a63924c5e9d5'; Reboot = $true })); $s = RunPc
+    Assert (($script:sim.Log -join ',') -eq 'Agg cu,Agg ver,sospeso,Agg bios' -and $s.reboots -eq 3) "un riavvio prima di ogni fase delicata: $($script:sim.Log -join ',') $($s.reboots)"
+    NewSim @((Upd 'bios' @{ Driver = $true; Bios = $true }), (Upd 'cu')); $script:sim.Suspend = $false; $s = RunPc
+    Assert ($s.status -eq 'finito' -and $script:sim.Log -notcontains 'Agg bios' -and (Get-FMItemReason ($s.items | Where-Object { -not $_.ok })) -match 'BitLocker') 'BitLocker non sospeso: BIOS non toccato'
+    # Un solo file irraggiungibile non ferma gli altri; senza Internet invece si aspetta
+    NewSim @((Upd 'perso' @{ NoFile = $true }), (Upd 'sano')); $s = RunPc
+    Assert ($s.status -eq 'finito' -and @($s.items | Where-Object ok).Count -eq 1 -and @($s.items | Where-Object { -not $_.ok }).Count -eq 1) "file irraggiungibile: gli altri vanno avanti ($($s.reason))"
+    # Fallito e poi non piu' proposto (sostituito): non resta come problema
+    NewSim @((Upd 'vecchio' @{ Fail = -2145116149 }), (Upd 'nuovo' @{ Wave = 1 })); $script:sim.OnBoot = { $script:sim.Updates[0].Done = $true }; $s = RunPc
+    Assert ($s.status -eq 'finito' -and @($s.items | Where-Object { -not $_.ok }).Count -eq 0 -and $s.items[0].title -eq 'Agg nuovo') 'non riuscito e poi sostituito: nessun falso allarme'
+    # Il passaggio a Windows 11 preparato da Windows non deve partire con un nostro riavvio
+    NewSim @((Upd 'w11' @{ Staged = 9; Cat = '3689bdc8-b205-4af4-8d4a-a63924c5e9d5' })); $script:sim.Updates[0].U.Title = 'Windows 11, version 26H2'; $st = Read-FMState; $st.windows = 'Windows 10 Home'; Save-FMState $st; $s = RunPc
+    Assert ($s.status -eq 'finito' -and $s.reboots -eq 0 -and $s.left[0].why -eq 'windows11') 'Windows 11 su Windows 10: solo segnalato'
     # BIOS a batteria: aspetta l'alimentatore anche con carica alta
     NewSim @((Upd 'bios' @{ Driver = $true; Bios = $true })); $script:sim.Battery = 90; $s = RunPc
     Assert ($s.status -eq 'fermato' -and $script:sim.Log.Count -eq 0 -and $s.reason -match 'alimentatore') 'BIOS mai a batteria'
@@ -212,6 +230,11 @@ try {
     # 3h. Errore di ricerca non di rete: tre prove
     NewSim @(); $script:sim.SearchError = -2147023838; $s = RunPc
     Assert ($s.status -eq 'fermato' -and $script:sim.Searches -eq 3 -and $s.reason -match '0x80070422' -and $s.reason -match 'disattivato') "errore di ricerca: $($s.reason)"
+
+    NewSim @((Upd 'x')); $script:sim.SearchError = -2145124329; $script:sim.OnBoot = { $script:sim.SearchError = 0 }; $s = RunPc
+    Assert ($s.status -eq 'finito' -and $s.items[0].ok -and $s.reboots -ge 1) 'Windows Update bloccato: si riavvia e riprende'
+    NewSim @(); $script:sim.SearchError = -2145124329; $s = RunPc
+    Assert ($s.status -eq 'fermato' -and $s.reboots -eq 2) 'bloccato anche dopo due riavvii: stop'
 
     # 3i. Fermato dal tecnico a meta'
     NewSim @((Upd 'a' @{ OnInstall = { [IO.File]::WriteAllText((Get-FMFile 'ferma'), '') } }), (Upd 'b')); $s = RunPc
@@ -272,7 +295,7 @@ try {
     function Register-FMTasks { $script:sim.Tasks = $true; $script:sim.Registered = $true }
     function Test-FMTaskRunning { return $false }
     function Start-FMTask { [void](RunPc) }
-    $script:pc = [pscustomobject]@{ Computer = 'PC-PROVA'; Model = 'M'; Os = '11'; Caption = 'Windows 11 Home'; Build = '24H2'; Lcid = 1040; Free = 100GB; Battery = -1; DiskAlarm = $false; BootLock = $false; Pending = $false; ServiceOff = $false; Wsus = '' }
+    $script:pc = [pscustomobject]@{ Computer = 'PC-PROVA'; Model = 'M'; Os = '11'; Caption = 'Windows 11 Home'; Build = '24H2'; Lcid = 1040; Free = 100GB; Battery = -1; DiskAlarm = $false; BootLock = $false; Encrypted = $false; Pending = $false; ServiceOff = $false; Wsus = '' }
     function Get-FMPc { return $script:pc }
     function Session([string[]]$Answers) { $script:out.Clear(); $script:opened = ''; foreach ($a in $Answers) { $script:answers.Enqueue($a) }; Start-FMSession; $left = $script:answers.Count; $script:answers.Clear(); return $left }
 
@@ -287,6 +310,7 @@ try {
     $script:pc.ServiceOff = $true; $l = Session @(); Assert (($script:out -join "`n") -match 'disattivato') 'servizio spento'; $script:pc.ServiceOff = $false
     $script:pc.DiskAlarm = $true; $l = Session @('n'); Assert ($l -eq 0 -and ($script:out -join "`n") -match 'FERMATI') 'disco in allarme'; $script:pc.DiskAlarm = $false
     $script:pc.BootLock = $true; $l = Session @('q'); Assert (($script:out -join "`n") -match 'BitLocker') 'avviso BitLocker'; $script:pc.BootLock = $false
+    $script:pc.Encrypted = $true; $l = Session @('q'); Assert (($script:out -join "`n") -match 'chiave di ripristino') 'avviso disco cifrato'; $script:pc.Encrypted = $false
     # Invio di troppo e tasti a caso: la domanda compare una volta sola
     $script:out.Clear(); foreach ($k in "`r", '', 'x', 'S') { $script:answers.Enqueue($k) }
     Assert ((Read-FMYesNo 'Parto?') -and @($script:out | Where-Object { $_ -match 'Parto' }).Count -eq 1 -and $script:out.Count -eq 2) 'domanda unica'

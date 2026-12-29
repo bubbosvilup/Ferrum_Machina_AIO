@@ -1,4 +1,4 @@
-# FM Update Manager 1.1 - Windows PowerShell 5.1 - Windows 10/11
+# FM Update Manager 1.2 - Windows PowerShell 5.1 - Windows 10/11
 # Porta Windows Update fino in fondo da solo: cerca, scarica, installa, riavvia e ricomincia finche' non resta nulla.
 # Il lavoro lo fa un'attivita' pianificata temporanea (SYSTEM): questa finestra mostra solo l'avanzamento e si puo' chiudere.
 param([switch]$Lavora, [switch]$Mostra)
@@ -7,7 +7,7 @@ $FMSelf = $PSCommandPath
 
 # Costanti in una funzione: cosi' il motore si puo' ricostruire anche quando il comando viene incollato nella console.
 function Set-FMConstants {
-    $FMVersion = '1.1.0'
+    $FMVersion = '1.2.0'
     $FMTaskWork = 'FerrumMachina Update Manager'
     $FMTaskShow = 'FerrumMachina Update Manager - Avanzamento'
     $FMMutex = 'Global\FerrumMachinaUpdateManager'
@@ -101,6 +101,7 @@ function Get-FMCodeText([string]$Hex) {
         '^0x800F0922$' { return 'installazione annullata da Windows: spesso manca spazio nella partizione di avvio' }
         '^0x80240020$' { return 'richiede un utente davanti al PC' }
         '^0x8024200B$' { return 'il programma di installazione non è riuscito (spesso un driver)' }
+        '^0x80310000$' { return 'BitLocker non si sospende: BIOS non toccato per sicurezza' }
         '^0x80070005$' { return 'accesso negato: possibile blocco dell''antivirus' }
         default { return 'errore di Windows Update' }
     }
@@ -301,9 +302,9 @@ function Search-FMUpdates([object]$State, [string]$Criteria) {
 # Senza DeploymentAction Windows restituisce solo gli aggiornamenti con azione "Installation":
 # i facoltativi vanno chiesti a parte. Se il PC non accetta il secondo criterio resta valida la prima ricerca.
 function Find-FMUpdates([object]$State) {
-    $all = @(Search-FMUpdates $State 'IsInstalled=0 and IsHidden=0')
+    $all = @(Search-FMUpdates $State 'IsInstalled=0 and IsHidden=0'); $script:FMOptionalKo = $false
     try { $more = @(Search-FMUpdates $State "IsInstalled=0 and IsHidden=0 and DeploymentAction='OptionalInstallation'") }
-    catch { $c = Get-FMErrorCode $_; if (Test-FMNetCode $c) { throw }; $more = @(); Write-FMLog "Ricerca dei facoltativi non riuscita: $(Format-FMCode $c)" }
+    catch { $c = Get-FMErrorCode $_; if (Test-FMNetCode $c) { throw }; $more = @(); $script:FMOptionalKo = $true; Write-FMLog "Ricerca dei facoltativi non riuscita: $(Format-FMCode $c)" }
     foreach ($u in $more) { if (@($all | ForEach-Object { $_.Key }) -cnotcontains $u.Key) { $all += $u } }
     return $all
 }
@@ -316,6 +317,32 @@ function Enable-FMMicrosoftUpdate {
         $m.ClientApplicationID = 'Ferrum Machina Update Manager'
         [void]$m.AddService2('7971f918-a847-4430-9279-4a52d1efe18d', 7, '')
     } catch { Write-FMLog "Altri prodotti Microsoft non attivati: $($_.Exception.Message)" }
+}
+
+# Con l'orologio sbagliato, frequente sui PC nuovi, le connessioni sicure vengono rifiutate.
+function Sync-FMClock {
+    try {
+        Start-Service -Name W32Time -ErrorAction Stop
+        & (Join-Path $env:windir 'System32\w32tm.exe') /resync /force | Out-Null
+    } catch { Write-FMLog "Ora non sincronizzata: $($_.Exception.Message)" }
+}
+
+# Chiede allo Store di aggiornare le app: ci pensa Windows in sottofondo mentre si lavora agli aggiornamenti.
+function Start-FMStoreUpdate {
+    try {
+        Get-CimInstance -Namespace 'root/cimv2/mdm/dmmap' -ClassName 'MDM_EnterpriseModernAppManagement_AppManagement01' -ErrorAction Stop | Invoke-CimMethod -MethodName UpdateScanMethod -ErrorAction Stop | Out-Null
+        Write-FMLog 'Aggiornamento delle app dello Store avviato'
+    } catch { Write-FMLog "App dello Store non aggiornate: $($_.Exception.Message)" }
+}
+
+# Cambiando il BIOS, BitLocker puo' chiedere la chiave di ripristino: lo si sospende fino al prossimo riavvio, poi torna da solo.
+function Test-FMEncrypted {
+    try { return [bool]@(Get-CimInstance -Namespace 'root/cimv2/Security/MicrosoftVolumeEncryption' -ClassName 'Win32_EncryptableVolume' -Filter "DriveLetter='$env:SystemDrive'" -ErrorAction Stop | Where-Object { [int]$_.ProtectionStatus -eq 1 }).Count } catch { return $false }
+}
+function Suspend-FMBitLocker {
+    if (-not (Test-FMEncrypted)) { return $true }
+    try { Suspend-BitLocker -MountPoint $env:SystemDrive -RebootCount 1 -ErrorAction Stop | Out-Null; Write-FMLog 'BitLocker sospeso fino al prossimo riavvio'; return $true }
+    catch { Write-FMLog "BitLocker non sospeso: $($_.Exception.Message)"; return $false }
 }
 
 function New-FMUpdateList([object]$Update) {
@@ -399,7 +426,7 @@ function Get-FMPc {
     $svc = Get-Service -Name wuauserv -ErrorAction SilentlyContinue
     return [pscustomobject]@{
         Computer = [string]$env:COMPUTERNAME; Model = ("$($cs.Manufacturer) $($cs.Model)").Trim(); Os = $label; Caption = ([string]$os.Caption -replace '^Microsoft ', '')
-        Build = (Get-FMBuild); Lcid = [int](Get-UICulture).LCID; Free = (Get-FMFree); Battery = (Get-FMBattery); DiskAlarm = (Test-FMDiskAlarm); BootLock = (Test-FMBootLock)
+        Build = (Get-FMBuild); Lcid = [int](Get-UICulture).LCID; Free = (Get-FMFree); Battery = (Get-FMBattery); DiskAlarm = (Test-FMDiskAlarm); BootLock = (Test-FMBootLock); Encrypted = (Test-FMEncrypted)
         Pending = (Test-FMRebootNeeded); ServiceOff = [bool](-not $svc -or [string]$svc.StartType -eq 'Disabled')
         Wsus = [string](Get-FMRegValue 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' 'WUServer')
     }
@@ -467,7 +494,15 @@ function Test-FMLimits([object]$State) {
 }
 
 # Ripete un'operazione quando manca Internet, con attese crescenti e un limite complessivo.
-function Invoke-FMOnline([object]$State, [scriptblock]$Action) {
+# $Single: riguarda un solo aggiornamento. Se Internet c'e' ma quel file non arriva, si rinuncia a quello e si va avanti.
+function Test-FMInternet {
+    try {
+        $q = [Net.WebRequest]::Create('http://www.msftconnecttest.com/connecttest.txt'); $q.Timeout = 8000
+        $r = $q.GetResponse()
+        try { return ((New-Object IO.StreamReader($r.GetResponseStream())).ReadToEnd() -eq 'Microsoft Connect Test') } finally { $r.Close() }
+    } catch { return $false }
+}
+function Invoke-FMOnline([object]$State, [scriptblock]$Action, [bool]$Single = $false) {
     $phase = $State.phase; $detail = $State.detail; $cur = $State.current; $tot = $State.total
     $waited = 0; $step = 60
     while ($true) {
@@ -475,6 +510,7 @@ function Invoke-FMOnline([object]$State, [scriptblock]$Action) {
         try { $r = & $Action; if ($r -and $r.PSObject.Properties['Ok'] -and -not $r.Ok) { $code = $r.Code } }
         catch { $code = Get-FMErrorCode $_; if (-not (Test-FMNetCode $code)) { throw } }
         if (-not (Test-FMNetCode $code)) { return $r }
+        if ($Single -and $waited -ge 180 -and (Test-FMInternet)) { return [pscustomobject]@{ Ok = $false; Code = $code; Reboot = $false } }
         if ($waited -ge $FMNetMinutes * 60) { Stop-FMRun "Internet assente da più di $FMNetMinutes minuti" }
         Set-FMPhase $State 'Attendo Internet' "nuovo tentativo tra $([int]($step / 60)) min ($(Format-FMCode $code))"
         for ($i = 0; $i -lt $step; $i += 10) { Wait-FMSeconds 10; if (Test-FMStop) { Stop-FMRun 'Fermato dal tecnico' } }
@@ -530,21 +566,28 @@ function Invoke-FMRound([object]$State) {
     $State.rounds++
     Set-FMPhase $State 'Cerco aggiornamenti' "ricerca numero $($State.rounds)"
     $found = @(Invoke-FMOnline $State { [pscustomobject]@{ List = @(Find-FMUpdates $State) } })[0].List
+    # Non riusciti che Windows non propone piu': li ha installati o sostituiti con altri, non sono piu' un problema.
+    $keys = @($found | ForEach-Object { $_.Key })
+    if (-not $script:FMOptionalKo) { $State.items = @($State.items | Where-Object { $_.ok -or $keys -ccontains $_.key }) }
     $todo = @(Select-FMUpdates $State $found)
     # Gia' installati, da Windows o da noi, ma in attesa di un riavvio: prima si riavvia, poi si ricomincia.
-    if ($State.idle_reboots -lt $FMMaxIdleReboots -and @($found | Where-Object { $_.Pending }).Count) { Invoke-FMReboot $State $false; return 'riavvio' }
+    if ($State.idle_reboots -lt $FMMaxIdleReboots -and @($found | Where-Object { $_.Pending -and -not (Get-FMSkipReason $_ $State.windows) }).Count) { Invoke-FMReboot $State $false; return 'riavvio' }
     if (-not $todo.Count) { return (Test-FMFinished $State) }
     $State.quiet = 0
-    $n = 0; $reboot = $false; $worked = $false; $again = $false
+    $n = 0; $reboot = $false; $worked = $false; $again = $false; $kind = ''
     foreach ($u in $todo) {
+        # Nuova versione di Windows e BIOS partono solo da un PC pulito, senza altro in attesa di riavvio.
+        if ($u.Kind -ne $kind -and @('versione', 'firmware') -contains $u.Kind -and ($reboot -or ($worked -and (Test-FMRebootNeeded)))) { $reboot = $true; break }
+        $kind = $u.Kind
         $n++
         Test-FMLimits $State
         Wait-FMPower $State ($u.Kind -eq 'firmware')
         try {
             Set-FMPhase $State 'Scarico' $u.Title $n $todo.Count
-            $r = Invoke-FMOnline $State { Save-FMUpdate $State $u }
+            $r = Invoke-FMOnline $State { Save-FMUpdate $State $u } $true
             if ($r.Ok) {
                 Set-FMPhase $State 'Installo' $u.Title $n $todo.Count
+                if ($u.Kind -eq 'firmware' -and -not (Suspend-FMBitLocker)) { throw (New-Object Runtime.InteropServices.COMException('BitLocker non sospeso', -2144272384)) }
                 $r = Install-FMUpdate $State $u
             }
         } catch [OperationCanceledException] { throw }
@@ -597,7 +640,7 @@ function Invoke-FMWork {
         if ($state.status -ceq 'riavvio' -and $state.boot -ceq (Get-FMBoot)) { Set-FMPhase $state 'Riavvio' 'il precedente è stato annullato'; Invoke-FMShutdown; return }
         $state.status = 'lavoro'
         Set-FMPhase $state $(if ($state.starts -gt 1) { 'Riprendo' } else { 'Inizio' }) ''
-        if ($state.starts -eq 1) { Enable-FMMicrosoftUpdate }
+        if ($state.starts -eq 1) { Sync-FMClock; Enable-FMMicrosoftUpdate; Start-FMStoreUpdate }
         while ($true) {
             try {
                 $r = Invoke-FMRound $state
@@ -612,6 +655,8 @@ function Invoke-FMWork {
                 $state.errors++
                 Write-FMLog "Errore $hex : $($_.Exception.Message)"
                 $script:FMSession = $null
+                # Prima di arrendersi si riavvia: spesso Windows Update si sblocca. Non serve se e' spento o vietato.
+                if ($state.errors -ge 3 -and $state.idle_reboots -lt $FMMaxIdleReboots -and $state.reboots -lt $FMMaxReboots -and @('0x80070422', '0x80240025', '0x8024002E', '0x80070070') -notcontains $hex) { $state.errors = 0; Invoke-FMReboot $state $false; return }
                 if ($state.errors -ge 3) { Complete-FMRun $state 'fermato' "$(Get-FMCodeText $hex) ($hex)"; return }
                 Set-FMPhase $state 'Attendo' "errore $hex, riprovo tra due minuti"
                 Wait-FMSeconds 120
@@ -793,6 +838,7 @@ function Start-FMSession {
     if ($pc.Os -eq '10') { Write-Host '  Windows 10: senza programma ESU arrivano solo antivirus, driver e poco altro.' -ForegroundColor Yellow }
     if ($pc.Pending) { Write-Host '  Windows aspetta già un riavvio: il lavoro comincerà da lì.' -ForegroundColor Yellow }
     if ($pc.BootLock) { Write-Host '  BitLocker chiede un PIN o una chiavetta all''accensione: a ogni riavvio il PC si ferma ad aspettarti.' -ForegroundColor Red }
+    elseif ($pc.Encrypted) { Write-Host '  Disco cifrato (BitLocker): prima di aggiornare anche il BIOS assicurati che il cliente abbia la chiave di ripristino.' -ForegroundColor Yellow }
     if ($pc.Battery -ge 0) { Write-Host "  Il portatile va a batteria ($($pc.Battery)%): collegare l'alimentatore." -ForegroundColor Red }
     if ($pc.DiskAlarm) {
         Write-Host "`nFERMATI: un disco segnala un guasto. Prima fai FM Salvataggio dati." -ForegroundColor Red

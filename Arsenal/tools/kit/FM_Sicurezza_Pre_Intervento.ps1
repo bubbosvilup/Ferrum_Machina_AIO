@@ -3,11 +3,11 @@
 # controlla BitLocker/cifratura e Secure Boot, e offre di sospendere BitLocker per uno o piu' riavvii,
 # cosi' il PC riparte senza chiedere la chiave di ripristino. Non disattiva nulla in modo permanente.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.0.1'
 
 # __FM_COMMON__
 
-# Stato BitLocker tramite i cmdlet, con ripiego su manage-bde dove i cmdlet non ci sono (Windows Home).
+# Stato BitLocker tramite i cmdlet, con ripiego su WMI dove i cmdlet non ci sono (Windows Home).
 function Get-FMBitLockerVolumes {
     $vols = New-Object 'System.Collections.Generic.List[object]'
     $haveCmdlet = [bool](Get-Command Get-BitLockerVolume -ErrorAction SilentlyContinue)
@@ -22,20 +22,10 @@ function Get-FMBitLockerVolumes {
         }
         return $vols.ToArray()
     }
-    # Ripiego manage-bde (nativo a 64 bit anche da PowerShell a 32 bit).
-    $mbde = Get-FMSystemTool 'manage-bde.exe'
-    if (-not (Test-Path -LiteralPath $mbde)) { return @() }
-    $text = & $mbde -status 2>$null
-    $cur = $null
-    foreach ($line in $text) {
-        if ($line -match '(?i)^Volume\s+([A-Z]:)') {
-            if ($cur) { $vols.Add($cur) }
-            $cur = [pscustomobject]@{ Mount = $Matches[1].ToUpperInvariant(); On = $false; Protectors = @(); HasTpm = $true; Source = 'manage-bde' }
-        } elseif ($cur -and $line -match '(?i)Protection\s+Status.*:\s*(.+)$') {
-            $cur.On = ($Matches[1] -match '(?i)\bOn\b|Attivata|Attiva')
-        }
+    # Ripiego: stato numerico da WMI. Il testo di manage-bde cambia con la lingua di Windows.
+    foreach ($v in @(Get-CimInstance -Namespace 'root/cimv2/Security/MicrosoftVolumeEncryption' -ClassName 'Win32_EncryptableVolume' -ErrorAction SilentlyContinue)) {
+        if ($v.DriveLetter) { $vols.Add([pscustomobject]@{ Mount = [string]$v.DriveLetter; On = ([int]$v.ProtectionStatus -eq 1); Protectors = @(); HasTpm = $true; Source = 'wmi' }) }
     }
-    if ($cur) { $vols.Add($cur) }
     return $vols.ToArray()
 }
 

@@ -3,7 +3,7 @@
 # aggiornamenti, avvio e rete, con lettura ragionata del Registro eventi.
 # Nessuna modifica al PC: produce un report HTML interattivo (vista cliente/tecnico) e un JSON.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.1'
+$FMVersion = '1.1.0'
 $FMDays = 30
 $FMReportTemplate = '__FM_REPORT_TEMPLATE__'
 
@@ -774,11 +774,10 @@ function ConvertTo-FMHtml([object]$Data) {
     return $FMReportTemplate.Replace('__FM_TITLE__', $enc).Replace('__FM_JSON__', $json)
 }
 
+function Get-FMReportFolder { return [Environment]::GetFolderPath('Desktop') }
+
 function Save-FMReport([object]$Data) {
-    $desk = [Environment]::GetFolderPath('Desktop')
-    $dir = ([string](Read-Host "Cartella per il report [Invio = Desktop: $desk]")).Trim().Trim('"')
-    if (-not $dir) { $dir = $desk }
-    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { Write-Warning "Cartella non trovata, uso il Desktop: $desk"; $dir = $desk }
+    $dir = Get-FMReportFolder
     $base = 'FM_Radiografia_{0}_{1}' -f ($env:COMPUTERNAME -replace '[^A-Za-z0-9_-]', '_'), $script:FMNow.ToString('yyyyMMdd_HHmmss')
     $html = Join-Path $dir ($base + '.html')
     $jsonPath = Join-Path $dir ($base + '.json')

@@ -158,6 +158,18 @@ Assert ($L -match 'Remove-AppxPackage Microsoft.BingNews' -and $L -match 'WebAdv
 Assert ($L -match 'king.com' -and $L -match 'WildTangent' -and $L -match 'MCPR') 'cliente: tolti anche giochi e McAfee'
 Assert ($L -notmatch 'Checkpoint-Computer' -and $script:html -notmatch 'ipristino' -and $script:html -match 'widget e il meteo') 'cliente: nessun ripristino, report con i motivi'
 
+# --- Scenario 6b: PC senza bloatware -> una domanda, e il report resta comunque
+function Disable-FMAds { $script:log.Add('PUBBLICITA'); return $true }
+foreach ($k in 's', 'n') {
+    New-World; $script:desktop = @(); $script:appxInstalled.Clear(); $script:appxProv.Clear(); $script:html = ''
+    $script:answers.Enqueue($k); Start-FMSession; $L = Get-Log
+    Assert (@($script:log -match '^Q: ').Count -eq 1 -and $script:html -match 'Completato' -and ($L -match 'PUBBLICITA') -eq ($k -eq 's') -and ($script:html -match 'app automatiche') -eq ($k -eq 's')) "PC pulito, risposta $k"
+}
+# --- Scenario 6c: scelta a mano -> anche qui un report
+New-World; $script:html = ''; foreach ($a in @('3', 'P', 'A', 's', 'n', '')) { $script:answers.Enqueue($a) }
+Start-FMSession; $script:answers.Clear()
+Assert ($script:html -match 'Scelto dal tecnico' -and $script:run.Status -eq 'finito' -and -not $script:run.Ads) 'scelta a mano: report salvato'
+
 # --- Scenario 7: disinstallatore che vuole la finestra, bloccato o con firma non valida -> segnalato, mai avviato o chiuso
 New-World; $script:kinds = @{}
 $script:answers.Enqueue('1'); Start-FMSession; $L = Get-Log

@@ -2,6 +2,7 @@
 # Uso: pwsh -NoProfile -File tools/setup/tests/Allestimento.Tests.ps1 [Windows/Configurazione/FM_Allestimento.fmp]
 param([string]$Package = (Join-Path $PSScriptRoot '..\..\..\Windows\Configurazione\FM_Allestimento.fmp'))
 $ErrorActionPreference = 'Stop'
+if (-not $env:ProgramData) { $env:ProgramData = [IO.Path]::GetTempPath() }
 $pkg = Get-Content -Raw -LiteralPath $Package | ConvertFrom-Json
 $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseInput($pkg.commands[0].command, [ref]$tokens, [ref]$errors)
@@ -66,7 +67,7 @@ function Start-Sleep { param($Seconds) $script:slept += $Seconds }
 function Test-FMHost { return $true }
 function Test-FMInternet { return $script:online }
 function Get-Command { [CmdletBinding()] param([Parameter(Position = 0)]$Name, $CommandType) if ($script:wingetPath) { [pscustomobject]@{ Source = $script:wingetPath } } }
-function Add-AppxPackage { [CmdletBinding()] param([switch]$RegisterByFamilyName, $MainPackage, $Path) if ($Path) { $script:appx += $Path; if ($Path -like '*.msixbundle' -and $script:bundleOk) { $script:wingetPath = 'w.exe' }; return }; $script:registered++; throw 'non registrabile' }
+function Add-AppxPackage { [CmdletBinding()] param([switch]$RegisterByFamilyName, $MainPackage, $Path, $DependencyPath, [switch]$ForceApplicationShutdown) if ($Path) { if ($script:needDeps -and -not $DependencyPath) { throw 'manca VCLibs' }; $script:deps = @($DependencyPath); $script:appx += $Path; if ($Path -like '*.msixbundle' -and $script:bundleOk) { $script:wingetPath = 'w.exe' }; return }; $script:registered++; throw 'non registrabile' }
 function Clear-FMKeys { }
 function Read-FMKey { return (Read-Host 'tasto') }
 function Set-FMAwake { }
@@ -115,9 +116,9 @@ function Reset-World {
     $script:wingetPath = 'C:\Users\tecnico\AppData\Local\Microsoft\WindowsApps\winget.exe'
     $script:installed = @('Google.Chrome'); $script:codes = @{}; $script:upgradeCode = -1978335189
     $script:FMResults = $null; $script:hang = @(); $script:killed = 0; $script:appx = @(); $script:bundleOk = $false
-    $script:searchCodes = New-Object 'System.Collections.Generic.List[int]'; $script:mcCalls = 0; $script:mcAfter = @(); $script:reports = 0; $script:run = $null; $script:html = ''
+    $script:searchCodes = New-Object 'System.Collections.Generic.List[int]'; $script:mcCalls = 0; $script:mcAfter = @(); $script:reports = 0; $script:needDeps = $false; $script:deps = @(); $script:oldWinget = $false; $script:run = $null; $script:html = ''
 }
-function Get-FMWingetVersionText { param($Winget) 'v1.9.25200' }
+function Get-FMWingetVersionText { param($Winget) if ($script:oldWinget -and $Winget -ne 'w.exe') { return 'v1.2.10691' }; 'v1.9.25200' }
 function Save-FMDownload { param($Url, $Path) $script:downloads += $Url; if ($script:downloadFails) { throw 'rete giu' }; Set-Content -LiteralPath $Path -Value 'msi' }
 function Test-FMSigner { param($Path, $Signer) $script:signers += $Signer; return $script:signatureOk }
 function Invoke-FMMsi { param($Path) $script:msiRuns += $Path; return $script:msiCode }
@@ -258,6 +259,18 @@ Assert ($script:downloads -contains $FMAppInstallerUrl -and $script:signers -con
 Reset-World; Reset-Direct; $script:wingetPath = $null; $script:bundleOk = $true; $script:signatureOk = $false; $script:answers.Add('1')
 Invoke-FMAllestimento
 Assert ($script:appx.Count -eq 0 -and $script:run.Status -match 'winget' -and $script:html -match 'Non eseguito') 'App Installer con firma non valida: scartato, nessuna domanda'
+
+# Windows 10 appena installato: mancano i componenti, scaricati e verificati solo quelli del processore giusto
+function Expand-Archive { param($LiteralPath, $DestinationPath) foreach ($a in 'x64', 'arm64') { [void][IO.Directory]::CreateDirectory("$DestinationPath/$a"); [IO.File]::WriteAllText("$DestinationPath/$a/VCLibs_$a.appx", 'x'); [IO.File]::WriteAllText("$DestinationPath/$a/leggimi.txt", 'x') } }
+Reset-World; Reset-Direct; $script:wingetPath = $null; $script:bundleOk = $true; $script:needDeps = $true; $script:answers.Add('1')
+$oldArch = $env:PROCESSOR_ARCHITECTURE; $env:PROCESSOR_ARCHITECTURE = 'AMD64'; Invoke-FMAllestimento; $env:PROCESSOR_ARCHITECTURE = $oldArch
+Assert ($script:run.Status -eq 'finito' -and $script:downloads -contains $FMAppInstallerDeps -and $script:deps.Count -eq 1 -and $script:deps[0] -match 'VCLibs_x64\.appx$') "Windows 10 pulito: componenti aggiunti ($($script:deps -join ','))"
+Assert (@(Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'fm-allestimento-*' -ErrorAction SilentlyContinue).Count -eq 0) 'cartella temporanea rimossa'
+# winget di fabbrica troppo vecchio: aggiornato prima di cominciare; se non riesce si prova comunque con quello che c'e'
+Reset-World; Reset-Direct; $script:oldWinget = $true; $script:bundleOk = $true; $script:answers.Add('1'); Invoke-FMAllestimento
+Assert ($script:downloads -contains $FMAppInstallerUrl -and $script:wingetPath -eq 'w.exe' -and $script:run.Status -eq 'finito') 'winget vecchio aggiornato'
+Reset-World; Reset-Direct; $script:oldWinget = $true; $script:signatureOk = $false; $script:answers.Add('1'); Invoke-FMAllestimento
+Assert ($script:run.Status -eq 'finito' -and $script:appx.Count -eq 0) 'winget vecchio non aggiornabile: si va avanti'
 
 # --- Automatico: offline, aspetta e poi lo scrive nel report
 Reset-World; Reset-Direct; $script:online = $false; $script:answers.Add('1')

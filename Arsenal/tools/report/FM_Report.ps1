@@ -1,17 +1,17 @@
-# FM Report finale 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Report finale 1.1 - Windows PowerShell 5.1 - Windows 10/11
 # Riunisce i report lasciati dagli altri moduli in un solo foglio: verdetto, cosa resta da fare, cosa e' stato fatto.
 # Nessuna domanda. I report riuniti vengono spostati dal Desktop all'archivio in ProgramData, mai cancellati.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.1.0'
 $FMDays = 7
 $FMMaxBytes = 4MB
 # Ordine nel foglio. Flow: P = Preparazione PC nuovo, T = Tagliando PC.
 $FMModules = @(
     @{ Key = 'Radiografia'; Title = 'Controllo iniziale'; Ext = 'json'; Flow = 'T' }
     @{ Key = 'Aggiornamenti'; Title = 'Aggiornamenti di Windows'; Ext = 'html'; Flow = 'PT' }
-    @{ Key = 'Debloat'; Title = 'Programmi superflui'; Ext = 'html'; Flow = '' }
-    @{ Key = 'Avvio'; Title = 'Programmi all''avvio'; Ext = 'txt'; Flow = '' }
+    @{ Key = 'Debloat'; Title = 'Programmi superflui'; Ext = 'html'; Flow = 'PT' }
     @{ Key = 'Allestimento'; Title = 'Programmi installati'; Ext = 'html'; Flow = 'P' }
+    @{ Key = 'Avvio'; Title = 'Programmi all''avvio'; Ext = 'txt'; Flow = 'PT' }
     @{ Key = 'Tagliando'; Title = 'Tagliando'; Ext = 'html'; Flow = 'T' }
     @{ Key = 'Collaudo'; Title = 'Collaudo'; Ext = 'html'; Flow = 'P' }
 )
@@ -168,7 +168,10 @@ function Test-FMPendingReboot {
     if (Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') { return $true }
     return (Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired')
 }
-function Test-FMUpdating { return (Test-Path -LiteralPath (Join-Path $env:ProgramData 'FerrumMachina\UpdateManager\motore.ps1')) }
+function Test-FMUpdating {
+    if (-not (Test-Path -LiteralPath (Join-Path $env:ProgramData 'FerrumMachina\UpdateManager\motore.ps1'))) { return $false }
+    try { return [bool](Get-ScheduledTask -TaskName 'FerrumMachina Update Manager' -ErrorAction Stop) } catch { return $false }
+}
 
 function New-FMFinal([object[]]$Files, [object]$Pc, [datetime]$Now) {
     $r = [pscustomobject]@{ Pc = $Pc; Now = $Now; Flow = ''; Modules = @(); Todo = @(); Advice = @(); Notes = @(); Css = 'ok'; Verdict = '' }
@@ -188,7 +191,6 @@ function New-FMFinal([object[]]$Files, [object]$Pc, [datetime]$Now) {
     if ($flow) {
         $r.Flow = if ($flow -eq 'P') { 'Preparazione PC nuovo' } else { 'Tagliando PC' }
         foreach ($m in @($FMModules | Where-Object { $_.Flow.Contains($flow) -and $have -notcontains $_.Key })) { $r.Todo += [pscustomobject]@{ Bad = $false; Where = $m.Title; Text = 'Nessun report trovato: il passo non risulta eseguito.' } }
-        if ($have -notcontains 'Debloat') { $r.Notes += 'Programmi superflui: nessun report. Succede anche quando non c''era niente da togliere.' }
     }
     $left = 0; foreach ($m in $r.Modules) { foreach ($t in $m.Part.Tables) { if ($t.Title -ceq 'Lasciati: da valutare') { $left += $t.Rows.Count } } }
     if ($left) { $r.Notes += "Programmi superflui: $left lasciati, decide il tecnico. Elenco nei dettagli." }

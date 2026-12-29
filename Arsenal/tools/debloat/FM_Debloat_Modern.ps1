@@ -2,7 +2,7 @@
 # Mostra solo il software riconosciuto da BloatDB. Un tasto avvia la rimozione automatica delle voci sicure; in alternativa sceglie il tecnico.
 # Nessun dato viene inviato: il database pubblico viene solo scaricato (facoltativo).
 $ErrorActionPreference = 'Stop'
-$FMVersion = '3.3.1'
+$FMVersion = '3.4.0'
 $FMDbUrl = 'https://raw.githubusercontent.com/bubbosvilup/Ferrum_Machina_AIO/main/BloatDB/database.json'
 $FMDbMaxBytes = 4194304
 $FMAutoMinutes = 10
@@ -273,13 +273,15 @@ function Find-FMDesktopMatches([object]$Index, [string]$Name, [string]$Publisher
     return $found.ToArray()
 }
 
+# Account locali e Microsoft (5-21) oppure aziendali Entra ID (12-1).
+$FMSidRe = '^S-1-(5-21|12-1)-[0-9-]+$'
 function Get-FMUninstallRoots {
     $roots = New-Object 'System.Collections.Generic.List[object]'
     $roots.Add([pscustomobject]@{ Path = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'; Scope = 'Macchina'; Sid = '' })
     $roots.Add([pscustomobject]@{ Path = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall'; Scope = 'Macchina'; Sid = '' })
     foreach ($h in @(Get-ChildItem -Path 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue)) {
         $sid = $h.PSChildName
-        if ($sid -notmatch '^S-1-5-21-[0-9-]+$') { continue }
+        if ($sid -notmatch $FMSidRe) { continue }
         foreach ($sub in @('SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall','SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall')) {
             $roots.Add([pscustomobject]@{ Path = "Registry::HKEY_USERS\$sid\$sub"; Scope = 'Utente'; Sid = $sid })
         }
@@ -784,7 +786,7 @@ function Test-FMHost {
 }
 
 # --- Modo automatico ---------------------------------------------------------------------------------
-$FMModes = @{ 1 = 'PC nuovo'; 2 = 'PC del cliente' }
+$FMModes = @{ 1 = 'PC nuovo'; 2 = 'PC del cliente'; 3 = 'Scelto dal tecnico' }
 
 function Test-FMAutoAv([object]$C, [int]$Mode) {
     if ($C.Category -ne 'security_trial' -or -not @($C.EntryIds).Count) { return $false }
@@ -802,18 +804,37 @@ function Get-FMItemName([object]$C) {
     return [string]$C.Label
 }
 
+# Un clic nella finestra seleziona il testo e blocca lo script (QuickEdit): tolto durante il lavoro e poi rimesso.
+# Restituisce la modalita' precedente; -1 = non modificata.
+$script:FMConsole = [int64]-1
+function Set-FMConsole([int64]$Mode) {
+    try {
+        if (-not ('FMDebloat.Con' -as [type])) { Add-Type -Namespace FMDebloat -Name Con -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr GetStdHandle(int n); [DllImport("kernel32.dll")] public static extern bool GetConsoleMode(IntPtr h, out uint m); [DllImport("kernel32.dll")] public static extern bool SetConsoleMode(IntPtr h, uint m);' }
+        $h = [FMDebloat.Con]::GetStdHandle(-10)
+        if ($Mode -ge 0) { [void][FMDebloat.Con]::SetConsoleMode($h, [uint32]($Mode -bor 0x80)); return [int64]-1 }
+        $old = [uint32]0
+        if (-not [FMDebloat.Con]::GetConsoleMode($h, [ref]$old)) { return [int64]-1 }
+        if ([FMDebloat.Con]::SetConsoleMode($h, [uint32](([int64]$old -band (-bnot [int64]0x40)) -bor 0x80))) { return [int64]$old }
+    } catch { $null = $_ }
+    return [int64]-1
+}
+
 function Set-FMAwake {
     try {
         if (-not ('FMDebloat.Power' -as [type])) { Add-Type -Namespace FMDebloat -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);' }
         [void][FMDebloat.Power]::SetThreadExecutionState([uint32]2147483649)
     } catch { $null = $_ }
+    $script:FMConsole = Set-FMConsole -1
 }
 # Tolto l'antivirus, Microsoft Defender si riattiva da solo: a volte solo dopo il riavvio.
 function Get-FMDefender {
     try { $m = Get-MpComputerStatus -ErrorAction Stop; if ($m.AntivirusEnabled -and $m.RealTimeProtectionEnabled) { return 'Microsoft Defender attivo' } } catch { $null = $_ }
     return 'Da controllare dopo il riavvio'
 }
-function Clear-FMAwake { try { [void][FMDebloat.Power]::SetThreadExecutionState([uint32]2147483648) } catch { $null = $_ } }
+function Clear-FMAwake {
+    try { [void][FMDebloat.Power]::SetThreadExecutionState([uint32]2147483648) } catch { $null = $_ }
+    if ($script:FMConsole -ge 0) { [void](Set-FMConsole $script:FMConsole) }
+}
 
 # Windows Installer crea da solo un punto di ripristino a ogni programma e puo' impiegarci ore: lo si evita durante il lavoro
 # e alla fine si rimette il criterio com'era.
@@ -821,16 +842,19 @@ function Set-FMNoCheckpoint {
     $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
     $old = $null
     try { $old = (Get-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop).LimitSystemRestoreCheckpointing } catch { $null = $_ }
+    # Rimasto da un lavoro interrotto (finestra chiusa, corrente saltata): non e' un criterio del PC.
+    try { if ((Get-ItemProperty -LiteralPath $k -Name FerrumMachina -ErrorAction Stop).FerrumMachina -eq 1) { $old = $null } } catch { $null = $_ }
     try {
         if (-not (Test-Path -LiteralPath $k)) { New-Item -Path $k -Force | Out-Null }
         New-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -PropertyType DWord -Value 1 -Force | Out-Null
+        if ($null -eq $old) { New-ItemProperty -LiteralPath $k -Name FerrumMachina -PropertyType DWord -Value 1 -Force | Out-Null }
     } catch { $null = $_ }
     return $old
 }
 function Reset-FMCheckpoint([object]$Old) {
     $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer'
     try {
-        if ($null -eq $Old) { Remove-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop }
+        if ($null -eq $Old) { Remove-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -ErrorAction Stop; Remove-ItemProperty -LiteralPath $k -Name FerrumMachina -ErrorAction SilentlyContinue }
         else { Set-ItemProperty -LiteralPath $k -Name LimitSystemRestoreCheckpointing -Value $Old -ErrorAction Stop }
     } catch { $null = $_ }
 }
@@ -855,7 +879,7 @@ function Get-FMReportHtml([object]$Run) {
     elseif ($Run.Status -eq 'riavvio') { & $add '<p class="b fail">Interrotto da un riavvio richiesto da un disinstallatore: rilanciare il Debloat.</p>' }
     elseif ($ko.Count) { & $add '<p class="b warn">Completato, ma alcuni programmi sono da togliere a mano.</p>' }
     else { & $add '<p class="b ok">Completato.</p>' }
-    & $add ('<table><tr><td>Rimossi</td><td class="b">' + $ok.Count + ' su ' + $Run.Planned + '</td></tr><tr><td>Modo</td><td>' + (& $e $FMModes[$Run.Mode]) + '</td></tr><tr><td>Riavvio</td><td>' + $(if ($Run.Reboot) { 'Necessario' } else { 'Non richiesto' }) + '</td></tr>' + $(if ($Run.Defender) { '<tr><td>Protezione antivirus</td><td>' + (& $e $Run.Defender) + '</td></tr>' }) + '</table>')
+    & $add ('<table><tr><td>Rimossi</td><td class="b">' + $ok.Count + ' su ' + $Run.Planned + '</td></tr><tr><td>Modo</td><td>' + (& $e $FMModes[$Run.Mode]) + '</td></tr><tr><td>Riavvio</td><td>' + $(if ($Run.Reboot) { 'Necessario' } else { 'Non richiesto' }) + '</td></tr>' + $(if ($Run.Ads) { '<tr><td>Pubblicità e app automatiche di Windows</td><td>Spente</td></tr>' }) + $(if ($Run.Defender) { '<tr><td>Protezione antivirus</td><td>' + (& $e $Run.Defender) + '</td></tr>' }) + '</table>')
     & $table 'Da togliere a mano' 'Programma' 'Motivo' @($ko | ForEach-Object { , @($_.Name, $(if ($_.Note) { $_.Note } else { $_.Outcome })) })
     & $table 'Lasciati: da valutare' 'Programma' 'Motivo' @($Run.Left | ForEach-Object { , @((Get-FMItemName $_), $(if ($_.Warning) { $_.Warning } else { "$($FMCategories[$_.Category]): decide il tecnico." })) })
     & $table 'Rimossi' 'Programma' 'Tipo' @($ok | ForEach-Object { , @($_.Name, $(if ($_.Kind -eq 'AppX') { 'App' } else { 'Programma' })) })
@@ -908,7 +932,38 @@ function Read-FMMode([object[]]$Items) {
     }
 }
 
-function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found, [string]$Database) {
+# Windows installa da solo app promozionali e mostra pubblicita' in Start e Impostazioni: si spegne per chi usa il PC,
+# altrimenti il bloatware torna. Sono gli stessi interruttori di Impostazioni, l'utente puo' riaccenderli.
+$FMAds = @(
+    @('ContentDeliveryManager', 'SilentInstalledAppsEnabled', 0), @('ContentDeliveryManager', 'SystemPaneSuggestionsEnabled', 0), @('ContentDeliveryManager', 'SoftLandingEnabled', 0)
+    @('ContentDeliveryManager', 'SubscribedContent-310093Enabled', 0), @('ContentDeliveryManager', 'SubscribedContent-338388Enabled', 0), @('ContentDeliveryManager', 'SubscribedContent-338389Enabled', 0)
+    @('ContentDeliveryManager', 'SubscribedContent-338393Enabled', 0), @('ContentDeliveryManager', 'SubscribedContent-353694Enabled', 0), @('ContentDeliveryManager', 'SubscribedContent-353696Enabled', 0)
+    @('Explorer\Advanced', 'Start_IrisRecommendations', 0), @('Explorer\Advanced', 'ShowSyncProviderNotifications', 0), @('UserProfileEngagement', 'ScoobeSystemSettingEnabled', 0)
+)
+function Disable-FMAds {
+    $ok = $false
+    foreach ($h in @(Get-ChildItem -Path 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match $FMSidRe })) {
+        $base = "Registry::HKEY_USERS\$($h.PSChildName)\Software\Microsoft\Windows\CurrentVersion"
+        foreach ($x in $FMAds) {
+            try {
+                if (-not (Test-Path -LiteralPath "$base\$($x[0])")) { New-Item -Path "$base\$($x[0])" -Force -ErrorAction Stop | Out-Null }
+                New-ItemProperty -LiteralPath "$base\$($x[0])" -Name $x[1] -PropertyType DWord -Value $x[2] -Force -ErrorAction Stop | Out-Null
+                $ok = $true
+            } catch { $null = $_ }
+        }
+    }
+    return $ok
+}
+
+function New-FMRun([object]$Sys, [object]$Found, [string]$Database, [int]$Mode, [int]$Planned, [object]$Results, [object[]]$Left) {
+    return [pscustomobject]@{
+        Computer = [string]$env:COMPUTERNAME; Model = "$($Sys.RawManufacturer) $(@($Sys.Models)[0])".Trim(); Os = "$($Sys.Os) build $($Sys.Build)"
+        Started = (Get-Date); Mode = $Mode; Status = 'incorso'; Reboot = $false; Planned = $Planned
+        Results = $Results; Left = @($Left); Unknown = @($Found.Unknown); Database = $Database; Defender = ''; Ads = $false
+    }
+}
+
+function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found, [string]$Database, [bool]$Ads = $true) {
     $plan = @(Select-FMAuto $Items $Mode)
     # Prima gli antivirus: possono chiedere una conferma e il tecnico e' ancora davanti al PC.
     $av = @($plan | Where-Object { $_.Kind -ne 'AppX' -and (Test-FMAutoAv $_ $Mode) })
@@ -916,11 +971,8 @@ function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found
     $plan = $av + @($rest | Where-Object { $_.Kind -eq 'AppX' }) + @($rest | Where-Object { $_.Kind -ne 'AppX' } | Sort-Object Rank)
     $script:FMMcprEnd = ''
     $results = New-Object 'System.Collections.Generic.List[object]'
-    $run = [pscustomobject]@{
-        Computer = [string]$env:COMPUTERNAME; Model = "$($Sys.RawManufacturer) $(@($Sys.Models)[0])".Trim(); Os = "$($Sys.Os) build $($Sys.Build)"
-        Started = (Get-Date); Mode = $Mode; Status = 'incorso'; Reboot = $false; Planned = $plan.Count
-        Results = $results; Left = @($Items | Where-Object { $plan -notcontains $_ }); Unknown = @($Found.Unknown); Database = $Database; Defender = ''
-    }
+    $run = New-FMRun $Sys $Found $Database $Mode $plan.Count $results @($Items | Where-Object { $plan -notcontains $_ })
+    if ($Ads) { $run.Ads = Disable-FMAds }
     if ($plan.Count) {
         if ($av.Count) { Write-Host "`nPrima l'antivirus: segui le istruzioni qui sotto." -ForegroundColor Yellow }
         else { Write-Host "`nLavoro da solo: si puo' lasciare il PC." -ForegroundColor Green }
@@ -952,6 +1004,7 @@ function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found
     $ko = @($results | Where-Object { $_.Outcome -ne 'Rimosso' })
     Write-Host "`n========== FINITO ==========" -ForegroundColor Cyan
     Write-Host ('Rimossi: {0} su {1}' -f ($results.Count - $ko.Count), $plan.Count) -ForegroundColor Green
+    if ($run.Ads) { Write-Host 'Pubblicita'' e app automatiche di Windows: spente' }
     if ($ko.Count) { Write-Host 'Da togliere a mano:' -ForegroundColor Yellow; foreach ($s in $ko) { Write-Host " - $($s.Name): $($s.Note)" -ForegroundColor Yellow } }
     if ($run.Left.Count) { Write-Host "Lasciati, da valutare: $($run.Left.Count) (vedi report)" }
     if ($run.Status -eq 'riavvio') { Write-Warning 'Un disinstallatore riavvia il PC: poi rilanciare il Debloat.' }
@@ -960,8 +1013,15 @@ function Start-FMAuto([object[]]$Items, [int]$Mode, [object]$Sys, [object]$Found
     if ($file) { Write-Host "Report: $file" }
 }
 
+# Update Manager riavvia il PC da solo: finche' lavora non si comincia altro.
+function Test-FMUpdating {
+    if (-not (Test-Path -LiteralPath (Join-Path $env:ProgramData 'FerrumMachina\UpdateManager\motore.ps1'))) { return $false }
+    try { return [bool](Get-ScheduledTask -TaskName 'FerrumMachina Update Manager' -ErrorAction Stop) } catch { return $false }
+}
+
 function Invoke-FMDebloat {
     if (-not (Test-FMHost)) { return }
+    if (Test-FMUpdating) { Write-Warning 'Update Manager sta ancora lavorando e puo'' riavviare il PC: aspettare che finisca, poi rilanciare. Per vedere a che punto e'', aprire Update Manager.'; return }
     Start-FMSession
 }
 
@@ -987,6 +1047,7 @@ function Start-FMSession {
     Write-Host ("Programmi: {0}, app: {1}. Voci applicabili a questo PC: {2}. Riconosciuti: {3}. Protetti: {4}." -f $desktop.Count, $appx.Count, $r.Applicable, $items.Count, $r.Protected.Count)
     if ($items.Count -eq 0) {
         Write-Host 'Nessun bloatware riconosciuto su questo PC.' -ForegroundColor Green
+        Start-FMAuto @() 1 $sys $r ([string]$dbInfo.Db.version) (Read-FMYesNo 'Spengo pubblicita'' e app automatiche di Windows? Premi S o N:')
         if ($r.Unknown.Count) { Write-Host "`nSoftware del produttore non classificato (solo informativo):"; $r.Unknown | ForEach-Object { Write-Host " - $_" } }
         return
     }
@@ -1054,9 +1115,13 @@ function Start-FMSession {
     }
     $ok = @($results | Where-Object { $_.Outcome -eq 'Rimosso' }).Count
     Write-Host ("Rimossi {0} su {1}." -f $ok, $results.Count)
+    $run = New-FMRun $sys $r ([string]$dbInfo.Db.version) 3 $ordered.Count $results @($items | Where-Object { $selected -notcontains $_ })
+    $run.Status = if ($stop) { 'riavvio' } else { 'finito' }
+    $run.Reboot = [bool]@($results | Where-Object { $_.Reboot }).Count
+    $file = Save-FMReport $run
+    if ($file) { Write-Host "Report: $file" }
     if ($stop -or @($results | Where-Object { $_.Reboot -or $_.Outcome -eq 'Ancora presente' }).Count) { Write-Warning 'Riavviare il PC e, se restano voci, rilanciare il Debloat.' }
     Write-Host 'Per i programmi rimasti che partono con Windows usare FM Controllo avvio (Ottimizzazione).'
-    Write-Host 'Gli esiti non vengono trasferiti automaticamente a FM: riportarli nella lavorazione se necessario.'
 }
 
 Invoke-FMDebloat

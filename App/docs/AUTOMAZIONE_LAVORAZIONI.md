@@ -7,19 +7,20 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 | 1 | Update Manager: aggiornamenti e driver | Debloat automatico conservativo |
 | 2 | Debloat automatico (solo voci sicure di BloatDB) | Update Manager: tutti gli aggiornamenti, driver e BIOS compresi |
 | 3 | Allestimento software standard | Tagliando completo |
-| 4 | Mini stress test | Report di fine lavorazione |
-| 5 | Report di fine lavorazione | |
+| 4 | Controllo avvio, dopo le installazioni | Report di fine lavorazione |
+| 5 | Mini stress test | |
+| 6 | Report di fine lavorazione | |
 
 ## Stato dei moduli
 
 | Modulo | Stato |
 |---|---|
-| Update Manager | 1.1.0, corretto dopo la prima prova reale (si fermava troppo presto); da riprovare. [Sorgenti](../../Arsenal/tools/update/README.md) |
-| Debloat automatico | Debloat Modern 3.3.1, provato su un PC reale; tolto il punto di ripristino automatico. Tasto 1 = PC nuovo, 2 = PC del cliente. [Sorgenti](../../Arsenal/tools/debloat/README.md) |
-| Allestimento standard senza domande | Allestimento 1.4.0, provato su un PC reale; ora blocca Adobe Express: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/setup/README.md) |
-| Tagliando completo senza domande | Tagliando 1.1.1, provato solo in simulazione: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/tagliando/README.md) |
-| Mini stress test | Collaudo rapido 1.0.0, provato solo in simulazione (il carico su processore e memoria è stato eseguito davvero, su Linux): nessuna domanda. [Sorgenti](../../Arsenal/tools/collaudo/README.md) |
-| Report unico | Report finale 1.0.0, provato solo in simulazione: nessuna domanda, ultimo passo di entrambe le procedure. [Sorgenti](../../Arsenal/tools/report/README.md) |
+| Update Manager | 1.2.0, corretto dopo la prima prova reale (si fermava troppo presto); da riprovare. [Sorgenti](../../Arsenal/tools/update/README.md) |
+| Debloat automatico | Debloat Modern 3.4.0, provato su un PC reale; tolto il punto di ripristino automatico. Tasto 1 = PC nuovo, 2 = PC del cliente. [Sorgenti](../../Arsenal/tools/debloat/README.md) |
+| Allestimento standard senza domande | Allestimento 1.5.0, provato su un PC reale; ora blocca Adobe Express: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/setup/README.md) |
+| Tagliando completo senza domande | Tagliando 1.1.2, provato solo in simulazione: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/tagliando/README.md) |
+| Mini stress test | Collaudo rapido 1.1.0, provato solo in simulazione (il carico su processore e memoria è stato eseguito davvero, su Linux): nessuna domanda. [Sorgenti](../../Arsenal/tools/collaudo/README.md) |
+| Report unico | Report finale 1.1.0, provato solo in simulazione: nessuna domanda, ultimo passo di entrambe le procedure. [Sorgenti](../../Arsenal/tools/report/README.md) |
 | Regia dei due flussi | Da fare: oggi il tecnico avvia ogni passo |
 
 ## Dotazione standard della Preparazione
