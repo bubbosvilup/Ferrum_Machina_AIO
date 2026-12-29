@@ -18,7 +18,7 @@ function Assert([bool]$Cond, [string]$Msg) { if ($Cond) { $script:pass++ } else 
 # 0. Pacchetto e coerenza delle tabelle
 Assert ($c0.category -eq 'optimization' -and $c0.requires_admin -and $c0.risk) 'metadati'
 Assert ($cmd.TrimEnd().EndsWith('Invoke-FMTagliando') -and -not $cmd.Contains('{{')) 'avvio e segnaposto'
-Assert (($pkg.procedures[0].command_ids -join ',') -eq 'fm-win-health-xray,fm-win-oem-debloat,fm-win-startup-check,fm-win-update-manager,fm-win-tagliando') 'ordine procedura'
+Assert (($pkg.procedures[0].command_ids -join ',') -eq 'fm-win-health-xray,fm-win-oem-debloat,fm-win-startup-check,fm-win-update-manager,fm-win-tagliando,fm-win-final-report') 'ordine procedura'
 foreach ($s in $FMSteps) { Assert ([bool](Get-Command $s.Run -ErrorAction SilentlyContinue)) "funzione $($s.Run)" }
 Assert (@($FMSteps.Id | Select-Object -Unique).Count -eq $FMSteps.Count) 'id operazioni univoci'
 Assert ($cmd -notmatch '/ResetBase''|Set-MpPreference|Set-Service|takeown') 'nessuna azione vietata'

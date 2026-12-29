@@ -7,7 +7,7 @@ Installa i programmi di base sui PC nuovi tramite **winget** (Gestione pacchetti
 | File | Contenuto |
 | --- | --- |
 | `Windows/Configurazione/FM_Allestimento.fmp` | Comando `fm-win-setup-apps` |
-| `Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp` | Procedura `std-win-new-pc-setup`: Update Manager, Debloat Modern, Controllo avvio, Allestimento, Collaudo rapido. Autosufficiente: include tutti i comandi |
+| `Windows/Configurazione/FM_Preparazione_PC_Nuovo.fmp` | Procedura `std-win-new-pc-setup`: Update Manager, Debloat Modern, Controllo avvio, Allestimento, Collaudo rapido, Report finale. Autosufficiente: include tutti i comandi |
 
 Per la catena completa basta importare `FM_Preparazione_PC_Nuovo.fmp`. Ogni passo va avviato dal tecnico.
 
