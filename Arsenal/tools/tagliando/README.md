@@ -1,15 +1,21 @@
-# FM Tagliando PC 1.0 — sorgenti
+# FM Tagliando PC 1.1 — sorgenti
 
 `Windows/Ottimizzazione/FM_Tagliando_PC.fmp` è **generato**: non modificarlo a mano. Contiene il comando Tagliando (`fm-win-tagliando`) e la procedura **Tagliando PC**: Radiografia → Debloat → Controllo avvio → [Update Manager](../update/README.md) → Tagliando.
 
 ## Uso
 
 1. Leggere il semaforo iniziale.
-2. Scegliere `1` Veloce, `2` Completo (consigliato) o `3` Scelgo io.
-3. Rispondere alle eventuali domande su Cestino e Windows.old, poi confermare con `s`.
-4. Alla fine consegnare il report che si apre da solo e riavviare.
+2. Premere un tasto:
 
-Dopo la conferma c'è una sola altra domanda possibile, subito all'inizio: se il punto di ripristino non riesce.
+| Tasto | Cosa fa |
+|---|---|
+| `1` | Tagliando completo (consigliato), senza altre domande |
+| `2` | Veloce: solo pulizia e ottimizzazione, senza altre domande |
+| `3` | Scelgo io: elenco delle operazioni, poi conferma |
+| `4` | Annulla le impostazioni cambiate da un Tagliando precedente (solo se ce ne sono) |
+| `Q` | Esce senza modifiche |
+
+3. Alla fine consegnare il report che si apre da solo e riavviare.
 
 | Operazione | Veloce | Completo |
 |---|---|---|
@@ -22,16 +28,21 @@ Dopo la conferma c'è una sola altra domanda possibile, subito all'inizio: se il
 | Controllo disco in sola lettura, DISM RestoreHealth, SFC | no | sì |
 | DISM StartComponentCleanup, senza ResetBase | no | sì |
 | Deframmentazione degli HDD interni | no | sì |
-| Cestino, Windows.old | domanda | domanda |
+| Cestino, Windows.old (irreversibili) | solo segnalati nel report | solo segnalati nel report |
 
 PC modesto: fino a 4 GB di RAM, Windows su HDD oppure al massimo 2 processori logici.
 
 ## Protezioni
 
-- **Disco con allarme:** si ferma e, se si continua, esclude tutte le operazioni lunghe.
-- **Riavvio in sospeso:** consiglia di riavviare prima. La cache degli aggiornamenti e l'archivio componenti non vengono toccati.
+- **Disco con allarme:** consiglia di uscire e salvare i dati; se si prosegue, esclude tutte le operazioni lunghe.
+- **Riavvio in sospeso:** consiglia di riavviare prima. La cache degli aggiornamenti e l'archivio componenti non vengono toccati; SFC viene saltato se c'è una riparazione in attesa.
+- **Punto di ripristino non riuscito:** con `1` e `2` prosegue e lo scrive nel report; con `3` chiede.
+- **Operazione bloccata:** limite di 2 ore per ogni DISM, 90 minuti per SFC, 3 ore per ogni disco da deframmentare. Il programma non viene chiuso, perché interromperlo può danneggiare Windows: le altre operazioni lunghe vengono saltate, il PC resta sveglio finché la finestra è aperta e il riepilogo lo segnala.
+- **Batteria sotto il 40% senza alimentatore:** le operazioni lunghe vengono saltate.
+- **Clic nella finestra:** durante il lavoro la selezione con il mouse è disattivata, così un clic non mette in pausa lo script. In Windows Terminal dipende dal terminale: meglio non cliccare.
+- **Report** riscritto dopo ogni operazione: resta sul Desktop anche se il lavoro si interrompe.
 - **Utente giusto:** gli effetti visivi si applicano a chi sta usando il PC, anche se FM è elevato con un altro amministratore.
-- **Annullamento:** la voce `4` ripristina effetti visivi, app in background ed energia. I valori originali sono in `%ProgramData%\FerrumMachina\tagliando.json`, che resta sul PC. I file eliminati non si recuperano.
+- **Annullamento:** il tasto `4` ripristina effetti visivi, app in background ed energia. I valori originali sono in `%ProgramData%\FerrumMachina\tagliando.json`, che resta sul PC. I file eliminati non si recuperano.
 - La pulizia non segue collegamenti o giunzioni e lascia i file in uso.
 - Esclusi di proposito: pulizia del registro, servizi disattivati, modifiche a Defender, file di paging e cache dei browser (c'è FM Privacy Cleaner).
 

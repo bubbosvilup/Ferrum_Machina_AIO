@@ -17,8 +17,8 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 | Update Manager | 1.0.2, provato solo in simulazione. [Sorgenti](../../Arsenal/tools/update/README.md) |
 | Debloat automatico | Debloat Modern 3.3.0, provato solo in simulazione. Tasto 1 = PC nuovo, 2 = PC del cliente. [Sorgenti](../../Arsenal/tools/debloat/README.md) |
 | Allestimento standard senza domande | Allestimento 1.3.0, provato solo in simulazione: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/setup/README.md) |
-| Tagliando completo senza domande | Da fare: oggi pone le domande all'inizio |
-| Mini stress test | Da fare |
+| Tagliando completo senza domande | Tagliando 1.1.0, provato solo in simulazione: tasto 1, nessun'altra domanda. [Sorgenti](../../Arsenal/tools/tagliando/README.md) |
+| Mini stress test | Collaudo rapido 1.0.0, provato solo in simulazione (il carico su processore e memoria è stato eseguito davvero, su Linux): nessuna domanda. [Sorgenti](../../Arsenal/tools/collaudo/README.md) |
 | Report unico | Da fare: oggi ogni modulo ha il suo |
 | Regia dei due flussi | Da fare: oggi il tecnico avvia ogni passo |
 
@@ -28,7 +28,7 @@ Obiettivo: ridurre al minimo il tempo del tecnico davanti al PC, non la durata c
 
 ## Mini stress test
 
-Circa 6 minuti: SMART (10 s), CPU con temperature (3 min), RAM parziale (2 min), Internet (10 s), dispositivi senza driver (10 s), errori hardware recenti (10 s), attivazione di Windows (5 s), antivirus attivo (5 s). Intercetta i problemi evidenti, non certifica la stabilità. Da verificare: Windows non espone le temperature della CPU in modo affidabile su tutti i PC.
+Circa 6 minuti: dischi, driver, Internet, attivazione, antivirus, errori recenti, processore (3 min), parte della memoria (2 min), errori comparsi durante la prova. Intercetta i problemi evidenti, non certifica la stabilità. Windows non espone le temperature della CPU in modo affidabile: il giudizio si basa sui calcoli esatti e sulla velocità mantenuta, la temperatura è solo indicativa.
 
 ## Ripresa dopo i riavvii
 

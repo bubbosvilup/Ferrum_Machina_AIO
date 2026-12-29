@@ -1,8 +1,9 @@
-# FM Tagliando 1.0 - Windows PowerShell 5.1 - Windows 10/11
+# FM Tagliando 1.1 - Windows PowerShell 5.1 - Windows 10/11
 # Manutenzione guidata: controlla il PC, pulisce, ripara i file di Windows, ottimizza e crea il report per il cliente.
-# Tutte le domande sono all'inizio; dopo la conferma lavora da solo. Non tocca documenti, Download o password e non disattiva servizi.
+# Una sola domanda all'inizio, a tasto singolo; con 1 e 2 poi lavora da solo. Non tocca documenti, Download o password e non disattiva servizi.
 $ErrorActionPreference = 'Stop'
-$FMVersion = '1.0.0'
+$FMVersion = '1.1.0'
+$FMBusy = $false
 $FMTempDays = 7
 $FMBalanced = '381b4222-f694-41f0-9685-ff5bb260df2e'
 $FMPowerSaver = 'a1841308-3541-4fab-bc81-f71556f20b4a'
@@ -10,6 +11,7 @@ $FMGuidRe = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-f
 $FMSidRe = '^S-1-(5-21|12-1)(-\d+)+$'
 $FMSageRun = 4177
 $FMOldKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\Previous Installations'
+$FMCbsPending = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'
 $FMRestoreKey = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore'
 
 # Uniche impostazioni utente modificate: l'annullamento accetta soltanto questi Id.
@@ -55,14 +57,22 @@ $FMSteps = @(
 )
 
 # --- Funzioni di base ---------------------------------------------------------------------------
-function Read-FMYesNo([string]$Prompt) {
+# Scarta i tasti rimasti in coda, per esempio un Invio di troppo o la coda di un incolla.
+function Clear-FMKeys { try { $Host.UI.RawUI.FlushInputBuffer() } catch { $null = $_ } }
+function Read-FMKey { return [string]$Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown').Character }
+
+# Una sola domanda: gli altri tasti vengono ignorati senza ripeterla.
+function Read-FMChoice([string]$Prompt, [string]$Keys) {
+    Clear-FMKeys
+    Write-Host "$Prompt " -NoNewline
     while ($true) {
-        $a = "$(Read-Host $Prompt)".Trim()
-        if ($a -match '^[sS]$') { return $true }
-        if ($a -match '^[nN]$') { return $false }
-        Write-Host 'Rispondere s oppure n.'
+        # Dove il tasto singolo non e' disponibile (per esempio ISE) si risponde con Invio.
+        try { $a = Read-FMKey } catch { $a = "$(Read-Host)".Trim() }
+        $a = $a.ToUpperInvariant()
+        if ($a.Length -eq 1 -and $Keys.Contains($a)) { Write-Host $a; return $a }
     }
 }
+function Read-FMYesNo([string]$Prompt) { return ((Read-FMChoice $Prompt 'SN') -eq 'S') }
 
 function Format-FMSize([double]$Bytes) {
     if ($Bytes -ge 1TB) { return ('{0:N1} TB' -f ($Bytes / 1TB)) }
@@ -97,8 +107,16 @@ function ConvertFrom-FMSelection([string]$Text, [int]$Max) {
 }
 
 # Il comando scrive direttamente nella finestra, quindi il tecnico vede l'avanzamento vero.
-function Invoke-FMTool([string]$Name, [string[]]$Arguments) {
-    $p = Start-Process -FilePath (Join-Path $env:windir "System32\$Name") -ArgumentList $Arguments -NoNewWindow -Wait -PassThru
+# Niente -Wait: aspetterebbe anche i processi figli. Oltre il limite NON viene chiuso (interrompere DISM o SFC
+# puo' lasciare Windows a meta'): il Tagliando va avanti e salta le altre operazioni lunghe.
+function Invoke-FMTool([string]$Name, [string[]]$Arguments, [int]$Minutes = 5) {
+    $p = Start-Process -FilePath (Join-Path $env:windir "System32\$Name") -ArgumentList $Arguments -NoNewWindow -PassThru
+    # Senza leggere Handle adesso, PowerShell 5.1 puo' restituire un ExitCode vuoto.
+    [void]$p.Handle
+    if (-not $p.WaitForExit($Minutes * 60000)) {
+        $script:FMBusy = $true
+        throw "$Name non ha finito in $Minutes minuti ed è ancora al lavoro: non spegnere il PC finché non termina"
+    }
     Write-Host ''
     return [int]$p.ExitCode
 }
@@ -212,7 +230,7 @@ function Get-FMDesktopUser {
 }
 
 function Test-FMPendingReboot {
-    if (Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') { return $true }
+    if (Test-Path -LiteralPath $FMCbsPending) { return $true }
     return (Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired')
 }
 
@@ -449,7 +467,7 @@ function Invoke-FMOldWindows([object]$Ctx) {
         New-ItemProperty -LiteralPath $FMOldKey -Name $name -Value 2 -PropertyType DWord -Force | Out-Null
         Write-Host 'Si apre Pulizia disco: non chiuderla.'
         $p = Start-Process -FilePath (Join-Path $env:windir 'System32\cleanmgr.exe') -ArgumentList "/sagerun:$FMSageRun" -PassThru
-        if (-not $p.WaitForExit(2700000)) { return (New-FMResult 'warn' 'Pulizia disco non ha finito in 45 minuti: controllare la sua finestra') }
+        if (-not $p.WaitForExit(2700000)) { $script:FMBusy = $true; return (New-FMResult 'warn' 'Pulizia disco non ha finito in 45 minuti: controllare la sua finestra') }
     } finally { Remove-ItemProperty -LiteralPath $FMOldKey -Name $name -ErrorAction SilentlyContinue }
     if (Test-Path -LiteralPath $old) { return (New-FMResult 'warn' 'Windows.old è ancora presente: riavviare e riprovare da Impostazioni > Archiviazione') }
     return (New-FMResult 'ok' 'Vecchia installazione eliminata')
@@ -478,12 +496,12 @@ function Get-FMDismResult([int]$Code, [string]$OkNote) {
 }
 
 function Invoke-FMDismRepair([object]$Ctx) {
-    return (Get-FMDismResult (Invoke-FMTool 'dism.exe' @('/Online', '/Cleanup-Image', '/RestoreHealth')) 'Archivio di Windows integro o riparato')
+    return (Get-FMDismResult (Invoke-FMTool 'dism.exe' @('/Online', '/Cleanup-Image', '/RestoreHealth', '/NoRestart') 120) 'Archivio di Windows integro o riparato')
 }
 
 function Invoke-FMComponentClean([object]$Ctx) {
-    if (Test-FMPendingReboot) { return (New-FMResult 'skip' 'Serve prima un riavvio: ripetere dopo') }
-    return (Get-FMDismResult (Invoke-FMTool 'dism.exe' @('/Online', '/Cleanup-Image', '/StartComponentCleanup')) 'Versioni superate rimosse')
+    if (Test-FMPendingReboot) { return (New-FMResult 'warn' 'Saltato, serve prima un riavvio: ripetere dopo') }
+    return (Get-FMDismResult (Invoke-FMTool 'dism.exe' @('/Online', '/Cleanup-Image', '/StartComponentCleanup', '/NoRestart') 120) 'Versioni superate rimosse')
 }
 
 # Le frasi di sfc cambiano con la lingua di Windows; le righe [SR] di CBS.log sono sempre in inglese.
@@ -521,8 +539,10 @@ function Get-FMSfcResult([string[]]$Lines) {
 }
 
 function Invoke-FMSfc([object]$Ctx) {
+    # Con una riparazione in attesa di riavvio SFC si rifiuta di partire.
+    if (Test-Path -LiteralPath $FMCbsPending) { return (New-FMResult 'warn' 'Saltato, serve prima un riavvio: ripetere dopo') }
     $since = (Get-Date).AddSeconds(-1)
-    [void](Invoke-FMTool 'sfc.exe' @('/scannow'))
+    [void](Invoke-FMTool 'sfc.exe' @('/scannow') 90)
     $r = Get-FMSfcResult @(Get-FMSfcLines $since)
     if ($r.Note -match 'non riparati') { $Ctx.Advice.Add('Alcuni file di Windows restano danneggiati: riavviare e ripetere il Tagliando completo. Se succede ancora, reinstallare Windows sopra se stesso dalla ISO, conservando file e programmi.') }
     return $r
@@ -552,7 +572,7 @@ function Invoke-FMOptimize([object]$Ctx, [string]$Kind, [string]$Option, [string
     $ok = @(); $ko = @()
     foreach ($v in @($Ctx.Pc.Volumes | Where-Object { $_.Kind -eq $Kind })) {
         Write-Host "Unità $($v.Letter):"
-        $code = Invoke-FMTool 'defrag.exe' @("$($v.Letter):", $Option, '/U')
+        $code = Invoke-FMTool 'defrag.exe' @("$($v.Letter):", $Option, '/U') 180
         if ($code -eq 0) { $ok += "$($v.Letter):" } else { $ko += "$($v.Letter): (codice $code)" }
     }
     if ($ko.Count) { return (New-FMResult 'warn' "Non riuscito su $($ko -join ', ')$(if ($ok.Count) { "; riuscito su $($ok -join ', ')" })") }
@@ -667,14 +687,15 @@ function ConvertTo-FMHtmlText([string]$T) { return [System.Net.WebUtility]::Html
 function Get-FMReportHtml([object]$Ctx) {
     $pc = $Ctx.Pc
     $e = { param($t) ConvertTo-FMHtmlText ([string]$t) }
-    $label = @{ ok = 'Fatto'; warn = 'Attenzione'; fail = 'Non riuscito'; skip = 'Non necessario' }
+    $label = @{ ok = 'Fatto'; warn = 'Attenzione'; fail = 'Non riuscito'; skip = 'Saltato' }
     $gain = [math]::Max([double]0, $Ctx.FreeAfter - $Ctx.FreeBefore)
     $sb = New-Object Text.StringBuilder
     [void]$sb.Append('<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tagliando ' + (& $e $pc.Computer) + '</title><style>')
     [void]$sb.Append('body{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#1d2329;background:#eef1f3;margin:0}main{max-width:820px;margin:24px auto;background:#fff;padding:32px 40px}h1{margin:0;font-size:28px}h2{font-size:19px;margin:30px 0 8px}.sub{color:#56616b;margin:4px 0 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid #dde2e6;vertical-align:top}th{color:#56616b;font-weight:600}.b{font-weight:600;white-space:nowrap}.ok{color:#17703a}.warn{color:#935800}.fail{color:#b3261e}.skip{color:#56616b}li{margin:6px 0}footer{margin-top:30px;color:#56616b;font-size:13px}@media(max-width:600px){main{margin:0;padding:20px 16px}}@media print{body{background:#fff}main{margin:0;padding:0;max-width:none}tr,li{break-inside:avoid}}')
     [void]$sb.Append('</style></head><body><main><h1>Tagliando del PC</h1><p class="sub">' + (& $e "$($pc.Computer) - $($pc.Model) - $($pc.Caption)") + '<br>' + (& $e $Ctx.Start.ToString('dd/MM/yyyy HH:mm')) + '</p>')
+    if (-not $Ctx.Done) { [void]$sb.Append('<p class="b warn">Tagliando non ancora finito: se il lavoro si è interrotto, rilanciarlo.</p>') }
     [void]$sb.Append('<h2>Prima e dopo</h2><table><tr><th></th><th>Prima</th><th>Dopo</th></tr>')
-    [void]$sb.Append('<tr><td>Spazio libero su ' + (& $e $env:SystemDrive) + '</td><td>' + (& $e (Format-FMSize $Ctx.FreeBefore)) + '</td><td class="b">' + (& $e (Format-FMSize $Ctx.FreeAfter)) + $(if ($gain -ge 1MB) { ' <span class="ok">(+' + (& $e (Format-FMSize $gain)) + ')</span>' }) + '</td></tr>')
+    [void]$sb.Append('<tr><td>Spazio libero su ' + (& $e $env:SystemDrive) + '</td><td>' + (& $e (Format-FMSize $Ctx.FreeBefore)) + '</td><td class="b">' + $(if ($Ctx.Done) { & $e (Format-FMSize $Ctx.FreeAfter) } else { 'in corso' }) + $(if ($Ctx.Done -and $gain -ge 1MB) { ' <span class="ok">(+' + (& $e (Format-FMSize $gain)) + ')</span>' }) + '</td></tr>')
     if ($pc.Boot) { [void]$sb.Append('<tr><td>Tempo di avvio</td><td>circa ' + $pc.Boot + ' secondi</td><td>da misurare dopo alcuni riavvii</td></tr>') }
     [void]$sb.Append('</table><h2>Lavori eseguiti</h2><table><tr><th>Operazione</th><th>Esito</th><th>Dettagli</th></tr>')
     foreach ($r in $Ctx.Results) { [void]$sb.Append('<tr><td>' + (& $e $r.Title) + '</td><td class="b ' + $r.Status + '">' + $label[$r.Status] + '</td><td>' + (& $e $r.Note) + '</td></tr>') }
@@ -688,13 +709,16 @@ function Get-FMReportHtml([object]$Ctx) {
     return $sb.ToString()
 }
 
+# Riscritto dopo ogni operazione: resta sul Desktop anche se il lavoro si interrompe.
 function Save-FMReport([object]$Ctx) {
-    $desk = ''
-    if ($Ctx.Pc.User) { $desk = [string]$Ctx.Pc.User.Desktop }
-    if (-not $desk -or -not (Test-Path -LiteralPath $desk -PathType Container)) { $desk = [Environment]::GetFolderPath('Desktop') }
-    $file = Join-Path $desk ('FM_Tagliando_{0}_{1}.html' -f ($Ctx.Pc.Computer -replace '[^A-Za-z0-9_-]', '_'), $Ctx.Start.ToString('yyyyMMdd_HHmmss'))
-    [IO.File]::WriteAllText($file, (Get-FMReportHtml $Ctx), (New-Object Text.UTF8Encoding($true)))
-    return $file
+    try {
+        $desk = ''
+        if ($Ctx.Pc.User) { $desk = [string]$Ctx.Pc.User.Desktop }
+        if (-not $desk -or -not (Test-Path -LiteralPath $desk -PathType Container)) { $desk = [Environment]::GetFolderPath('Desktop') }
+        $file = Join-Path $desk ('FM_Tagliando_{0}_{1}.html' -f ($Ctx.Pc.Computer -replace '[^A-Za-z0-9_-]', '_'), $Ctx.Start.ToString('yyyyMMdd_HHmmss'))
+        [IO.File]::WriteAllText($file, (Get-FMReportHtml $Ctx), (New-Object Text.UTF8Encoding($true)))
+        return $file
+    } catch { Write-Warning "Report non salvato: $($_.Exception.Message)"; return '' }
 }
 
 # --- Sessione -------------------------------------------------------------------------------------
@@ -707,22 +731,44 @@ function Set-FMAwake([bool]$On) {
     } catch { $null = $_ }
 }
 
-function Invoke-FMPlan([object]$Ctx, [object[]]$Todo) {
+# Un clic nella finestra seleziona il testo e mette in pausa lo script (QuickEdit). Lo toglie per la durata del lavoro
+# e restituisce la modalita' precedente; -1 = non modificata.
+function Set-FMConsole([int64]$Mode) {
+    try {
+        if (-not ('FMTagliando.Con' -as [type])) { Add-Type -Namespace FMTagliando -Name Con -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr GetStdHandle(int n); [DllImport("kernel32.dll")] public static extern bool GetConsoleMode(IntPtr h, out uint m); [DllImport("kernel32.dll")] public static extern bool SetConsoleMode(IntPtr h, uint m);' }
+        $h = [FMTagliando.Con]::GetStdHandle(-10)
+        if ($Mode -ge 0) { [void][FMTagliando.Con]::SetConsoleMode($h, [uint32]($Mode -bor 0x80)); return [int64]-1 }
+        $old = [uint32]0
+        if (-not [FMTagliando.Con]::GetConsoleMode($h, [ref]$old)) { return [int64]-1 }
+        if ([FMTagliando.Con]::SetConsoleMode($h, [uint32](([int64]$old -band (-bnot [int64]0x40)) -bor 0x80))) { return [int64]$old }
+    } catch { $null = $_ }
+    return [int64]-1
+}
+
+# Portatile staccato e quasi scarico: meglio non cominciare operazioni lunghe su Windows.
+function Test-FMLowBattery {
+    try { return [bool]@(Get-CimInstance -ClassName Win32_Battery -ErrorAction Stop | Where-Object { [int]$_.BatteryStatus -eq 1 -and [int]$_.EstimatedChargeRemaining -lt 40 }).Count } catch { return $false }
+}
+
+function Invoke-FMPlan([object]$Ctx, [object[]]$Todo, [bool]$Auto) {
     $n = 0
     foreach ($p in $Todo) {
         $n++
         Write-Host ("`n[{0}/{1}] {2}{3}" -f $n, $Todo.Count, $p.Title, $(if ($p.Long) { ' (può richiedere tempo)' })) -ForegroundColor Cyan
         $t0 = Get-Date
         try {
-            $r = @(& $p.Run $Ctx | Where-Object { $_ -and $_.PSObject.Properties['FMStatus'] }) | Select-Object -Last 1
+            if ($p.Long -and $script:FMBusy) { $r = New-FMResult 'warn' 'Saltato, un''operazione precedente è ancora in corso: ripetere il Tagliando dopo il riavvio' }
+            elseif ($p.Long -and (Test-FMLowBattery)) { $r = New-FMResult 'warn' 'Saltato, batteria quasi scarica: collegare l''alimentatore e ripetere' }
+            else { $r = @(& $p.Run $Ctx | Where-Object { $_ -and $_.PSObject.Properties['FMStatus'] }) | Select-Object -Last 1 }
             if (-not $r) { $r = New-FMResult 'warn' 'Nessun esito restituito' }
         } catch { $r = New-FMResult 'fail' ([string]$_.Exception.Message).Trim() }
         $Ctx.Results.Add([pscustomobject]@{ Id = $p.Id; Title = ($p.Title -replace ', NON reversibile$', ''); Status = $r.FMStatus; Note = $r.Note })
         $look = switch ($r.FMStatus) { 'ok' { @('OK', 'Green') } 'skip' { @('SALTATO', 'Gray') } 'warn' { @('ATTENZIONE', 'Yellow') } default { @('NON RIUSCITO', 'Red') } }
         Write-Host ("  {0}: {1}  [{2}]" -f $look[0], $r.Note, (Format-FMTime ((Get-Date) - $t0))) -ForegroundColor $look[1]
-        if ($p.Id -eq 'ripristino' -and $r.FMStatus -ne 'ok') {
-            if (-not (Read-FMYesNo 'Senza punto di ripristino non si può tornare indietro. Continuare lo stesso? (s/n)')) { return $false }
+        if ($p.Id -eq 'ripristino' -and $r.FMStatus -ne 'ok' -and -not $Auto) {
+            if (-not (Read-FMYesNo 'Senza punto di ripristino non si può tornare indietro. Continuare lo stesso? Premi S o N:')) { return $false }
         }
+        [void](Save-FMReport $Ctx)
     }
     return $true
 }
@@ -733,8 +779,7 @@ function Start-FMSession {
     $pc = Get-FMPc
     if (-not $pc.Os) { Write-Warning 'Il Tagliando funziona solo su Windows 10 e Windows 11.'; return }
     $state = Read-FMState
-    $sizes = Get-FMSizes $pc
-    $ctx = [pscustomobject]@{ Pc = $pc; State = $state; Start = (Get-Date); FreeBefore = $pc.Free; FreeAfter = $pc.Free
+    $ctx = [pscustomobject]@{ Pc = $pc; State = $state; Start = (Get-Date); FreeBefore = $pc.Free; FreeAfter = $pc.Free; Done = $false
         Results = (New-Object 'System.Collections.Generic.List[object]'); Advice = (New-Object 'System.Collections.Generic.List[string]') }
 
     Write-Host "`n$($pc.Computer) - $($pc.Model) - $($pc.Caption)" -ForegroundColor White
@@ -749,53 +794,51 @@ function Start-FMSession {
     }
     if ($pc.Weak) { Write-Host '  PC modesto: aggiungo gli alleggerimenti (animazioni e app in background).' -ForegroundColor Yellow }
 
-    if ($pc.DiskAlarm) {
-        Write-Host "`nFERMATI: un disco segnala un guasto. Prima fai FM Salvataggio dati." -ForegroundColor Red
-        if (-not (Read-FMYesNo 'Dati già al sicuro: continuo solo con le operazioni leggere? (s/n)')) { Write-Host 'Nessuna modifica.'; return }
-    }
-    if ($pc.Pending) {
-        Write-Host "`nWindows aspetta un riavvio: conviene riavviare e rilanciare il Tagliando." -ForegroundColor Yellow
-        if (-not (Read-FMYesNo 'Continuare senza riavviare? (s/n)')) { Write-Host 'Nessuna modifica. Riavviare e rilanciare il Tagliando.'; return }
-    }
+    if ($pc.DiskAlarm) { Write-Host "`nFERMATI: un disco segnala un guasto. Premi Q e fai prima FM Salvataggio dati.`nSe i dati sono già al sicuro, 1 e 2 fanno solo le operazioni leggere." -ForegroundColor Red }
+    if ($pc.Pending) { Write-Host "`nWindows aspetta un riavvio: conviene premere Q, riavviare e rilanciare. Altrimenti alcune operazioni verranno saltate." -ForegroundColor Yellow }
+    if ($pc.OnBattery) { Write-Host "`nIl portatile va a batteria: collega l'alimentatore prima di partire." -ForegroundColor Yellow }
 
     $canUndo = [bool](@($state.Tweaks).Count -or $state.Scheme)
-    while ($true) {
-        Write-Host "`nCOSA FACCIAMO?" -ForegroundColor Yellow
-        Write-Host '  1  VELOCE     pulizia e ottimizzazione'
-        Write-Host '  2  COMPLETO   veloce + controllo e riparazione di Windows (consigliato, più lungo)'
-        Write-Host '  3  SCELGO IO  elenco delle operazioni'
-        if ($canUndo) { Write-Host '  4  ANNULLA    rimette le impostazioni cambiate da un Tagliando precedente' }
-        Write-Host '  Q  ESCI'
-        $a = "$(Read-Host 'Scelta')".Trim().ToUpperInvariant()
-        if ($a -eq 'Q') { Write-Host 'Nessuna modifica.'; return }
-        if ($a -eq '4' -and $canUndo) { Invoke-FMUndo $state; return }
-        if (@('1', '2', '3') -contains $a) { break }
-        Write-Host 'Scrivere 1, 2, 3 o Q.' -ForegroundColor Yellow
-    }
+    Write-Host "`n1 = TAGLIANDO COMPLETO  pulizia, riparazione e ottimizzazione, senza altre domande" -ForegroundColor Green
+    Write-Host '2 = VELOCE              solo pulizia e ottimizzazione, senza altre domande' -ForegroundColor Green
+    Write-Host '3 = Scelgo io           elenco delle operazioni'
+    if ($canUndo) { Write-Host '4 = Annulla             rimette le impostazioni cambiate da un Tagliando precedente' }
+    Write-Host 'Q = Esci senza modifiche'
+    $a = Read-FMChoice "Premi 1, 2, 3$(if ($canUndo) { ', 4' }) o Q (1 e 2 partono subito):" $(if ($canUndo) { '1234Q' } else { '123Q' })
+    if ($a -eq 'Q') { Write-Host 'Nessuna modifica.'; return }
+    if ($a -eq '4') { Invoke-FMUndo $state; return }
+    $auto = ($a -ne '3')
 
-    $plan = @(New-FMPlan $pc $sizes $(if ($a -eq '1') { 1 } else { 2 }))
-    if ($a -eq '3') {
-        if (-not (Edit-FMPlan $plan)) { Write-Host 'Nessuna modifica.'; return }
-    } else {
-        $bin = $plan | Where-Object { $_.Id -eq 'cestino' }
-        if ($bin -and $sizes.cestino -ge 50MB) { $bin.Selected = Read-FMYesNo "Svuotare anche il Cestino ($($bin.Size))? I file non si recuperano (s/n)" }
-        $old = $plan | Where-Object { $_.Id -eq 'windowsold' }
-        if ($old) { $old.Selected = Read-FMYesNo 'C''è una vecchia installazione (Windows.old). Eliminarla? Non si potrà più tornare indietro (s/n)' }
-    }
+    Write-Host "`nCalcolo cosa si può pulire..."
+    $sizes = Get-FMSizes $pc
+    $plan = @(New-FMPlan $pc $sizes $(if ($a -eq '2') { 1 } else { 2 }))
+    if (-not $auto -and -not (Edit-FMPlan $plan)) { Write-Host 'Nessuna modifica.'; return }
     $todo = @($plan | Where-Object { $_.Selected })
-    Write-Host "`nECCO COSA FARÒ:" -ForegroundColor Yellow
+    Write-Host "`nECCO COSA FACCIO:" -ForegroundColor Yellow
     Show-FMPlan $plan $false
-    if ($pc.OnBattery) { Write-Host "`nIl portatile va a batteria: collegare l'alimentatore prima di iniziare." -ForegroundColor Yellow }
-    Write-Host "`nDopo la conferma lavoro da solo. Non cliccare dentro questa finestra: la metterebbe in pausa."
-    if (-not (Read-FMYesNo 'Parto? (s/n)')) { Write-Host 'Nessuna modifica.'; return }
+    if (-not $auto -and -not (Read-FMYesNo "`nParto? Premi S o N:")) { Write-Host 'Nessuna modifica.'; return }
+    if ($auto) { Write-Host "`nLavoro da solo: puoi andartene. Alla fine trovi il report sul Desktop." -ForegroundColor Green }
+    # Le due pulizie irreversibili non partono mai da sole: si segnalano nel report.
+    foreach ($p in @($plan | Where-Object { -not $_.Selected })) {
+        if ($p.Id -eq 'cestino' -and $sizes.cestino -ge 500MB) { $ctx.Advice.Add("Il Cestino occupa $($p.Size): se non serve più nulla, svuotarlo.") }
+        if ($p.Id -eq 'windowsold') { $ctx.Advice.Add('C''è una vecchia installazione di Windows (Windows.old). Se non serve più: Impostazioni > Sistema > Archiviazione > File temporanei.') }
+    }
 
     $ctx.Start = Get-Date
     $ctx.FreeBefore = Get-FMFree
+    $script:FMBusy = $false
     Set-FMAwake $true
-    try { $completed = Invoke-FMPlan $ctx $todo } finally { Set-FMAwake $false }
+    $con = Set-FMConsole -1
+    try { $completed = Invoke-FMPlan $ctx $todo $auto }
+    finally {
+        # Se un'operazione e' ancora in corso il PC non deve sospendersi: resta sveglio finche' la finestra e' aperta.
+        if (-not $script:FMBusy) { Set-FMAwake $false }
+        if ($con -ge 0) { [void](Set-FMConsole $con) }
+    }
     if (-not $completed) { Write-Host "`nTagliando fermato: nessuna operazione dopo il punto di ripristino."; return }
 
     $ctx.FreeAfter = Get-FMFree
+    $ctx.Done = $true
     Add-FMAdvice $ctx
     $state.Date = $ctx.Start; $state.Boot = $pc.Boot; $state.Freed = [math]::Max([double]0, $ctx.FreeAfter - $ctx.FreeBefore)
     try { Save-FMState $state } catch { Write-Warning "Memoria del Tagliando non salvata: $($_.Exception.Message)" }
@@ -808,12 +851,13 @@ function Start-FMSession {
         foreach ($b in $bad) { Write-Host "  - $($b.Title): $($b.Note)" -ForegroundColor Yellow }
     } else { Write-Host 'Tutte le operazioni sono riuscite.' -ForegroundColor Green }
     if ($ctx.Advice.Count) { Write-Host 'Consigli:'; foreach ($t in $ctx.Advice) { Write-Host "  - $t" } }
-    try {
-        $file = Save-FMReport $ctx
+    $file = Save-FMReport $ctx
+    if ($file) {
         Write-Host "`nReport per il cliente: $file" -ForegroundColor Green
-        Start-Process -FilePath $file
-    } catch { Write-Warning "Report non salvato o non aperto: $($_.Exception.Message)" }
-    Write-Host "`nULTIMO PASSO: riavviare il PC." -ForegroundColor Yellow
+        try { Start-Process -FilePath $file } catch { Write-Warning "Report non aperto: $($_.Exception.Message)" }
+    }
+    if ($script:FMBusy) { Write-Host "`nATTENZIONE: un'operazione di Windows è ancora in corso. Lascia acceso il PC e questa finestra aperta finché non finisce, poi riavvia e rilancia il Tagliando." -ForegroundColor Yellow }
+    else { Write-Host "`nULTIMO PASSO: riavviare il PC." -ForegroundColor Yellow }
 }
 
 function Test-FMHost {
