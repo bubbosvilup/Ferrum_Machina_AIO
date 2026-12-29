@@ -54,18 +54,19 @@ echo Rientro completato.
 :report
 set "DESK="
 for /f "usebackq delims=" %%D in (`powershell -NoProfile -NoLogo -Command "[Environment]::GetFolderPath('Desktop')"`) do set "DESK=%%D"
-rem I report di Update Manager, Debloat e Allestimento stanno sul Desktop pubblico, leggibile da tutti.
+rem I report di Update Manager, Debloat, Allestimento e Collaudo stanno sul Desktop pubblico, leggibile da tutti.
 set "PUB=%PUBLIC%\Desktop"
 set "PREP="
 if exist "%PUB%\FM_Aggiornamenti_*.html" set "PREP=1"
 if exist "%PUB%\FM_Debloat_*.html" set "PREP=1"
 if exist "%PUB%\FM_Allestimento_*.html" set "PREP=1"
+if exist "%PUB%\FM_Collaudo_*.html" set "PREP=1"
 if defined PREP (
   echo.
-  echo Copio i report di aggiornamenti, debloat e allestimento in "%USB%\Report\%COMPUTERNAME%". Gli originali restano sul Desktop.
-  robocopy "%PUB%" "%USB%\Report\%COMPUTERNAME%" "FM_Aggiornamenti_*.html" "FM_Debloat_*.html" "FM_Allestimento_*.html" /R:1 /W:1 /NFL /NDL /NJH /NJS /NP >nul
+  echo Copio i report di preparazione e collaudo in "%USB%\Report\%COMPUTERNAME%". Gli originali restano sul Desktop.
+  robocopy "%PUB%" "%USB%\Report\%COMPUTERNAME%" "FM_Aggiornamenti_*.html" "FM_Debloat_*.html" "FM_Allestimento_*.html" "FM_Collaudo_*.html" /R:1 /W:1 /NFL /NDL /NJH /NJS /NP >nul
   if errorlevel 8 (
-    echo Copia dei report di aggiornamenti, debloat e allestimento non riuscita.
+    echo Copia dei report di preparazione e collaudo non riuscita.
     set "ERR=1"
   )
 )
